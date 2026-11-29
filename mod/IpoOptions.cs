@@ -104,6 +104,34 @@ namespace FinanceOverhaul
             RefreshPresets(settings);
         }
 
+        /// <summary>A click anywhere but on the selected slider lets it go.</summary>
+        internal static void LetGoUnlessOn(UIComponent clicked)
+        {
+            foreach (Row row in rows)
+            {
+                UISlider slider = row.Slider;
+                if (slider == null || !slider.hasFocus)
+                {
+                    continue;
+                }
+
+                bool onIt = false;
+                for (UIComponent at = clicked; at != null; at = at.parent)
+                {
+                    if (at == slider)
+                    {
+                        onIt = true;
+                        break;
+                    }
+                }
+
+                if (!onIt)
+                {
+                    slider.Unfocus();
+                }
+            }
+        }
+
         /// <summary>
         /// A clicked slider (it has focus, and the wheel moves it) looks selected: its handle
         /// and its sentence in the accent colour, back to the game's own when it lets go.
@@ -508,6 +536,14 @@ namespace FinanceOverhaul
                 }
 
                 rows.Add(row);
+            }
+
+            UIComponent box = Container(group);
+            if (box != null)
+            {
+                // The game moves focus only to a control that takes it: a click on a sentence,
+                // the Min and Max or the group's background would leave the slider selected.
+                box.eventMouseDown += (c, p) => LetGoUnlessOn(p.source);
             }
 
             AddSectionButtons(group, settings, which);
