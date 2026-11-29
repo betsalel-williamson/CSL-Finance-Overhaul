@@ -12,6 +12,10 @@ capture options-release-short-end
 ipo-show-all on
 options-preview release
 expect-ipo-options 29
+# a dev build follows the checkbox too: off, only its own finer workings (11)
+ipo-show-all off
+options-preview on
+expect-ipo-options 11
 cleanup:
 options-preview off
 local-ipos restore

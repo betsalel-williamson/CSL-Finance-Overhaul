@@ -48,7 +48,7 @@ namespace FinanceOverhaul
             UIHelperBase presets = AddPresets(helper, settings);
 
             // The values themselves only when asked for (decided 2026-11-29: a player picks a
-            // preset; 29 sliders are for those who want them). Dev builds always show them.
+            // preset; 29 sliders are for those who want them), in every build alike.
             presets.AddCheckbox(
                 Strings.Get("options.ipo.showAll"),
                 settings.IpoShowAllValues,
@@ -59,7 +59,7 @@ namespace FinanceOverhaul
                     OptionsRefresh.Schedule(); // the page is rebuilt with or without them
                 }
             );
-            if (!settings.IpoShowAllValues && !ModBuildInfo.IsDev)
+            if (!settings.IpoShowAllValues)
             {
                 RefreshPresets(settings);
                 return;
