@@ -23,11 +23,25 @@ level 2**. Listed companies are under the **Local** tab of the
 ### Going public
 
 The **All** and **Local** tabs end with **Going public**: a card for each kind of business your city
-has. It says how many listing slots are open and how many businesses could take one, what happens
-next (for example "A listing is likely within one to two years"), and a bar towards the next slot
-(or, while the kind is still locked, towards the squares it needs). The line under the cards sums up
-the local board: how many companies are listed of how many it can hold, the listings each map tile
-you own adds, and the IPOs a year.
+has, with how many listing slots are open, how many businesses could take one, and a bar towards the
+next slot (or, while the kind is still locked, towards the squares it needs).
+
+Each card starts folded, with one line: how many of the rules are met and the next one to work on,
+for example "5 of 6 met · next: Steady for a year: 209 / 329 days". **Click a card** to open its
+checklist, every rule ticked or not:
+
+- **200 squares built** of that kind in your city.
+- **At the top level** of its kind (level 3, or the one level of a specialisation).
+- **At least 45 workers** (50 for farms, forests, oil and ore), with the best business's count.
+- **Fully staffed, no problem icons.**
+- **Good land value** (shops and offices).
+- **Steady for a year:** healthy on 329 of the last 365 days.
+
+The numbers come from the business of that kind closest to listing (for farms, forests, oil and ore,
+an industry area when it is doing better). Unique factories have their own list: a unique factory,
+running well and profitable today, its workers, steady for a year. When everything is met the card
+says when a listing can happen. Under the cards, the rules for the whole city: the Stock Exchange at
+level 2, the IPOs this year, and room on the local board.
 
 ![Going public in the Local tab](./img/ipo-cards.jpg)
 

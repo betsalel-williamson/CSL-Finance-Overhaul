@@ -25,6 +25,12 @@ namespace FinanceOverhaul.Core
         /// need, or (for <see cref="BusinessKind.UniqueFactory"/>) one per unique factory.
         /// </summary>
         public int ExtraSlots;
+
+        /// <summary>The zoned business of this kind closest to going public (the checklist).</summary>
+        public ClosestBusiness Closest;
+
+        /// <summary>The industry area or unique factory of this kind closest to going public.</summary>
+        public ClosestBusiness Site;
     }
 
     /// <summary>Where a kind of business stands on the board, for its card in Economy → Investments.</summary>
@@ -62,6 +68,16 @@ namespace FinanceOverhaul.Core
         /// <summary>The bar: squares towards the gate while locked, else buildings towards the next slot.</summary>
         public int BarHave;
         public int BarNeed;
+
+        /// <summary>Squares its buildings cover (the checklist's first rule).</summary>
+        public int Squares;
+
+        /// <summary>Its buildings at the top level of their kind.</summary>
+        public int TopLevelBuildings;
+
+        /// <summary>The checklist's closest zoned business, and closest area or factory.</summary>
+        public ClosestBusiness Closest;
+        public ClosestBusiness Site;
     }
 
     /// <summary>What a period's draw decided for IPOs.</summary>
@@ -249,6 +265,10 @@ namespace FinanceOverhaul.Core
                 OpenSlots = OpenSlots(facts, rules),
                 Candidates = Math.Max(0, facts.Candidates),
                 ExtraSlots = Math.Max(0, facts.ExtraSlots),
+                Squares = Math.Max(0, facts.Squares),
+                TopLevelBuildings = Math.Max(0, facts.TopLevelBuildings),
+                Closest = facts.Closest,
+                Site = facts.Site,
             };
             if (!GateOpen(facts, rules))
             {

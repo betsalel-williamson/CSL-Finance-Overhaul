@@ -1124,6 +1124,19 @@ investment update: it scans the businesses, runs `IpoEngine.Step`, and carries o
 - **Game UI scenario 67** opens the dialog, checks its lines and that nothing overflows, closes it,
   buys 10 shares, and checks the three chirps and that the buy-out paid for the 10 shares.
 
+- **Going public checklist (built 2026-11-29, Figma UI Map band 21):** asked for in place of the
+  generic notes ("No business has been healthy long enough yet."). Each card folds (tree toggle, a
+  click on the card; open cards kept while the game runs, not saved). Folded: "3 of 6 met · next: …"
+  (`IpoCheckText.Summary`). Open: the rules two to a line (`IpoCheckText.Items`): squares, top
+  level, workers (the kind's floor), staffed and no problem icons, land value (shops and offices),
+  steady days against `CandidateBook.DaysNeeded`; unique factories: a factory, running well,
+  workers, steady days. The ticks come from one business, the kind's closest (`IpoChecklist.Closer`:
+  most of today's rules met, then most steady days), recorded by the daily scan; farms, forests, oil
+  and ore read an industry area instead when it leads (`IpoCheckText.Leading`). The listing note
+  stays only when a listing can happen or waits on the city (`ListingNote`). Under the cards the
+  city's rules, ticked (`BoardItems`), and the per-tile rule. Tick boxes and the toggle are Kit
+  textures (`FoCheck`). Scenario 82.
+
 - **The cards in the new Investments list (built 2026-11-28):** with "Investments list and research"
   on, the game's Purchasable list (and so `CompanyCards`) is hidden. The list's **All** and
   **Local** filters end with the same cards as list lines (`InvestmentList.WithBoard`): a "Going

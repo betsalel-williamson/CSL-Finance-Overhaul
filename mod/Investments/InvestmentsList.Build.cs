@@ -154,7 +154,7 @@ namespace FinanceOverhaul
             float rowWidth = view.width - 2f * Pad - 20f;
             for (int i = 0; i < Pool; i++)
             {
-                pool.Add(new Row(view, i, rowWidth, TogglePills, SparkFor, SparkSprite));
+                pool.Add(new Row(view, i, rowWidth, TogglePills, ToggleIpo, SparkFor, SparkSprite));
             }
 
             overview = new InvestmentsOverview(

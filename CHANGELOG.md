@@ -35,7 +35,9 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 - Every value is an option, with Less likely, Default and More likely presets and your own saved
   ones. Companies are kept in the save and come back with your shares after time without the mod.
 - The Investments tab's All and Local filters end with Going public: a card per kind of business in
-  your city, saying how close it is to its next listing, and the local board's rules.
+  your city. A click opens its checklist of what a business needs to list (squares, top level,
+  workers, staffing, land value, a steady year), ticked from the business closest to listing;
+  folded, it says how many are met and what is next. Under the cards, the city's rules, ticked.
 
 ### Invest dialog
 

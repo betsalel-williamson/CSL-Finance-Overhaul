@@ -1,8 +1,8 @@
 using System; // Random
-using System.Collections.Generic; // List
+using System.Collections.Generic; // HashSet, List
 // FinanceOverhaul.Core: BoardView, BusinessKind, InvestmentFilter, InvestmentList, InvestmentRow,
-//   InvestmentRowKind, InvestmentSection, KindState, KindStatus, MonitorQuote, MonitorSort,
-//   TradeOrder
+//   InvestmentRowKind, InvestmentSection, IpoRules, KindState, KindStatus, MonitorQuote,
+//   MonitorSort, TradeOrder
 using FinanceOverhaul.Core;
 using Xunit; // Assert, FactAttribute
 
@@ -461,6 +461,28 @@ namespace FinanceOverhaul.Core.Tests
             );
             Assert.EndsWith(",#Coming,ipo:Office,ipo:footer", grouped);
             Assert.True(grouped.IndexOf("#Locked") < grouped.IndexOf("#Coming"));
+        }
+
+        [Fact]
+        public void AnOpenedCardGrowsByItsChecklist()
+        {
+            BoardView board = Board(BusinessKind.Office, BusinessKind.Industry);
+            List<InvestmentRow> rows = InvestmentList.WithBoard(
+                new List<InvestmentRow>(),
+                InvestmentFilter.Local,
+                board,
+                new HashSet<BusinessKind> { BusinessKind.Office },
+                new IpoRules(),
+                "01/01/2100"
+            );
+            Assert.True(rows[1].Open);
+            Assert.False(rows[2].Open);
+            Assert.Equal(6, rows[1].Checks.Count); // office: land value counts
+            Assert.Equal(5, rows[2].Checks.Count);
+            Assert.Equal(InvestmentList.IpoCardOpenHeight(6, false), rows[1].Height);
+            Assert.Equal(54f + 3 * InvestmentList.IpoCheckLine, rows[1].Height);
+            Assert.Equal(InvestmentList.IpoCardHeight, rows[2].Height);
+            Assert.Equal("ipo:Office", rows[1].Key);
         }
 
         [Fact]

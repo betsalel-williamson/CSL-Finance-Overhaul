@@ -1,5 +1,5 @@
 using System; // Math
-using System.Collections.Generic; // IEnumerable, IList, List
+using System.Collections.Generic; // ICollection, IEnumerable, IList, List
 using System.Globalization; // CultureInfo
 
 namespace FinanceOverhaul.Core
@@ -73,6 +73,15 @@ namespace FinanceOverhaul.Core
         /// <summary>An IPO card's kind of business and where it stands.</summary>
         public KindStatus Ipo;
 
+        /// <summary>An IPO card is open: its checklist shows (the tree toggle).</summary>
+        public bool Open;
+
+        /// <summary>An IPO card's checklist (its rules, met or not).</summary>
+        public List<CheckItem> Checks;
+
+        /// <summary>An IPO card's listing note (empty: none), under an open checklist.</summary>
+        public string Note = string.Empty;
+
         /// <summary>
         /// An open order of this stock is the next line: the two are drawn as one card, with no
         /// gap between them.
@@ -117,7 +126,12 @@ namespace FinanceOverhaul.Core
                     case InvestmentRowKind.Order:
                         return InvestmentList.OrderHeight;
                     case InvestmentRowKind.IpoCard:
-                        return InvestmentList.IpoCardHeight;
+                        return Open
+                            ? InvestmentList.IpoCardOpenHeight(
+                                Checks == null ? 0 : Checks.Count,
+                                !string.IsNullOrEmpty(Note)
+                            )
+                            : InvestmentList.IpoCardHeight;
                     case InvestmentRowKind.IpoFooter:
                         return InvestmentList.IpoFooterHeight;
                     default:
@@ -151,11 +165,20 @@ namespace FinanceOverhaul.Core
         /// <summary>Height of a section heading, with its gap.</summary>
         public const float HeadingHeight = 30f;
 
-        /// <summary>Height of an IPO card (title and bar, where it stands, what happens next).</summary>
+        /// <summary>Height of a folded IPO card (title and bar, where it stands, the checklist's summary).</summary>
         public const float IpoCardHeight = 64f;
 
-        /// <summary>Height of the line of board rules under the IPO cards.</summary>
-        public const float IpoFooterHeight = 30f;
+        /// <summary>Height of one line of an open card's checklist (two rules side by side).</summary>
+        public const float IpoCheckLine = 17f;
+
+        /// <summary>The city's rules under the IPO cards (ticked, two to a line) and the per-tile rule.</summary>
+        public const float IpoFooterHeight = 62f;
+
+        /// <summary>An open card: title, slots line, the checklist two to a line, the note, a gap.</summary>
+        public static float IpoCardOpenHeight(int checks, bool note)
+        {
+            return 54f + (checks + 1) / 2 * IpoCheckLine + (note ? IpoCheckLine : 0f);
+        }
 
         /// <summary>Pixels a wheel notch moves: three plain lines.</summary>
         public const float NotchPixels = 3f * RowHeight;
@@ -305,6 +328,20 @@ namespace FinanceOverhaul.Core
             BoardView board
         )
         {
+            return WithBoard(rows, filter, board, null, null, string.Empty);
+        }
+
+        /// <param name="open">The kinds whose cards the player opened (the tree toggle).</param>
+        /// <param name="nextAllowedDate">The day pacing allows another IPO, formatted by the host.</param>
+        public static List<InvestmentRow> WithBoard(
+            List<InvestmentRow> rows,
+            InvestmentFilter filter,
+            BoardView board,
+            ICollection<BusinessKind> open,
+            IpoRules rules,
+            string nextAllowedDate
+        )
+        {
             if (
                 (filter != InvestmentFilter.Local && filter != InvestmentFilter.All)
                 || board == null
@@ -330,6 +367,9 @@ namespace FinanceOverhaul.Core
                         Kind = InvestmentRowKind.IpoCard,
                         Section = InvestmentSection.Coming,
                         Ipo = k,
+                        Open = open != null && open.Contains(k.Kind),
+                        Checks = IpoCheckText.Items(k, rules),
+                        Note = IpoCheckText.ListingNote(k, board, nextAllowedDate, rules),
                     }
                 );
             }

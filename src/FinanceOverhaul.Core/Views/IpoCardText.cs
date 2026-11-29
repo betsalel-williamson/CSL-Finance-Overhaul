@@ -25,6 +25,9 @@ namespace FinanceOverhaul.Core
         /// <summary>The Stock Exchange level IPOs need.</summary>
         public int ExchangeNeeded;
 
+        /// <summary>Local companies that went public in the last year.</summary>
+        public int IposThisYear;
+
         /// <summary>The board is below its cap and pacing allows an IPO.</summary>
         public bool HasRoom
         {
@@ -58,6 +61,7 @@ namespace FinanceOverhaul.Core
                 Tiles = tilesOwned,
                 PacingAllows = IpoBoard.PacingAllows(registry.IpoDays, today, rules),
                 NextAllowedDay = IpoBoard.NextAllowedDay(registry.IpoDays, today, rules),
+                IposThisYear = IpoBoard.IposInLastYear(registry.IpoDays, today),
             };
             foreach (KindFacts k in kinds)
             {

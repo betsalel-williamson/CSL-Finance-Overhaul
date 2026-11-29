@@ -1,8 +1,8 @@
 using System; // Array
 using System.Collections.Generic; // HashSet, KeyValuePair, List
 using ColossalFramework.UI; // UIButton, UITextureSprite, UIView
-// FinanceOverhaul.Core: InvestmentFilter, InvestmentList, InvestmentRow, InvestmentRowKind,
-//   StockMonitor, TradeOrder
+// FinanceOverhaul.Core: BusinessKind, InvestmentFilter, InvestmentList, InvestmentRow,
+//   InvestmentRowKind, StockMonitor, TradeOrder
 using FinanceOverhaul.Core;
 using UnityEngine; // Mathf, Vector2
 
@@ -48,7 +48,7 @@ namespace FinanceOverhaul
                 InCurrency
             );
             ReadBoard();
-            next = InvestmentList.WithBoard(next, filter, ipoBoard);
+            next = InvestmentList.WithBoard(next, filter, ipoBoard, ipoOpen, ipoRules, ipoNext);
             offset = InvestmentList.KeepInView(rows, offset, next, view.height);
             rows = next;
             tops = InvestmentList.Tops(rows);
@@ -174,6 +174,17 @@ namespace FinanceOverhaul
             bar.value = offset;
             settingBar = false;
             Fill();
+        }
+
+        /// <summary>Opens or folds a Going public card (its click, game UI tests).</summary>
+        internal void ToggleIpo(BusinessKind kind)
+        {
+            if (!ipoOpen.Remove(kind))
+            {
+                ipoOpen.Add(kind);
+            }
+
+            Read();
         }
 
         /// <summary>Picks a filter tab (its click, game UI tests).</summary>

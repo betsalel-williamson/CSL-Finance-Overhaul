@@ -1,7 +1,7 @@
 # Local IPOs in the new Investments tab: the All and Local filters end with what is coming to the
-# exchange: a Going public heading, one card per kind of business the city has (where it stands,
-# what happens next, its bar) and a line of the board's rules. Owned has none, and with Local
-# IPOs off they are gone. Reads only; both flags are put back.
+# exchange: a Going public heading, one folding card per kind of business the city has (where it
+# stands, its bar, and what a business needs as a checklist) and the city's rules, ticked. Owned
+# has none, and with Local IPOs off they are gone. Reads only; both flags are put back.
 name local ipos: the Investments list's All and Local tabs end with a card per kind of business
 close-economy
 investments-list on
@@ -19,6 +19,24 @@ wait 0.5
 expect-visible FinanceOverhaulInvestmentsHeading-Coming
 expect-text FinanceOverhaulInvestmentsHeading-ComingTitle Going public
 capture ipo-cards-in-list
+# a card starts folded: one line of how many rules are met and the next one (shops are in every city)
+expect-text FinanceOverhaulInvestmentsIpo-CommercialNote  met
+expect-hidden FinanceOverhaulInvestmentsIpo-CommercialCheck-0
+expect-text-fits FinanceOverhaulInvestmentsIpo-CommercialNote
+# a click opens it: the checklist, two to a line, each rule ticked or not
+click FinanceOverhaulInvestmentsIpo-Commercial
+wait 0.8
+expect-visible FinanceOverhaulInvestmentsIpo-CommercialCheck-0
+expect-text FinanceOverhaulInvestmentsIpo-CommercialCheckText-0 squares built
+expect-text FinanceOverhaulInvestmentsIpo-CommercialCheckText-4 Good land value
+expect-text-fits FinanceOverhaulInvestmentsIpo-CommercialCheckText-2
+expect-text-fits FinanceOverhaulInvestmentsIpo-CommercialCheckText-5
+capture ipo-cards-open
+# and another click folds it again
+click FinanceOverhaulInvestmentsIpo-Commercial
+wait 0.8
+expect-hidden FinanceOverhaulInvestmentsIpo-CommercialCheck-0
+expect-text FinanceOverhaulInvestmentsIpo-CommercialNote  met
 # the rules line is last: the wheel (a notch per turn) takes the list to its end
 wheel FinanceOverhaulInvestmentsView -1
 wheel FinanceOverhaulInvestmentsView -1
@@ -34,7 +52,11 @@ wheel FinanceOverhaulInvestmentsView -1
 wheel FinanceOverhaulInvestmentsView -1
 wait 0.5
 expect-visible FinanceOverhaulInvestmentsIpoFooter
-expect-text FinanceOverhaulInvestmentsIpoFooterNote Local listings
+expect-text FinanceOverhaulInvestmentsIpoFooterCheckText-0 Stock Exchange at level
+expect-text FinanceOverhaulInvestmentsIpoFooterCheckText-1 IPOs this year
+expect-text FinanceOverhaulInvestmentsIpoFooterCheckText-2 Local board
+expect-text FinanceOverhaulInvestmentsIpoFooterNote listings per map tile
+expect-text-fits FinanceOverhaulInvestmentsIpoFooterCheckText-2
 expect-text-fits FinanceOverhaulInvestmentsIpoFooterNote
 capture ipo-cards-in-list-end
 # All ends with them too, after every stock

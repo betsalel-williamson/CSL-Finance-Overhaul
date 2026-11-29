@@ -5,8 +5,8 @@ using System.Text; // Encoding, StringBuilder
 using ColossalFramework.Math; // Randomizer
 // FinanceOverhaul.Core: BoardView, BondText, BuildingKey, BusinessFacts, BusinessKind,
 //   BusinessKinds, BusinessSite, CandidateBook, CompaniesCodec, CompanyRegistry, IBusinessSource,
-//   IpoCardText, IpoDice, IpoEarnings, IpoEngine, IpoEvent, IpoEventKind, IpoRules, KindFacts,
-//   LocalCompany, ModSettings, Notice, NoticeText
+//   IpoCardText, IpoChecklist, IpoDice, IpoEarnings, IpoEngine, IpoEvent, IpoEventKind, IpoRules,
+//   KindFacts, LocalCompany, ModSettings, Notice, NoticeText
 using FinanceOverhaul.Core;
 
 // Game classes used without a using (global namespace, Assembly-CSharp): Building, BuildingInfo,
@@ -1003,6 +1003,13 @@ namespace FinanceOverhaul
                             : 1;
                     why[5] += CandidateBook.Healthy(facts, rules) ? 1 : 0;
                     b.Observe(one.Key, facts, rules);
+                    // The Going public checklist: the business of the kind closest to listing.
+                    KindFacts mine = totals[facts.Kind];
+                    mine.Closest = IpoChecklist.Closer(
+                        mine.Closest,
+                        IpoChecklist.FromBusiness(facts, b.HealthyDaysOf(one.Key), rules)
+                    );
+                    totals[facts.Kind] = mine;
                 }
 
                 // Industry areas and unique factories: companies of their own, judged by the
@@ -1022,6 +1029,11 @@ namespace FinanceOverhaul
                     {
                         total.ExtraSlots++;
                     }
+
+                    total.Site = IpoChecklist.Closer(
+                        total.Site,
+                        IpoChecklist.FromSite(s.Healthy, s.Workers, b.HealthyDaysOf(s.Home))
+                    );
 
                     totals[s.Kind] = total;
                     siteLog

@@ -1,8 +1,8 @@
 using System; // Exception
-using System.Collections.Generic; // Dictionary, IList, List
+using System.Collections.Generic; // Dictionary, HashSet, IList, List
 using ColossalFramework.UI; // UIButton, UIComponent, UILabel, UIPanel, UIScrollbar, UITextureSprite
-// FinanceOverhaul.Core: BoardView, InvestmentFilter, InvestmentRow, IpoRules, MonitorQuote,
-//   MonitorSort, StockMonitorSettings
+// FinanceOverhaul.Core: BoardView, BusinessKind, InvestmentFilter, InvestmentRow, IpoRules,
+//   MonitorQuote, MonitorSort, StockMonitorSettings
 using FinanceOverhaul.Core;
 using UnityEngine; // MonoBehaviour, Texture2D, Time
 
@@ -172,6 +172,10 @@ namespace FinanceOverhaul
         private static BoardView ipoBoard;
         private static IpoRules ipoRules;
         private static string ipoNext = string.Empty;
+
+        // The kinds whose Going public cards the player opened (the tree toggle): kept while the
+        // game runs, not in the save.
+        private static readonly HashSet<BusinessKind> ipoOpen = new HashSet<BusinessKind>();
 
         private void TogglePills()
         {

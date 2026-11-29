@@ -1,9 +1,11 @@
 using System; // Action, Func, Math
-using System.Collections.Generic; // IList
+using System.Collections.Generic; // IList, List
+using System.Text; // StringBuilder
 // ColossalFramework.UI: UIButton, UIComponent, UILabel, UIPanel, UISprite, UITextureSprite, UIView
 using ColossalFramework.UI;
-// FinanceOverhaul.Core: BoardView, BondText, DialogSide, DialogSides, InvestmentList,
-//   InvestmentRow, InvestmentRowKind, IpoCardText, KindStatus, MonitorQuote, StockMonitor, Strings
+// FinanceOverhaul.Core: BoardView, BondText, BusinessKind, CheckItem, DialogSide, DialogSides,
+//   InvestmentList, InvestmentRow, InvestmentRowKind, IpoCardText, IpoCheckText, KindStatus,
+//   MonitorQuote, StockMonitor, Strings
 using FinanceOverhaul.Core;
 using UnityEngine; // Color32, Mathf, Screen, Texture2D, Vector2, Vector3
 
@@ -64,6 +66,14 @@ namespace FinanceOverhaul
             private readonly UIPanel orderRule;
             private readonly UILabel ipoLine;
             private readonly UILabel ipoNote;
+            private readonly UITextureSprite ipoToggle;
+            private readonly UITextureSprite[] checkBox = new UITextureSprite[MaxChecks];
+            private readonly UILabel[] checkText = new UILabel[MaxChecks];
+            private readonly Action<BusinessKind> toggleIpo;
+            private BusinessKind ipoKind;
+
+            // The most rules a Going public card lists (an office's six).
+            private const int MaxChecks = 6;
             private readonly float width;
             private string key;
             private string drawn;
@@ -81,11 +91,13 @@ namespace FinanceOverhaul
                 int index,
                 float width,
                 Action togglePills,
+                Action<BusinessKind> toggleIpo,
                 Func<MonitorQuote, Color32, Texture2D> sparkFor,
                 Func<MonitorQuote, UITextureSprite> sparkSprite
             )
             {
                 this.width = width;
+                this.toggleIpo = toggleIpo;
                 this.sparkFor = sparkFor;
                 this.sparkSprite = sparkSprite;
                 PriceRight = width - 12f;
@@ -115,6 +127,10 @@ namespace FinanceOverhaul
                     if (kind == InvestmentRowKind.Stock)
                     {
                         Open();
+                    }
+                    else if (kind == InvestmentRowKind.IpoCard)
+                    {
+                        this.toggleIpo(ipoKind); // the tree toggle: open or fold the card
                     }
                 };
                 outline = new UIPanel[4];
@@ -186,6 +202,19 @@ namespace FinanceOverhaul
                 ipoNote.relativePosition = new Vector3(12f, 41f);
                 ipoNote.autoSize = false;
                 ipoNote.size = new Vector2(width - 24f, 16f);
+                ipoToggle = back.AddUIComponent<UITextureSprite>();
+                ipoToggle.size = new Vector2(FoCheck.ToggleSize, FoCheck.ToggleSize);
+                ipoToggle.relativePosition = new Vector3(12f, 10f);
+                ipoToggle.isInteractive = false;
+                for (int i = 0; i < MaxChecks; i++)
+                {
+                    checkBox[i] = back.AddUIComponent<UITextureSprite>();
+                    checkBox[i].size = new Vector2(FoCheck.BoxSize, FoCheck.BoxSize);
+                    checkBox[i].isInteractive = false;
+                    checkText[i] = FoText.Label(back, "", "", 0.7f, FoTheme.GameText);
+                    checkText[i].autoSize = false;
+                    checkText[i].isInteractive = false;
+                }
                 cancel.eventClick += (c, p) =>
                 {
                     p.Use(); // the line's own click must not open the dialog too
@@ -359,7 +388,16 @@ namespace FinanceOverhaul
                 heading.isVisible = isHeading || isCard;
                 detail.isVisible = isHeading || isCard;
                 ipoLine.isVisible = isCard;
-                ipoNote.isVisible = isCard || isFooter;
+                // Folded: the summary; open: the listing note, when there is one.
+                ipoNote.isVisible =
+                    isFooter || (isCard && (!row.Open || !string.IsNullOrEmpty(row.Note)));
+                ipoToggle.isVisible = isCard;
+                heading.relativePosition = new Vector3(isCard ? 26f : 12f, 6f);
+                back.tooltip = isCard ? Strings.Get("ipo.check.toggle") : string.Empty;
+                if (!isCard && !isFooter)
+                {
+                    ShowChecks(null, 0f, 0f, 0f);
+                }
                 orderLine.isVisible = isOrder;
                 cancel.isVisible = isOrder;
                 foreach (UIComponent c in new UIComponent[] { coin, symbol, name })
@@ -502,8 +540,9 @@ namespace FinanceOverhaul
             }
 
             /// <summary>
-            /// An IPO card as the old Investments tab drew it, in a list line: title and bar
-            /// across the top, where the kind stands, what happens next; or the board's rules.
+            /// A Going public card (Figma UI Map band 21): the tree toggle, title and bar, where
+            /// the kind stands; folded, one line of how many rules are met and the next; open,
+            /// the checklist two to a line and the listing note. Or the line of the city's rules.
             /// </summary>
             private void ShowIpo(InvestmentRow row)
             {
@@ -515,33 +554,49 @@ namespace FinanceOverhaul
 
                 if (row.Kind == InvestmentRowKind.IpoFooter)
                 {
-                    ipoNote.relativePosition = new Vector3(12f, 7f);
-                    FoText.Shrink(ipoNote, IpoCardText.Footer(board, ipoRules), 0.72f, 0.55f);
+                    List<CheckItem> city = IpoCheckText.BoardItems(board, ipoRules);
+                    ShowChecks(city, 4f, 12f, (width - 24f) / 2f);
+                    ipoNote.relativePosition = new Vector3(
+                        12f,
+                        4f + (city.Count + 1) / 2 * InvestmentList.IpoCheckLine + 2f
+                    );
+                    ipoNote.size = new Vector2(width - 24f, 16f);
+                    ipoNote.textColor = FoTheme.TextMuted;
+                    FoText.Shrink(ipoNote, IpoCheckText.PerTile(board, ipoRules), 0.7f, 0.55f);
                     return;
                 }
 
                 KindStatus k = row.Ipo;
-                string note = IpoCardText.Note(k, board, ipoNext, ipoRules);
-                string signature =
-                    IpoCardText.Line(k)
-                    + "|"
-                    + note
-                    + "|"
-                    + IpoCardText.BarText(k)
-                    + "|"
-                    + Strings.Language;
+                ipoKind = k.Kind;
+                var sig = new StringBuilder();
+                sig.Append(row.Open)
+                    .Append('|')
+                    .Append(IpoCardText.Line(k))
+                    .Append('|')
+                    .Append(row.Note)
+                    .Append('|')
+                    .Append(IpoCardText.BarText(k))
+                    .Append('|')
+                    .Append(Strings.Language);
+                foreach (CheckItem c in row.Checks)
+                {
+                    sig.Append('|').Append(c.Met).Append(c.Text);
+                }
+
                 // The bar's parts are hidden for every line but a locked stock's: shown again here.
                 bool bar = IpoCardText.HasBar(k);
                 lockLine.isVisible = bar;
                 lockTrack.isVisible = bar;
                 lockFill.isVisible = bar;
                 lockFill.color = FoTheme.GamePositive;
+                string signature = sig.ToString();
                 if (signature == drawn)
                 {
                     return;
                 }
 
                 drawn = signature;
+                ipoToggle.texture = FoCheck.Toggle(row.Open);
                 heading.text = IpoCardText.Title(k.Kind);
                 if (bar)
                 {
@@ -555,10 +610,69 @@ namespace FinanceOverhaul
                     detail.text = string.Empty;
                 }
 
-                ipoLine.size = new Vector2((bar ? SparkX - 12f : width - 12f) - 12f, 16f);
+                ipoLine.size = new Vector2((bar ? SparkX - 26f : width - 26f) - 12f, 16f);
                 FoText.Shrink(ipoLine, IpoCardText.Line(k), 0.72f, 0.55f);
-                ipoNote.relativePosition = new Vector3(12f, 41f);
-                FoText.Shrink(ipoNote, note, 0.72f, 0.55f);
+                if (!row.Open)
+                {
+                    ShowChecks(null, 0f, 0f, 0f);
+                    ipoNote.isVisible = true;
+                    ipoNote.relativePosition = new Vector3(26f, 41f);
+                    ipoNote.size = new Vector2(width - 26f - 12f, 16f);
+                    ipoNote.textColor = FoTheme.TextMuted;
+                    FoText.Shrink(
+                        ipoNote,
+                        IpoCheckText.Summary(row.Checks, row.Note),
+                        0.72f,
+                        0.55f
+                    );
+                    return;
+                }
+
+                float column = (width - 26f - 12f) / 2f;
+                ShowChecks(row.Checks, 45f, 26f, column);
+                ipoNote.isVisible = !string.IsNullOrEmpty(row.Note);
+                if (ipoNote.isVisible)
+                {
+                    ipoNote.relativePosition = new Vector3(
+                        26f,
+                        45f + (row.Checks.Count + 1) / 2 * InvestmentList.IpoCheckLine + 1f
+                    );
+                    ipoNote.size = new Vector2(width - 26f - 12f, 16f);
+                    ipoNote.textColor = FoTheme.TextMuted;
+                    FoText.Shrink(ipoNote, row.Note, 0.72f, 0.55f);
+                }
+            }
+
+            /// <summary>
+            /// Rules with their tick boxes from <paramref name="top"/>: in columns
+            /// <paramref name="column"/> wide from <paramref name="left"/> (two to a line on a
+            /// card, all on one line under the cards). Null hides them.
+            /// </summary>
+            private void ShowChecks(IList<CheckItem> items, float top, float left, float column)
+            {
+                int perLine =
+                    items == null
+                        ? 1
+                        : Mathf.Max(1, Mathf.RoundToInt((width - 12f - left) / column));
+                for (int i = 0; i < MaxChecks; i++)
+                {
+                    bool shown = items != null && i < items.Count;
+                    checkBox[i].isVisible = shown;
+                    checkText[i].isVisible = shown;
+                    if (!shown)
+                    {
+                        continue;
+                    }
+
+                    float x = left + i % perLine * column;
+                    float y = top + i / perLine * InvestmentList.IpoCheckLine;
+                    checkBox[i].texture = FoCheck.Box(items[i].Met);
+                    checkBox[i].relativePosition = new Vector3(x, y + 2f);
+                    checkText[i].relativePosition = new Vector3(x + FoCheck.BoxSize + 6f, y);
+                    checkText[i].size = new Vector2(column - FoCheck.BoxSize - 12f, 15f);
+                    checkText[i].textColor = items[i].Met ? FoTheme.GameText : FoTheme.TextMuted;
+                    FoText.Shrink(checkText[i], items[i].Text, 0.7f, 0.55f);
+                }
             }
 
             private void Rename(InvestmentRow row)
@@ -583,6 +697,12 @@ namespace FinanceOverhaul
                 orderLine.name = n + "Text";
                 ipoLine.name = n + "Line";
                 ipoNote.name = n + "Note";
+                ipoToggle.name = n + "Toggle";
+                for (int i = 0; i < MaxChecks; i++)
+                {
+                    checkBox[i].name = n + "Check-" + i;
+                    checkText[i].name = n + "CheckText-" + i;
+                }
                 cancel.name = n + "Cancel";
                 for (int i = 0; i < outline.Length; i++)
                 {
