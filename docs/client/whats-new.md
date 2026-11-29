@@ -9,7 +9,8 @@ over: nothing to do but update.
   stock, with your holdings, average cost, gain and open orders on each line, and an overview beside
   it with five views: Market, Portfolio, Heatmap, City and Feed.
 - **[Local IPOs](./local-ipos.md):** a business that has done well in your city for a long time can
-  go public. Buy in at the offering price, follow it from its building, and watch it trade.
+  go public. Buy in at the offering price, follow it from its building, and watch it trade. Going
+  public cards at the end of the list show what each kind of business still needs, as a checklist.
 - **Chirps tab** in the Invest dialog: what Chirper said about that stock lately (see
   [Buying, selling and orders](./trading-and-orders.md#chirps)).
 - **Buy | Sell tabs** in the Invest dialog: turn an open dialog from buying to selling without
@@ -22,6 +23,8 @@ over: nothing to do but update.
 - **% or points, everywhere at once:** a click on any change pill switches every pill between % and
   ₡ (points), and the Stock Exchange's LED boards follow. The Investments tab and the Stock Monitor
   share one sort and one % / ₡ by default; Options can unlink them.
+- **Group** splits the Investments list into Your portfolio, Local companies, Other stocks and
+  Locked stocks.
 - **Stock Monitor:** a click on a stock opens the game's Invest dialog with its chart and stats; Esc
   closes the window; it is solid under the mouse; its list fades at the edges when there is more to
   scroll.

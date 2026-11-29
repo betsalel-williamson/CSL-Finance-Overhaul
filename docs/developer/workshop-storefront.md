@@ -54,7 +54,7 @@ For the Workshop change note on each Share or Update (plain text).
 ```text
 Two big features, and almost everything from 0.1.0 polished. Full list and pictures in the player guide's What's new page.
 - New Investments tab: one list of every stock, with your holdings and orders on each line, and an overview with Market, Portfolio, Heatmap, City and Feed views.
-- Local IPOs: businesses that do well in your city go public; buy in at the offering price and follow them from their building.
+- Local IPOs: businesses that do well in your city go public; buy in at the offering price and follow them from their building. Going public cards show what each kind of business still needs.
 - Invest dialog: Buy | Sell tabs, a Chirps tab, and the stock's stats.
 - One % / ₡ switch for every pill, the Stock Monitor and the LED boards.
 - Stock Monitor: opens the Invest dialog, new Orders tab, Esc closes it, the game's look.
@@ -87,7 +87,7 @@ Finance Overhaul turns the Financial Districts Stock Exchange into a proper trad
 New in 0.2.0
 • One Investments tab: every stock in one list, with its 30-day line, your shares, average cost and gain, and your open orders right under it. Filter by All, Owned, Orders, Local or Locked, group it, sort it.
 • A market overview beside the list: Market (the market index and today's top movers), Portfolio (what your shares are worth, a chart and a donut of your holdings), Heatmap (every stock sized by market value and coloured by its change), City (the city figure behind each stock, like crime or oil productivity) and Feed (what's coming up and what happened lately).
-• Local IPOs: a business that does well in your city for a year can go public once your Stock Exchange reaches level 2. Buy in at the offering price during its 7-day window, watch its first trading day, and follow it from its building. Rare by design, and every value is an option, with presets.
+• Local IPOs: a business that does well in your city for a year can go public once your Stock Exchange reaches level 2. Buy in at the offering price during its 7-day window, watch its first trading day, and follow it from its building. Rare by design, and every value is an option, with presets. Going public cards in the Investments tab show, as a checklist, what each kind of business still needs to list.
 • The Invest dialog gets Buy | Sell tabs, a Chirps tab with what Chirper said about the stock, and the stock's stats.
 • Click any % pill to see every change in points (₡); the Stock Monitor and the LED boards follow.
 
@@ -143,7 +143,7 @@ Finance Overhaul 0.2.0 is out!
 
 Your city's treasury gets a proper market view:
 • One Investments tab: every stock in one list, with your shares, cost and orders on each line, and an overview beside it with Market, Portfolio, Heatmap, City and Feed views.
-• Local IPOs: businesses that thrive in your city for a year can go public. Buy in at the offering price and follow them from their building.
+• Local IPOs: businesses that thrive in your city for a year can go public. Buy in at the offering price and follow them from their building, and see what each kind of business still needs on its Going public card.
 • A Chirps tab in the Invest dialog, Buy | Sell tabs, and the stock's stats right there.
 • One click on any % pill switches everything to points, LED boards included.
 • City bonds now pay weekly, like loans, and look like the game's loan cards.
