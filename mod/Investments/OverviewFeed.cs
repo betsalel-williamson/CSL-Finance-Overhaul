@@ -234,9 +234,15 @@ namespace FinanceOverhaul
 
             private string chirpSender;
             private string chirpText;
+            private int offering;
 
             private void Open()
             {
+                if (offering > 0 && CompanyDesk.ShowOffering(offering))
+                {
+                    return; // a company in its offering window: its IPO dialog again
+                }
+
                 if (chirpSender != null)
                 {
                     ChirpNotices.Show(chirpSender, chirpText);
@@ -259,7 +265,7 @@ namespace FinanceOverhaul
                     new Vector2(width, 26f),
                     Vector3.zero,
                     p => Open(),
-                    () => chirpSender != null || quote != null
+                    () => offering > 0 || chirpSender != null || quote != null
                 );
                 bar = back.AddUIComponent<UIPanel>();
                 bar.name = name + "Tone";
@@ -278,6 +284,7 @@ namespace FinanceOverhaul
             public float Show(FeedItem item, MonitorQuote q, float y)
             {
                 quote = q;
+                offering = item.OfferingCompanyId;
                 chirpSender = item.ChirpSender;
                 chirpText = item.Text;
                 back.isVisible = true;
@@ -290,7 +297,8 @@ namespace FinanceOverhaul
                 back.height = height;
                 bar.height = height;
                 back.tooltip =
-                    chirpSender != null ? Strings.Get("overview.feed.openChirp")
+                    offering > 0 ? Strings.Get("overview.feed.openOffering")
+                    : chirpSender != null ? Strings.Get("overview.feed.openChirp")
                     : q == null ? null
                     : q.Name;
                 return height;

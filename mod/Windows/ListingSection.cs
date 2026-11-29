@@ -47,6 +47,8 @@ namespace FinanceOverhaul
         private UIPanel barFill;
         private UIButton buy;
         private UIButton sell;
+        private UIButton again;
+        private UIButton show;
 
         private int shownCompany = -1;
         private int slot;
@@ -274,6 +276,41 @@ namespace FinanceOverhaul
             sell.isVisible = !wide;
             sell.isEnabled = owned > 0;
             sell.relativePosition = new Vector3(8f + 96f + 6f, 88f);
+
+            // Offering window: "Show the offering" reopens the IPO dialog (decided 2026-11-29).
+            // The row then holds three or four buttons, so the right two are smaller and Buy
+            // (and Sell) share what is left.
+            again.isVisible = offering;
+            // Short words in the crowded row; the whole action in the tooltip.
+            float scale = offering ? 0.75f : 0.8f;
+            show.text = offering
+                ? CompanyPanelText.ShowInInvestmentsShort
+                : CompanyPanelText.ShowInInvestments;
+            show.tooltip = offering ? CompanyPanelText.ShowInInvestments : string.Empty;
+            show.textScale = scale;
+            show.width = offering ? 110f : 160f;
+            show.relativePosition = new Vector3(width - 8f - show.width, 88f);
+            if (offering)
+            {
+                again.width = 96f;
+                again.textScale = scale;
+                again.relativePosition = new Vector3(
+                    show.relativePosition.x - 6f - again.width,
+                    88f
+                );
+                float left = again.relativePosition.x - 6f - 8f;
+                buy.textScale = scale;
+                sell.textScale = scale;
+                buy.width = wide ? left : (left - 6f) / 2f;
+                sell.width = buy.width;
+                sell.relativePosition = new Vector3(8f + buy.width + 6f, 88f);
+            }
+            else
+            {
+                buy.textScale = 0.8f;
+                sell.textScale = 0.8f;
+                sell.width = 96f;
+            }
         }
 
         private void Build(string prefix)
@@ -333,7 +370,23 @@ namespace FinanceOverhaul
                 0.8f
             );
             sell.eventClick += (c, p) => Trade(DialogSide.Sell);
-            UIButton show = FoButton.Add(
+            again = FoButton.Add(
+                section,
+                prefix + "ShowOffering",
+                CompanyPanelText.ShowOfferingShort,
+                new Vector2(96f, 30f),
+                0.75f
+            );
+            again.tooltip = CompanyPanelText.ShowOffering;
+            again.isVisible = false;
+            again.eventClick += (c, p) =>
+            {
+                if (shownCompany >= 0)
+                {
+                    IpoDialog.Reopen(shownCompany);
+                }
+            };
+            show = FoButton.Add(
                 section,
                 prefix + "Show",
                 CompanyPanelText.ShowInInvestments,

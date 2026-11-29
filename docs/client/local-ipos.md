@@ -48,7 +48,9 @@ level 2, the IPOs this year, and room on the local board.
 ## The IPO
 
 1. **Announcement:** City Brokerage chirps, and a dialog shows the company, its building, the
-   offering price and the dates. **View headquarters** takes the camera there.
+   offering price and the dates. **View headquarters** takes the camera there. Closed it? During the
+   offering window, **Offering** on the company's building panel, or its **Coming up** item in the
+   Investments tab's Feed, shows it again.
 2. **Offering window (7 days):** the city can buy up to 1,000 shares (a 10% stake) at the offering
    price. The price comes from what the business earns.
 3. **First trading day:** the price opens up or down from the offering price, usually a little up,

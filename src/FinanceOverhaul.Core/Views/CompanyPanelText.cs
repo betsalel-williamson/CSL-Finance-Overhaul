@@ -198,5 +198,23 @@ namespace FinanceOverhaul.Core
         {
             get { return Strings.Get("company.panel.show"); }
         }
+
+        /// <summary>"Show the offering": reopens the IPO dialog during the offering window.</summary>
+        public static string ShowOffering
+        {
+            get { return Strings.Get("company.panel.showOffering"); }
+        }
+
+        /// <summary>"Offering": the button's word in the offering window's crowded row.</summary>
+        public static string ShowOfferingShort
+        {
+            get { return Strings.Get("company.panel.showOfferingShort"); }
+        }
+
+        /// <summary>"Investments": Show in Investments' word in the offering window's row.</summary>
+        public static string ShowInInvestmentsShort
+        {
+            get { return Strings.Get("company.panel.showShort"); }
+        }
     }
 }

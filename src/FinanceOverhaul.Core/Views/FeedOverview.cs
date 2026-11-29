@@ -113,6 +113,12 @@ namespace FinanceOverhaul.Core
 
         /// <summary>On one day: big moves first, then highs and lows, listings, notices.</summary>
         public int Rank;
+
+        /// <summary>
+        /// A local company in its offering window: a click reopens its IPO dialog (decided
+        /// 2026-11-29). 0 for any other item.
+        /// </summary>
+        public int OfferingCompanyId;
     }
 
     /// <summary>
@@ -180,6 +186,7 @@ namespace FinanceOverhaul.Core
                         Symbol = c.Symbol,
                         Tone = FeedTone.Accent,
                         Days = days,
+                        OfferingCompanyId = c.Id,
                     }
                 );
             }

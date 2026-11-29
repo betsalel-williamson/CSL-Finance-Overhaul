@@ -1,0 +1,58 @@
+# Local IPOs: the IPO dialog reopens during the offering window (decided 2026-11-29, Figma UI Map
+# band 22 C): an "Offering" button (tooltip: Show the offering) in the headquarters' building panel, beside Buy and
+# Show in Investments, and a click on the company's Coming up item in the Feed. Gone once the
+# company trades. Everything listed is removed in cleanup; 100 shares at the offering price.
+name local ipos: the offering reopens from the building panel and the Feed
+local-ipos on
+investments-list on
+ipo-healthy-days 1
+ipo-scan
+ipo-dialog on
+ipo-list-now
+wait 1
+expect-visible FinanceOverhaulIpoDialog
+ipo-view
+wait 1.5
+expect-building-panel
+expect-hidden FinanceOverhaulIpoDialog
+expect-visible FinanceOverhaulBuildingShowOffering
+expect-text FinanceOverhaulBuildingShowOffering Offering
+expect-text FinanceOverhaulBuildingShow Investments
+expect-visible FinanceOverhaulBuildingShow
+expect-no-overflow FinanceOverhaulBuildingListing
+capture building-panel-show-offering
+click FinanceOverhaulBuildingShowOffering
+wait 1
+expect-visible FinanceOverhaulIpoDialog
+ipo-dialog close
+wait 0.5
+# bought in: Buy, Sell, Offering and Investments share the row
+ipo-buy 100
+wait 1.5
+expect-visible FinanceOverhaulBuildingSell
+expect-visible FinanceOverhaulBuildingShowOffering
+expect-no-overflow FinanceOverhaulBuildingListing
+capture building-panel-show-offering-held
+close-dialog
+show-economy
+wait 1.5
+click FinanceOverhaulInvestmentsOverviewTab-Feed
+wait 1
+feed-offering
+wait 1
+expect-visible FinanceOverhaulIpoDialog
+capture feed-show-offering
+ipo-dialog close
+wait 0.5
+# trading: the offering is over, the Feed item is gone and the button with it
+ipo-first-day
+wait 1.5
+expect-hidden FinanceOverhaulIpoDialog
+cleanup:
+click FinanceOverhaulInvestmentsOverviewTab-Market
+ipo-dialog close
+close-economy
+close-dialog
+ipo-remove-test
+local-ipos restore
+investments-list restore

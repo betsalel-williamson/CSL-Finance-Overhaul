@@ -161,6 +161,7 @@ namespace FinanceOverhaul.Core
                 "chirps.tip",
                 "What Chirper said about this stock lately: the city's own chirps and the mod's notices"
             },
+            { "overview.feed.openOffering", "Click to see the offering" },
             { "overview.feed.openChirp", "Click: open it in the Chirper" },
             {
                 "overview.feed.nothingLately",
@@ -514,6 +515,9 @@ namespace FinanceOverhaul.Core
             { "company.panel.holds.one", "City holds {0} of {1} shares · avg {2}" },
             { "company.panel.holds.other", "City holds {0} of {1} shares · avg {2}" },
             { "company.panel.show", "Show in Investments" },
+            { "company.panel.showOffering", "Show the offering" },
+            { "company.panel.showOfferingShort", "Offering" },
+            { "company.panel.showShort", "Investments" },
             {
                 "company.panel.historical.tip",
                 "A company listed on the Stock Exchange keeps its headquarters as a Historical building. It goes back to how it was if the company is bought out."

@@ -1,5 +1,5 @@
 using System; // Action, DateTime, Exception
-using System.Collections.Generic; // Queue
+using System.Collections.Generic; // HashSet, Queue
 // ColossalFramework.UI: UIButton, UIComponent, UIHorizontalAlignment, UILabel, UIPanel,
 //   UISlicedSprite, UISprite, UIView
 using ColossalFramework.UI;
@@ -50,6 +50,9 @@ namespace FinanceOverhaul
         private static readonly object Sync = new object();
         private static readonly Queue<int> Waiting = new Queue<int>();
 
+        // Companies whose dialog the player asked to see again: no pause and no sound.
+        private static readonly HashSet<int> Again = new HashSet<int>();
+
         /// <summary>Game UI tests: no dialog unless a scenario asks for it.</summary>
         public static bool Silenced;
 
@@ -86,12 +89,42 @@ namespace FinanceOverhaul
             SimulationManager.instance.SimulationPaused = true;
         }
 
+        /// <summary>
+        /// The player asked to see a company's offering again (its building panel, the Feed):
+        /// the same dialog, while its offering window is open, without pausing the game or the
+        /// sound (decided 2026-11-29). Not held back by the "don't show" preference: asked for.
+        /// </summary>
+        public static void Reopen(int companyId)
+        {
+            if (Current != null && Current.IsShown && Current.shownCompany == companyId)
+            {
+                return;
+            }
+
+            if (Current != null && Current.IsShown)
+            {
+                Current.Close();
+            }
+
+            lock (Sync)
+            {
+                Again.Add(companyId);
+                Waiting.Enqueue(companyId);
+            }
+
+            if (Current != null)
+            {
+                Current.nextCheck = 0f; // at once, not on the next half-second check
+            }
+        }
+
         /// <summary>Level unload: nothing waits for the next city.</summary>
         public static void Reset()
         {
             lock (Sync)
             {
                 Waiting.Clear();
+                Again.Clear();
             }
         }
 
@@ -126,6 +159,7 @@ namespace FinanceOverhaul
                 }
 
                 int id;
+                bool again;
                 lock (Sync)
                 {
                     if (Waiting.Count == 0)
@@ -134,12 +168,13 @@ namespace FinanceOverhaul
                     }
 
                     id = Waiting.Dequeue();
+                    again = Again.Remove(id);
                 }
 
                 LocalCompany company = CompanyDesk.CompanyOf(id);
                 if (company != null && company.Status == CompanyStatus.Offering)
                 {
-                    Build(company);
+                    Build(company, again);
                 }
             }
             catch (Exception ex)
@@ -243,7 +278,8 @@ namespace FinanceOverhaul
             CompanyHome.Show(company, true);
         }
 
-        private void Build(LocalCompany company)
+        /// <param name="again">Asked for again by the player: no fanfare.</param>
+        private void Build(LocalCompany company, bool again)
         {
             UIView view = UIView.GetAView();
             UIComponent stale = view.FindUIComponent(PanelName);
@@ -424,8 +460,14 @@ namespace FinanceOverhaul
             panel.BringToFront();
             panel.opacity = 0f; // fades in, as the game's dialogs do
             shownAt = Time.unscaledTime;
-            PlayFanfare();
-            ModLog.Info("ipo dialog: shown for " + company.Name);
+            if (!again)
+            {
+                PlayFanfare();
+            }
+
+            ModLog.Info(
+                "ipo dialog: shown for " + company.Name + (again ? " (again)" : string.Empty)
+            );
         }
 
         /// <summary>

@@ -59,6 +59,6 @@ crime") and its change. It is in the list's order.
 **Feed:** **Coming up** (companies about to start trading, orders close to their trigger or about to
 end, stocks about to unlock; shown only when something is) and **Lately** (big moves, 30-day highs
 and lows, new listings, and this session's [notices](./notices.md)). A click on an item that was a
-chirp opens it in the Chirper.
+chirp opens it in the Chirper. A click on a company about to go public shows its offering again.
 
 ![Feed view](./img/overview-feed.jpg)

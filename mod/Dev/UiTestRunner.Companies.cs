@@ -534,6 +534,56 @@ namespace FinanceOverhaul
                         "uitest: forgot " + CompanyDesk.TestForgetPacing() + " IPO day(s) of pacing"
                     );
                     break;
+                case "feed-offering":
+                {
+                    // feed-offering — clicks the Feed's Coming up item of this scenario's newest
+                    // company (in its offering window): it reopens the IPO dialog.
+                    if (ctx.TestCompanies.Count == 0)
+                    {
+                        r.Error = "this scenario listed no company";
+                        break;
+                    }
+
+                    LocalCompany newest = CompanyDesk.CompanyOf(
+                        ctx.TestCompanies[ctx.TestCompanies.Count - 1].Id
+                    );
+                    if (newest == null)
+                    {
+                        r.Error = "this scenario's company is gone";
+                        break;
+                    }
+
+                    string text = Strings.Format(
+                        "overview.feed.ipoSoon",
+                        string.IsNullOrEmpty(newest.Symbol)
+                            ? CompanyListing.SymbolOf(newest.Id)
+                            : newest.Symbol,
+                        newest.Name
+                    );
+                    UIComponent row = null;
+                    foreach (UILabel l in UIView.GetAView().GetComponentsInChildren<UILabel>())
+                    {
+                        if (
+                            l.isVisible
+                            && l.name.StartsWith(InvestmentsOverview.Name + "Feed-")
+                            && l.name.EndsWith("Text")
+                            && l.text == text
+                        )
+                        {
+                            row = l.parent;
+                        }
+                    }
+
+                    if (row == null)
+                    {
+                        r.Error = "no Feed item reads '" + text + "'";
+                        break;
+                    }
+
+                    row.SimulateClick();
+                    yield return null;
+                    break;
+                }
                 case "ipo-view":
                     // ipo-view — presses the dialog's View headquarters button.
                     if (IpoDialog.Current == null || !IpoDialog.Current.View())

@@ -4,9 +4,9 @@ using System.Diagnostics; // Stopwatch
 using System.Text; // Encoding, StringBuilder
 using ColossalFramework.Math; // Randomizer
 // FinanceOverhaul.Core: BoardView, BondText, BuildingKey, BusinessFacts, BusinessKind,
-//   BusinessKinds, BusinessSite, CandidateBook, CompaniesCodec, CompanyRegistry, IBusinessSource,
-//   IpoCardText, IpoChecklist, IpoDice, IpoEarnings, IpoEngine, IpoEvent, IpoEventKind, IpoRules,
-//   KindFacts, LocalCompany, ModSettings, Notice, NoticeText
+//   BusinessKinds, BusinessSite, CandidateBook, CompaniesCodec, CompanyRegistry, CompanyStatus,
+//   IBusinessSource, IpoCardText, IpoChecklist, IpoDice, IpoEarnings, IpoEngine, IpoEvent,
+//   IpoEventKind, IpoRules, KindFacts, LocalCompany, ModSettings, Notice, NoticeText
 using FinanceOverhaul.Core;
 
 // Game classes used without a using (global namespace, Assembly-CSharp): Building, BuildingInfo,
@@ -194,6 +194,22 @@ namespace FinanceOverhaul
                 LocalCompany c = registry == null ? null : registry.Find(companyId);
                 return c == null ? 0 : c.PriceCents;
             }
+        }
+
+        /// <summary>
+        /// Reopens a company's IPO dialog while its offering window is open (the Feed's
+        /// Coming up item; decided 2026-11-29). False if it is not in its offering window.
+        /// </summary>
+        public static bool ShowOffering(int companyId)
+        {
+            LocalCompany c = CompanyOf(companyId);
+            if (c == null || c.Status != CompanyStatus.Offering)
+            {
+                return false;
+            }
+
+            IpoDialog.Reopen(companyId);
+            return true;
         }
 
         /// <summary>The company with this id, or null.</summary>
