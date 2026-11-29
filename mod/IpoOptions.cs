@@ -1,6 +1,7 @@
 using System.Collections.Generic; // List
 // ColossalFramework.UI: LayoutDirection, UIAnchorStyle, UIButton, UIComponent, UIDropDown,
-//   UIHorizontalAlignment, UILabel, UIPanel, UISlider, UITextField, UIVerticalAlignment
+//   UIHorizontalAlignment, UILabel, UIPanel, UIScrollablePanel, UISlider, UITextField,
+//   UIVerticalAlignment
 using ColossalFramework.UI;
 // FinanceOverhaul.Core: IpoPresets, IpoRules, IpoTuning, IpoUserPreset, ModSettings, Strings,
 //   TuningAudience, TuningGroup, TuningPreset
@@ -66,6 +67,11 @@ namespace FinanceOverhaul
                             g.isVisible = v;
                         }
                     }
+
+                    // The page is much longer or shorter now: its scroll area and scroll bar
+                    // are worked out again, or the bar's thumb stays where it was (drawn in one
+                    // place, grabbed in another) until something else lays the page out.
+                    RefitPage(groups);
                 }
             );
             if (showAll is UIComponent box)
@@ -95,6 +101,27 @@ namespace FinanceOverhaul
             }
 
             RefreshPresets(settings);
+        }
+
+        /// <summary>The scrollable page around these groups lays itself out and fits its scroll bar again.</summary>
+        private static void RefitPage(List<UIComponent> groups)
+        {
+            foreach (UIComponent g in groups)
+            {
+                for (UIComponent c = g == null ? null : g.parent; c != null; c = c.parent)
+                {
+                    var page = c as UIScrollablePanel;
+                    if (page != null)
+                    {
+                        // Layout, scroll area and scroll bar, as on first show; it may scroll to
+                        // the top, so the place the player was at is put back.
+                        Vector2 at = page.scrollPosition;
+                        page.Reset();
+                        page.scrollPosition = at;
+                        return;
+                    }
+                }
+            }
         }
 
         /// <summary>
