@@ -87,7 +87,7 @@ namespace FinanceOverhaul
                     int sliders = 0;
                     foreach (UISlider s in root.GetComponentsInChildren<UISlider>())
                     {
-                        if (s.name.StartsWith("FinanceOverhaulIpoOption-"))
+                        if (s.name.StartsWith("FinanceOverhaulIpoOption-") && s.isVisible)
                         {
                             sliders++;
                         }
@@ -264,8 +264,8 @@ namespace FinanceOverhaul
                 }
                 case "expect-ipo-options":
                 {
-                    // expect-ipo-options N — the Options preview shows N Local IPOs sliders, each
-                    // label saying its value.
+                    // expect-ipo-options N — the Options preview shows N Local IPOs sliders (visible
+                    // ones), each label saying its value.
                     UIComponent root = FindControl(OptionsPreviewName, true);
                     if (root == null)
                     {
@@ -276,7 +276,8 @@ namespace FinanceOverhaul
                     int found = 0;
                     foreach (UISlider s in root.GetComponentsInChildren<UISlider>())
                     {
-                        if (!s.name.StartsWith("FinanceOverhaulIpoOption-"))
+                        // Only what the player sees: a hidden group's sliders do not count.
+                        if (!s.name.StartsWith("FinanceOverhaulIpoOption-") || !s.isVisible)
                         {
                             continue;
                         }

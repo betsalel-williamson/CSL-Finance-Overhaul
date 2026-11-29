@@ -7,6 +7,13 @@ ipo-show-all off
 options-preview release
 expect-ipo-options 0
 capture options-release-short
+# the box shows and hides the values in place, at once (no page rebuild)
+click FinanceOverhaulIpoShowAll
+wait 0.3
+expect-ipo-options 29
+click FinanceOverhaulIpoShowAll
+wait 0.3
+expect-ipo-options 0
 options-preview scroll 2000
 capture options-release-short-end
 ipo-show-all on

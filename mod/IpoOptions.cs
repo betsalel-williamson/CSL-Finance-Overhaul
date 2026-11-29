@@ -40,6 +40,7 @@ namespace FinanceOverhaul
         internal const string SaveAsName = "FinanceOverhaulIpoPresetSaveAs"; // not shown: a control name
         internal const string DeleteName = "FinanceOverhaulIpoPresetDelete"; // not shown: a control name
         internal const string SectionButtonPrefix = "FinanceOverhaulIpoSection-"; // not shown: a control name
+        internal const string ShowAllName = "FinanceOverhaulIpoShowAll"; // not shown: a control name
 
         /// <summary>The player's groups (every build, while Local IPOs is on).</summary>
         public static void AddPlayerGroups(UIHelperBase helper, ModSettings settings)
@@ -48,23 +49,29 @@ namespace FinanceOverhaul
             UIHelperBase presets = AddPresets(helper, settings);
 
             // The values themselves only when asked for (decided 2026-11-29: a player picks a
-            // preset; 29 sliders are for those who want them), in every build alike.
-            presets.AddCheckbox(
+            // preset; 29 sliders are for those who want them), in every build alike. They are
+            // built once and shown or hidden in place: no page rebuild, so the box answers at once.
+            var groups = new List<UIComponent>();
+            var showAll = presets.AddCheckbox(
                 Strings.Get("options.ipo.showAll"),
                 settings.IpoShowAllValues,
                 v =>
                 {
                     settings.IpoShowAllValues = v;
                     Mod.SaveSettings();
-                    OptionsRefresh.Schedule(); // the page is rebuilt with or without them
+                    foreach (UIComponent g in groups)
+                    {
+                        if (g != null)
+                        {
+                            g.isVisible = v;
+                        }
+                    }
                 }
             );
-            if (!settings.IpoShowAllValues)
+            if (showAll is UIComponent box)
             {
-                RefreshPresets(settings);
-                return;
+                box.name = ShowAllName;
             }
-
             foreach (
                 TuningGroup group in new[]
                 {
@@ -75,7 +82,16 @@ namespace FinanceOverhaul
                 }
             )
             {
-                AddGroup(helper, settings, group, TuningAudience.Player);
+                UIComponent content = Container(
+                    AddGroup(helper, settings, group, TuningAudience.Player)
+                );
+                // The whole group (its title and rule too) is the content's parent.
+                UIComponent whole = content == null ? null : content.parent;
+                if (whole != null)
+                {
+                    whole.isVisible = settings.IpoShowAllValues;
+                    groups.Add(whole);
+                }
             }
 
             RefreshPresets(settings);
