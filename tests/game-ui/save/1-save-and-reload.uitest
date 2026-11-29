@@ -1,0 +1,11 @@
+# Save round trip, part 1 (Road to 0.2.0 #10): with the city paused, writes what the mod keeps in
+# the save (every holding and its cost, open orders, bonds, local companies and the shares the city
+# holds in them), saves the city as "FO roundtrip" (the game adds the time; a file of its own: no save of the
+# player's is touched) and loads it back. The load ends this scenario; part 2 checks the result.
+# Not in the default run (it reloads the city): run it by path, then 2-after-reload.uitest.
+name save round trip: snapshot, save as its own file, load it back
+local-ipos on
+pause on
+save-snapshot roundtrip
+save-game FO roundtrip
+quick-load

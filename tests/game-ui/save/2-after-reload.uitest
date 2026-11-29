@@ -1,0 +1,7 @@
+# Save round trip, part 2: after part 1's load, what the mod keeps matches the snapshot taken
+# before the save: holdings and their cost, open orders, bonds, local companies and their shares.
+name save round trip: after the load the mod's data matches the snapshot
+expect-snapshot roundtrip
+pause off
+cleanup:
+local-ipos restore

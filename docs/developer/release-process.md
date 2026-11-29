@@ -30,7 +30,9 @@ leaves it alone.
 2. `CHANGELOG.md` has the new version; `package.json` carries the same version.
 3. In game with a release install: Options title reads **Finance Overhaul <version>**, no Built
    footer, no feature-flags group (preferences only); Content Manager shows the preview image; a
-   city loads with no mod warnings.
+   city loads with no mod warnings. Without driving the desktop: `options-preview release` in a dev
+   build shows the release Options page, and a release install loaded live logs
+   `mod enabled product=<version>` with no warnings.
 4. `mod/PreviewImage.png` is 512×512 (at most 644×644) and shows the current build.
 5. The player guide (`docs/client`) matches the release; it publishes to
    [GitHub Pages](https://betsalel-williamson.github.io/CSL-Finance-Overhaul/) on push (Astro

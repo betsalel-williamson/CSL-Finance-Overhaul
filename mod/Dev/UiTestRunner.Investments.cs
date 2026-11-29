@@ -50,7 +50,7 @@ namespace FinanceOverhaul
                 }
                 case "investments-sort":
                 {
-                    // investments-sort sync on|off, or Change|Symbol|Price|ValueHeld [currency] —
+                    // investments-sort sync on|off, keep, or Change|Symbol|Price|ValueHeld [currency] —
                     // the list's own sort settings (put back when the scenario ends).
                     if (Mod.Settings == null)
                     {
@@ -67,6 +67,15 @@ namespace FinanceOverhaul
                             Mod.Settings.InvestmentListSortReversed,
                             Mod.Settings.InvestmentListChangeAsCurrency,
                         };
+                    }
+
+                    if (a == "keep")
+                    {
+                        // investments-sort keep — the values set so far stay when the scenario
+                        // ends (for putting the player's own choice back).
+                        ctx.ListSortBefore = null;
+                        Mod.SaveSettings();
+                        break;
                     }
 
                     if (a == "sync")

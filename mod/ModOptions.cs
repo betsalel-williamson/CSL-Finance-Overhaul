@@ -82,7 +82,7 @@ namespace FinanceOverhaul
                 OnOrderLifetimeChanged
             );
             // The Investments list (being built): shown while its flag is on, and in dev builds.
-            if (Settings.InvestmentListEnabled || BuildInfo.ShowDevBuildIdentity)
+            if (Settings.InvestmentListEnabled || ModBuildInfo.IsDev)
             {
                 var sync =
                     group.AddCheckbox(
@@ -111,7 +111,7 @@ namespace FinanceOverhaul
                     ModLog.Info("notices enabled=" + v);
                 }
             );
-            if (BuildInfo.ShowDevBuildIdentity || Settings.CityBondsEnabled)
+            if (ModBuildInfo.IsDev || Settings.CityBondsEnabled)
             {
                 group.AddCheckbox(
                     Strings.Get("options.notices.coupons"),
@@ -132,7 +132,7 @@ namespace FinanceOverhaul
                 Settings.LocalIposEnabled,
                 OnLocalIposChanged
             );
-            if (Settings.LocalIposEnabled || BuildInfo.ShowDevBuildIdentity)
+            if (Settings.LocalIposEnabled || ModBuildInfo.IsDev)
             {
                 group.AddCheckbox(
                     Strings.Get("options.ipo.dialog"),
@@ -148,7 +148,7 @@ namespace FinanceOverhaul
 
             // Feature flags: whether a feature exists at all. Dev builds only; release builds
             // use ModSettings.PinReleaseFlags.
-            if (BuildInfo.ShowDevBuildIdentity)
+            if (ModBuildInfo.IsDev)
             {
                 UIHelperBase flags = helper.AddGroup(Strings.Get("options.flags"));
                 foreach (OrderKind kind in ModSettings.OrderKinds)

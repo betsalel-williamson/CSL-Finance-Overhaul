@@ -122,6 +122,10 @@ name with a space in it), `ipo-area-panel` (opens the industry area's own panel 
 newest company, an area; scenario 78), `investments-list on|off|restore` (the "Investments list and
 research" flag), `investments-sort sync on|off` or `investments-sort SORT [currency]` (the list's
 own sort settings, put back after), `investments-group on|off` (the list's Group button),
+`options-preview release` (the Options page as a release build shows it: no feature flags, no Built
+footer), `save-snapshot NAME` / `expect-snapshot NAME` (what the mod keeps in the save, written
+before and compared after a load), `save-game NAME` (the game's quick save under a name of its own;
+the game adds the time) and `quick-load` (loads it back; the scenario ends with the load),
 `investments-scroll PIXELS` (moves that list as the wheel would),
 `expect-investments SECTION SYMBOL` (the stock is in Portfolio, Local or All, or `none`; logs the
 list; scenarios 79 and 80), `log-modal` (dev: which control holds the game's modal and which is
@@ -179,3 +183,12 @@ command with the Glucose solver and compares the outcome with the command's `exp
 promise holds, 1 = a known gap or a reachability run); it exits 1 on any surprise. Needs Java and
 the Alloy 6 jar (`FO_ALLOY_JAR`, default `~/.cache/factory/org.alloytools.alloy.dist.jar`). About
 eight minutes, so it is not part of `hooks:agent-validate`; run it whenever the save design changes.
+
+## Save round trip (in game)
+
+`tests/game-ui/save/1-save-and-reload.uitest` pauses the city, writes a snapshot of what the mod
+keeps in the save (holdings and their cost, open orders, bonds, local companies and the city's
+shares in them), saves the city as `FO roundtrip<time>` and loads it back; then
+`tests/game-ui/save/2-after-reload.uitest` compares. Run them by path, one after the other (the load
+ends the first). They are outside the default run because they reload the city. Loading a city
+without the mod still needs the player (Content Manager).

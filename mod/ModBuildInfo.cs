@@ -11,13 +11,23 @@ namespace FinanceOverhaul
     /// </summary>
     internal static class ModBuildInfo
     {
+        /// <summary>
+        /// Game UI tests (dev builds): show the Options page as a release build would, to check
+        /// it in game. Always false in a release build, which has no test runner.
+        /// </summary>
+        internal static bool PreviewRelease;
+
+        /// <summary>A dev build showing itself as one (not while previewing the release look).</summary>
+        internal static bool IsDev
+        {
+            get { return BuildInfo.ShowDevBuildIdentity && !PreviewRelease; }
+        }
+
         public static string OptionsTitle
         {
             get
             {
-                string version = BuildInfo.ShowDevBuildIdentity
-                    ? GetAssemblyIdentityDisplay()
-                    : GetProductVersionDisplay();
+                string version = IsDev ? GetAssemblyIdentityDisplay() : GetProductVersionDisplay();
                 if (string.IsNullOrEmpty(version))
                 {
                     return "Finance Overhaul";
@@ -66,7 +76,7 @@ namespace FinanceOverhaul
 
         internal static string GetBuildInfoFooterDisplay()
         {
-            if (!BuildInfo.ShowDevBuildIdentity)
+            if (!IsDev)
             {
                 return null;
             }
@@ -82,7 +92,7 @@ namespace FinanceOverhaul
 
         internal static string GetBuildInfoLocalDisplay()
         {
-            if (!BuildInfo.ShowDevBuildIdentity)
+            if (!IsDev)
             {
                 return null;
             }

@@ -244,6 +244,13 @@ namespace FinanceOverhaul
                 ctx.ListSortBefore = null;
             }
 
+            // The player's own values are back: written to the settings file too, or a step that
+            // saved the settings mid-scenario would leave a test's value there for the next load.
+            if (Mod.Settings != null)
+            {
+                Mod.SaveSettings();
+            }
+
             RemoveTestCompanies(ctx);
             foreach (string notice in ctx.FeedNotices)
             {
@@ -335,6 +342,7 @@ namespace FinanceOverhaul
                 IpoOptionSteps,
                 IpoSiteSteps,
                 StressSteps,
+                SaveSteps,
             };
             foreach (StepGroup group in groups)
             {

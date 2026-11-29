@@ -49,10 +49,13 @@ namespace FinanceOverhaul
                         Object.Destroy(old.gameObject);
                     }
 
-                    if (a != "on")
+                    if (a != "on" && a != "release")
                     {
                         break;
                     }
+
+                    // release: as a release build shows it (no feature flags, no Built footer).
+                    ModBuildInfo.PreviewRelease = a == "release";
 
                     UIView view = UIView.GetAView();
                     var root = view.AddUIComponent(typeof(UIScrollablePanel)) as UIScrollablePanel;
@@ -66,6 +69,7 @@ namespace FinanceOverhaul
                     root.autoLayoutPadding = new RectOffset(10, 10, 10, 0);
                     root.clipChildren = true;
                     ModOptions.Build(new UIHelper(root));
+                    ModBuildInfo.PreviewRelease = false;
                     int sliders = 0;
                     foreach (UISlider s in root.GetComponentsInChildren<UISlider>())
                     {
