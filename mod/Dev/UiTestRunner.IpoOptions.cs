@@ -1,10 +1,10 @@
 using System.Collections; // IEnumerator
 using System.Collections.Generic; // List
-// ColossalFramework.UI: UIButton, UIComponent, UIHitInfo, UILabel, UIMouseButton,
-//   UIMouseEventParameter, UIPanel, UIScrollablePanel, UIScrollbar, UISlider, UITextField, UIView
+// ColossalFramework.UI: UIButton, UIComponent, UIHitInfo, UILabel, UIPanel, UIScrollablePanel,
+//   UIScrollbar, UISlider, UITextField, UIView
 using ColossalFramework.UI;
 using FinanceOverhaul.Core; // IpoRules, IpoTuning, IpoUserPreset, ModSettings
-using UnityEngine; // Color32, Mathf, Ray, Resources, Screen, Vector2, Vector3, WaitForSeconds
+using UnityEngine; // Color32, Mathf, Resources, Screen, Vector2, Vector3, WaitForSeconds
 
 // Game classes used without a using (global namespace, Assembly-CSharp): OptionsMainPanel
 
@@ -153,27 +153,18 @@ namespace FinanceOverhaul
                         break;
                     }
 
-                    if (a == "press-beside")
+                    if (a == "press-on")
                     {
-                        // options-window press-beside NAME — a mouse press on the row around that
-                        // control (its sentence and background), not on the control itself.
-                        UIComponent near = FindControl(b);
-                        if (near == null || near.parent == null)
+                        // options-window press-on NAME — a mouse press lands on that control, as
+                        // a selected slider's watcher (SliderLetGo) hands it over.
+                        UIComponent pressed = FindControl(b);
+                        if (pressed == null)
                         {
                             r.Error = b + " is not shown";
                             break;
                         }
 
-                        var press = new UIMouseEventParameter(
-                            near.parent,
-                            UIMouseButton.Left,
-                            1,
-                            new Ray(),
-                            Vector2.zero,
-                            Vector2.zero,
-                            0f
-                        );
-                        GameInternals.Ui.MouseDown.Invoke(near.parent, new object[] { press });
+                        IpoOptions.LetGoUnlessOn(pressed);
                         yield return null;
                         break;
                     }
@@ -199,6 +190,12 @@ namespace FinanceOverhaul
                         if (slider == null)
                         {
                             r.Error = b + " is not a shown slider";
+                            break;
+                        }
+
+                        if (slider.GetComponent<SliderLetGo>() == null)
+                        {
+                            r.Error = b + " has no SliderLetGo: a press off it would not let it go";
                             break;
                         }
 

@@ -212,12 +212,6 @@ namespace FinanceOverhaul
                 "OnMouseWheelEvenIfInactive"
             );
 
-            /// <summary>A mouse press as the game delivers it: to a control, then up its parents.</summary>
-            public static readonly MethodInfo MouseDown = AccessTools.Method(
-                typeof(UIComponent),
-                "OnMouseDown"
-            );
-
             public static readonly MethodInfo SliderUpdateValueIndicators = AccessTools.Method(
                 typeof(UISlider),
                 "UpdateValueIndicators",

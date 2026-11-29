@@ -24,8 +24,10 @@ expect-ipo-option ipo.dailySwingPercent 3
 options-window reveal FinanceOverhaulIpoOption-ipo.dailySwingPercent
 capture options-slider-selected
 # let go: the selected look goes, and the wheel scrolls the page again
-# a click beside it in the same group (its sentence, the background) lets it go too
-options-window press-beside FinanceOverhaulIpoOption-ipo.dailySwingPercent
+# a press on the slider itself keeps it; a press anywhere else (here the show-all box) lets it go
+options-window press-on FinanceOverhaulIpoOption-ipo.dailySwingPercent
+options-window expect-selected FinanceOverhaulIpoOption-ipo.dailySwingPercent
+options-window press-on FinanceOverhaulIpoShowAll
 options-window expect-unselected FinanceOverhaulIpoOption-ipo.dailySwingPercent
 cleanup:
 ipo-options-put-back

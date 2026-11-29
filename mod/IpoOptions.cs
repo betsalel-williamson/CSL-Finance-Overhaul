@@ -104,7 +104,11 @@ namespace FinanceOverhaul
             RefreshPresets(settings);
         }
 
-        /// <summary>A click anywhere but on the selected slider lets it go.</summary>
+        /// <summary>
+        /// A press anywhere but on the selected slider lets it go. The game moves focus only to a
+        /// control that takes it, so a press on a sentence, a Min or Max, a group's background,
+        /// the scroll bar or the mod list would leave the slider selected.
+        /// </summary>
         internal static void LetGoUnlessOn(UIComponent clicked)
         {
             foreach (Row row in rows)
@@ -533,17 +537,10 @@ namespace FinanceOverhaul
                     row.Slider.scrollWheelAmount = row.Slider.stepSize; // one notch, one step
                     row.Slider.eventLostFocus += (c, p) => Mod.SaveSettings(); // wheel steps too
                     ShowSelected(row);
+                    row.Slider.gameObject.AddComponent<SliderLetGo>();
                 }
 
                 rows.Add(row);
-            }
-
-            UIComponent box = Container(group);
-            if (box != null)
-            {
-                // The game moves focus only to a control that takes it: a click on a sentence,
-                // the Min and Max or the group's background would leave the slider selected.
-                box.eventMouseDown += (c, p) => LetGoUnlessOn(p.source);
             }
 
             AddSectionButtons(group, settings, which);
