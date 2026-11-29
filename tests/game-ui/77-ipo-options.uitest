@@ -8,6 +8,11 @@ ipo-show-all on
 ipo-options-keep
 options-window open
 expect-ipo-options 40
+# start from the defaults, whatever the player has set (ipo-options-keep puts theirs back)
+ipo-section Listing Default
+ipo-section Candidates Default
+ipo-section Prices Default
+ipo-section BuyoutsAndClosing Default
 capture ipo-options
 # typing a number: kept in range, snapped to its step, nonsense ignored; put back at the end
 ipo-option-type ipo.exchangeLevel 4

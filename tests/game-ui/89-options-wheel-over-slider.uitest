@@ -1,6 +1,7 @@
 # The game's real Options window on this mod's page: the mouse wheel over a slider scrolls the page
 # like anywhere else on it, and leaves the value alone, until the slider is clicked (has focus);
-# then the wheel moves the slider and the page stays. The player's values are put back.
+# then it looks selected (its handle and sentence in the accent colour), the wheel moves it and the
+# page stays; letting go puts the look back. The player's values are put back.
 name options window: the wheel over a slider scrolls the page until the slider is clicked
 local-ipos on
 ipo-options-keep
@@ -11,11 +12,20 @@ wheel FinanceOverhaulIpoOption-ipo.dailySwingPercent -2
 wait 0.3
 options-window expect-moved
 expect-ipo-option ipo.dailySwingPercent 2
+options-window expect-unselected FinanceOverhaulIpoOption-ipo.dailySwingPercent
+# clicked (focus): it looks selected, and the wheel moves it (up: higher) while the page stays
 options-window remember
 options-window focus FinanceOverhaulIpoOption-ipo.dailySwingPercent
+options-window expect-selected FinanceOverhaulIpoOption-ipo.dailySwingPercent
 wheel FinanceOverhaulIpoOption-ipo.dailySwingPercent 1
 wait 0.3
 options-window expect-still
+expect-ipo-option ipo.dailySwingPercent 3
+options-window reveal FinanceOverhaulIpoOption-ipo.dailySwingPercent
+capture options-slider-selected
+# let go: the selected look goes, and the wheel scrolls the page again
+options-window unfocus FinanceOverhaulIpoOption-ipo.dailySwingPercent
+options-window expect-unselected FinanceOverhaulIpoOption-ipo.dailySwingPercent
 cleanup:
 ipo-options-put-back
 options-window close

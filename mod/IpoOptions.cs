@@ -7,7 +7,7 @@ using ColossalFramework.UI;
 //   TuningAudience, TuningGroup, TuningPreset
 using FinanceOverhaul.Core;
 using ICities; // UIHelperBase
-using UnityEngine; // RectOffset, Vector2, Vector3
+using UnityEngine; // Color32, RectOffset, Vector2, Vector3
 
 // Game classes used without a using (global namespace, Assembly-CSharp): UIHelper
 
@@ -102,6 +102,42 @@ namespace FinanceOverhaul
             }
 
             RefreshPresets(settings);
+        }
+
+        /// <summary>
+        /// A clicked slider (it has focus, and the wheel moves it) looks selected: its handle
+        /// and its sentence in the accent colour, back to the game's own when it lets go.
+        /// </summary>
+        private static void ShowSelected(Row row)
+        {
+            UISlider slider = row.Slider;
+            UIComponent thumb = slider.thumbObject;
+            Color32 thumbColour = thumb == null ? FoTheme.Untinted : thumb.color;
+            Color32 labelColour = row.Label == null ? FoTheme.GameText : row.Label.textColor;
+            slider.eventGotFocus += (c, p) =>
+            {
+                if (thumb != null)
+                {
+                    thumb.color = FoTheme.Accent;
+                }
+
+                if (row.Label != null)
+                {
+                    row.Label.textColor = FoTheme.Accent;
+                }
+            };
+            slider.eventLostFocus += (c, p) =>
+            {
+                if (thumb != null)
+                {
+                    thumb.color = thumbColour;
+                }
+
+                if (row.Label != null)
+                {
+                    row.Label.textColor = labelColour;
+                }
+            };
         }
 
         /// <summary>
@@ -466,6 +502,9 @@ namespace FinanceOverhaul
                     // Saved once the player lets go, not on every step of a drag.
                     row.Slider.eventMouseUp += (c, p) => Mod.SaveSettings();
                     row.Slider.canFocus = true; // a click gives it the wheel
+                    row.Slider.scrollWheelAmount = row.Slider.stepSize; // one notch, one step
+                    row.Slider.eventLostFocus += (c, p) => Mod.SaveSettings(); // wheel steps too
+                    ShowSelected(row);
                 }
 
                 rows.Add(row);

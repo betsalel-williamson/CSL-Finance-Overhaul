@@ -4,7 +4,7 @@ using System.Collections.Generic; // List
 //   UIScrollbar, UISlider, UITextField, UIView
 using ColossalFramework.UI;
 using FinanceOverhaul.Core; // IpoRules, IpoTuning, IpoUserPreset, ModSettings
-using UnityEngine; // Mathf, Resources, Screen, Vector2, Vector3, WaitForSeconds
+using UnityEngine; // Color32, Mathf, Resources, Screen, Vector2, Vector3, WaitForSeconds
 
 // Game classes used without a using (global namespace, Assembly-CSharp): OptionsMainPanel
 
@@ -118,6 +118,84 @@ namespace FinanceOverhaul
                                 + " → "
                                 + y.ToString("0")
                         );
+                        break;
+                    }
+
+                    if (a == "reveal")
+                    {
+                        // options-window reveal NAME — the page scrolls that control into view.
+                        UIComponent shown = FindControl(b);
+                        for (
+                            UIComponent up = shown == null ? null : shown.parent;
+                            up != null;
+                            up = up.parent
+                        )
+                        {
+                            var around = up as UIScrollablePanel;
+                            if (around != null)
+                            {
+                                // The game's ScrollIntoView reads the control's position in its
+                                // own parent; this one sits in groups, so measure from the page.
+                                float down =
+                                    shown.absolutePosition.y
+                                    - around.absolutePosition.y
+                                    + around.scrollPosition.y
+                                    - around.height / 2f;
+                                around.scrollPosition = new Vector2(
+                                    around.scrollPosition.x,
+                                    Mathf.Max(0f, down)
+                                );
+                                break;
+                            }
+                        }
+
+                        yield return null;
+                        break;
+                    }
+
+                    if (a == "unfocus")
+                    {
+                        // options-window unfocus NAME — that control lets go of focus.
+                        UIComponent let = FindControl(b);
+                        if (let != null)
+                        {
+                            let.Unfocus();
+                        }
+
+                        yield return null;
+                        break;
+                    }
+
+                    if (a == "expect-selected" || a == "expect-unselected")
+                    {
+                        // options-window expect-selected|expect-unselected NAME — a slider has
+                        // focus and looks selected (its handle in the accent colour), or neither.
+                        var slider = FindControl(b) as UISlider;
+                        if (slider == null)
+                        {
+                            r.Error = b + " is not a shown slider";
+                            break;
+                        }
+
+                        bool want = a == "expect-selected";
+                        Color32 thumb =
+                            slider.thumbObject == null ? FoTheme.Clear : slider.thumbObject.color;
+                        bool accent =
+                            thumb.r == FoTheme.Accent.r
+                            && thumb.g == FoTheme.Accent.g
+                            && thumb.b == FoTheme.Accent.b;
+                        if (slider.hasFocus != want || accent != want)
+                        {
+                            r.Error =
+                                b
+                                + " focus="
+                                + slider.hasFocus
+                                + " accent handle="
+                                + accent
+                                + ", expected "
+                                + (want ? "selected" : "not selected");
+                        }
+
                         break;
                     }
 
