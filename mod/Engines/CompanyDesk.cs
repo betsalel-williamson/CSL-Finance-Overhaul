@@ -98,6 +98,24 @@ namespace FinanceOverhaul
         public static double LastScanMilliseconds { get; private set; }
 
         /// <summary>
+        /// The last daily scan run by the game's own daily step (not a test's): its game day,
+        /// how long it took, and whether it ran on Unity's main (render) thread.
+        /// </summary>
+        public static int DailyScanDay { get; private set; } = -1;
+
+        public static double DailyScanMilliseconds { get; private set; }
+        public static bool DailyScanOnMainThread { get; private set; }
+
+        // Unity's main thread, noted when the desk is first used from it (OnLevelLoaded).
+        private static int mainThreadId = -1;
+
+        /// <summary>Main thread: remembers it, so the daily scan can say where it ran.</summary>
+        public static void NoteMainThread()
+        {
+            mainThreadId = System.Threading.Thread.CurrentThread.ManagedThreadId;
+        }
+
+        /// <summary>
         /// Per kind, how many businesses failed each health condition in the last scan (a
         /// business can fail several): not top level, a problem icon, understaffed, not among
         /// the larger employers of its kind (with that kind's jobs floor), land value too low;
@@ -157,7 +175,13 @@ namespace FinanceOverhaul
             }
 
             lastScanDay = today;
+            Stopwatch daily = Stopwatch.StartNew();
             Scan();
+            daily.Stop();
+            DailyScanMilliseconds = daily.Elapsed.TotalMilliseconds;
+            DailyScanOnMainThread =
+                System.Threading.Thread.CurrentThread.ManagedThreadId == mainThreadId;
+            DailyScanDay = today;
             Step(today, newListings);
         }
 

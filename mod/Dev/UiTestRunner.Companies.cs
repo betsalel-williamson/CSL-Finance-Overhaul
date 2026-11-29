@@ -5,7 +5,7 @@ using ColossalFramework.UI; // UICheckBox, UIComponent, UILabel, UISprite, UITex
 // FinanceOverhaul.Core: BoardView, BuildingFraming, BusinessSite, CompanyStatus, IpoCardText,
 //   IpoRules, IpoUserPreset, KindFacts, KindState, KindStatus, LocalCompany, Strings
 using FinanceOverhaul.Core;
-using UnityEngine; // Mathf, WaitForSeconds
+using UnityEngine; // Mathf, Time, WaitForSeconds
 
 // Game classes used without a using (global namespace, Assembly-CSharp): Building, BuildingManager,
 //   BuySellInvestmentPanel, CameraController, DistrictAreaResourceData, DistrictManager,
@@ -570,6 +570,53 @@ namespace FinanceOverhaul
                     }
 
                     break;
+                case "expect-daily-scan":
+                {
+                    // expect-daily-scan MAX_MS — lets the game run to its next daily step and
+                    // logs how long the real daily Local IPOs scan took and which thread it ran
+                    // on; fails if it ran on Unity's main (render) thread or took over MAX_MS.
+                    CompanyDesk.NoteMainThread(); // steps run on the main thread
+                    SimulationManager sim = SimulationManager.instance;
+                    bool paused = sim.SimulationPaused;
+                    int before = CompanyDesk.DailyScanDay;
+                    sim.SimulationPaused = false;
+                    float deadline = Time.unscaledTime + 60f;
+                    while (CompanyDesk.DailyScanDay == before && Time.unscaledTime < deadline)
+                    {
+                        yield return new WaitForSeconds(0.25f);
+                    }
+
+                    sim.SimulationPaused = paused;
+                    if (CompanyDesk.DailyScanDay == before)
+                    {
+                        r.Error = "no daily scan ran within a minute (is Local IPOs on?)";
+                        break;
+                    }
+
+                    double ms = CompanyDesk.DailyScanMilliseconds;
+                    ModLog.Info(
+                        "uitest: daily scan on day "
+                            + CompanyDesk.DailyScanDay
+                            + ": "
+                            + CompanyDesk.LastBusinesses
+                            + " business(es) in "
+                            + ms.ToString("0.0")
+                            + " ms on the "
+                            + (CompanyDesk.DailyScanOnMainThread ? "main (render)" : "simulation")
+                            + " thread"
+                    );
+                    if (CompanyDesk.DailyScanOnMainThread)
+                    {
+                        r.Error = "the daily scan ran on the main (render) thread";
+                    }
+                    else if (ms > ParseFloat(a, 250f))
+                    {
+                        r.Error =
+                            "the daily scan took " + ms.ToString("0.0") + " ms (over " + a + ")";
+                    }
+
+                    break;
+                }
                 case "feed-offering":
                 {
                     // feed-offering — clicks the Feed's Coming up item of this scenario's newest

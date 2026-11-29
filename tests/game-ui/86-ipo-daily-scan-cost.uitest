@@ -1,0 +1,10 @@
+# Local IPOs: the real daily scan (the game's own daily step, not a test's) runs on the game's
+# simulation thread, never on Unity's main (render) thread, so it cannot drop frames; logs its time
+# for three game days and fails over 250 ms. Reads only.
+name local ipos: the daily scan runs on the simulation thread and stays quick
+local-ipos on
+expect-daily-scan 250
+expect-daily-scan 250
+expect-daily-scan 250
+cleanup:
+local-ipos restore
