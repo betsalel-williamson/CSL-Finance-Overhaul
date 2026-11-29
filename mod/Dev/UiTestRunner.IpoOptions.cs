@@ -14,6 +14,8 @@ namespace FinanceOverhaul
     /// <summary>Game UI test commands: the Local IPOs options (types, presets, the preview) and putting them back.</summary>
     public partial class UiTestRunner
     {
+        private float rememberedScroll;
+
         private IEnumerator IpoOptionSteps(
             string line,
             string cmd,
@@ -48,6 +50,67 @@ namespace FinanceOverhaul
                         }
 
                         yield return new WaitForSeconds(0.8f);
+                        break;
+                    }
+
+                    if (a == "remember" || a == "expect-moved" || a == "expect-still")
+                    {
+                        // remember the page's scroll; expect-moved / expect-still compare with it.
+                        UIComponent near = FindControl(IpoOptions.ShowAllName, true);
+                        UIScrollablePanel scrolled = null;
+                        for (
+                            UIComponent c = near == null ? null : near.parent;
+                            c != null && scrolled == null;
+                            c = c.parent
+                        )
+                        {
+                            scrolled = c as UIScrollablePanel;
+                        }
+
+                        if (scrolled == null)
+                        {
+                            r.Error = "the Options window is not open on this mod's page";
+                            break;
+                        }
+
+                        float y = scrolled.scrollPosition.y;
+                        if (a == "remember")
+                        {
+                            rememberedScroll = y;
+                        }
+                        else if ((a == "expect-moved") == (Mathf.Abs(y - rememberedScroll) < 1f))
+                        {
+                            r.Error =
+                                "the page "
+                                + (a == "expect-moved" ? "did not scroll" : "scrolled")
+                                + " ("
+                                + rememberedScroll.ToString("0")
+                                + " → "
+                                + y.ToString("0")
+                                + ")";
+                        }
+
+                        ModLog.Info(
+                            "uitest: options page scroll "
+                                + rememberedScroll.ToString("0")
+                                + " → "
+                                + y.ToString("0")
+                        );
+                        break;
+                    }
+
+                    if (a == "focus")
+                    {
+                        // options-window focus NAME — gives that control focus, as a click would.
+                        UIComponent target = FindControl(b);
+                        if (target == null)
+                        {
+                            r.Error = b + " is not shown";
+                            break;
+                        }
+
+                        target.Focus();
+                        yield return null;
                         break;
                     }
 

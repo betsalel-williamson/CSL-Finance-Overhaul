@@ -1,7 +1,7 @@
 using System.Collections.Generic; // List
 // ColossalFramework.UI: LayoutDirection, UIAnchorStyle, UIButton, UIComponent, UIDropDown,
-//   UIHorizontalAlignment, UILabel, UIPanel, UIScrollablePanel, UISlider, UITextField,
-//   UIVerticalAlignment
+//   UIHorizontalAlignment, UILabel, UIMouseEventParameter, UIPanel, UIScrollablePanel, UISlider,
+//   UITextField, UIVerticalAlignment
 using ColossalFramework.UI;
 // FinanceOverhaul.Core: IpoPresets, IpoRules, IpoTuning, IpoUserPreset, ModSettings, Strings,
 //   TuningAudience, TuningGroup, TuningPreset
@@ -42,6 +42,7 @@ namespace FinanceOverhaul
         internal const string DeleteName = "FinanceOverhaulIpoPresetDelete"; // not shown: a control name
         internal const string SectionButtonPrefix = "FinanceOverhaulIpoSection-"; // not shown: a control name
         internal const string ShowAllName = "FinanceOverhaulIpoShowAll"; // not shown: a control name
+        internal const string SliderPrefix = "FinanceOverhaulIpoOption-"; // not shown: a control name
 
         /// <summary>The player's groups (every build, while Local IPOs is on).</summary>
         public static void AddPlayerGroups(UIHelperBase helper, ModSettings settings)
@@ -101,6 +102,41 @@ namespace FinanceOverhaul
             }
 
             RefreshPresets(settings);
+        }
+
+        /// <summary>
+        /// The wheel over one of these sliders scrolls the page, as anywhere else on it, until
+        /// the player clicks the slider (it then has focus, and the wheel moves it). The game's
+        /// slider took every turn of the wheel that passed over it, so the page stopped there.
+        /// Called before the slider's own handling; true when the page took the wheel.
+        /// </summary>
+        internal static bool WheelOverSlider(UISlider slider, UIMouseEventParameter p)
+        {
+            if (
+                slider == null
+                || slider.hasFocus
+                || slider.name == null
+                || !slider.name.StartsWith(SliderPrefix)
+            )
+            {
+                return false; // another slider, or clicked: the slider's own wheel
+            }
+
+            for (UIComponent up = slider.parent; up != null; up = up.parent)
+            {
+                var page = up as UIScrollablePanel;
+                if (page != null)
+                {
+                    page.scrollPosition = new Vector2(
+                        page.scrollPosition.x,
+                        page.scrollPosition.y - p.wheelDelta * page.scrollWheelAmount
+                    );
+                    p.Use();
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>The scrollable page around these groups lays itself out and fits its scroll bar again.</summary>
@@ -426,9 +462,10 @@ namespace FinanceOverhaul
                 AddFieldAndEnds(settings, row);
                 if (row.Slider != null)
                 {
-                    row.Slider.name = "FinanceOverhaulIpoOption-" + tuning.Key; // not shown: a control name
+                    row.Slider.name = SliderPrefix + tuning.Key;
                     // Saved once the player lets go, not on every step of a drag.
                     row.Slider.eventMouseUp += (c, p) => Mod.SaveSettings();
+                    row.Slider.canFocus = true; // a click gives it the wheel
                 }
 
                 rows.Add(row);

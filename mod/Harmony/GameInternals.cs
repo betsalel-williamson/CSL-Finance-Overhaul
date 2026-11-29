@@ -200,6 +200,12 @@ namespace FinanceOverhaul
 
         internal static class Ui
         {
+            /// <summary>A slider's own wheel handling (it moves the value and keeps the event).</summary>
+            public static readonly MethodInfo SliderWheel = AccessTools.Method(
+                typeof(UISlider),
+                "OnMouseWheel"
+            );
+
             /// <summary>The mouse wheel as the game delivers it: to a control, then up its parents.</summary>
             public static readonly MethodInfo MouseWheel = AccessTools.Method(
                 typeof(UIComponent),

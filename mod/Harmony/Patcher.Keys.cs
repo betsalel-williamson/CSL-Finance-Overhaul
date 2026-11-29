@@ -1,4 +1,5 @@
 using System; // Exception
+using ColossalFramework.UI; // UIMouseEventParameter, UISlider
 using HarmonyLib; // Harmony
 
 namespace FinanceOverhaul
@@ -12,7 +13,25 @@ namespace FinanceOverhaul
             // left to close; the Stock Monitor takes its turn before that. SteamEscape is the
             // same list for a controller's menu button.
             return TryPatch(harmony, GameInternals.Keys.Escape, nameof(EscapePrefix), null)
-                + TryPatch(harmony, GameInternals.Keys.SteamEscape, nameof(EscapePrefix), null);
+                + TryPatch(harmony, GameInternals.Keys.SteamEscape, nameof(EscapePrefix), null)
+                + TryPatch(harmony, GameInternals.Ui.SliderWheel, nameof(SliderWheelPrefix), null);
+        }
+
+        /// <summary>
+        /// False skips the slider's own wheel handling: one of the mod's Options sliders, not
+        /// clicked, lets the wheel scroll the page instead (<see cref="IpoOptions.WheelOverSlider"/>).
+        /// </summary>
+        private static bool SliderWheelPrefix(UISlider __instance, UIMouseEventParameter p)
+        {
+            try
+            {
+                return !IpoOptions.WheelOverSlider(__instance, p);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Warn("keys: slider wheel handling failed: " + ex.Message);
+                return true;
+            }
         }
 
         /// <summary>False skips the game's own handling: the press closed the IPO dialog or the Stock Monitor.</summary>
