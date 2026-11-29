@@ -19,15 +19,20 @@ Open **Options → Finance Overhaul**.
 **Local IPOs: businesses from your city go public** turns the feature on or off (on unless you turn
 it off; players updating from 0.1.0 are asked once when a city loads).
 
+**Presets** pick how lively Local IPOs are: **Less likely**, **Default** or **More likely**, or
+**Save as…** to keep your own values under a name (Delete removes one). Most players need nothing
+more. Tick **Show every Local IPOs value** to see and change each value:
+
 Every value [Local IPOs](./local-ipos.md) uses is an option, in four groups: **when companies list**
 (Stock Exchange level, squares of a kind, listings per map tile, the most at once and in a year),
 **which businesses can list** (healthy days, size, land value, industry area level, factory
 production), **prices** (offering window, price from earnings, first-day jump) and **buy-outs and
 closing**. Each row has a slider and a box to type the value.
 
-**Presets** at the top: **Less likely**, **Default** and **More likely**, or **Save as…** to keep
-your own values under a name (Delete removes one). Each group also has its own Less likely, Defaults
-and More likely buttons. A change applies from the next game day.
+Each group also has its own Less likely, Defaults and More likely buttons. A change applies from the
+next game day.
 
-**Copy build info** puts the version on your clipboard; paste it into bug reports. Stock Monitor
-settings are under its own gear button (see [Stock Monitor](./stock-monitor.md)).
+**Detailed log (for bug reports)** makes the mod write what it does to `finance-overhaul.log` in
+your temp folder; leave it off otherwise (the mod then writes only warnings and a few lines a
+session). **Copy build info** puts the version on your clipboard; paste it into bug reports. Stock
+Monitor settings are under its own gear button (see [Stock Monitor](./stock-monitor.md)).

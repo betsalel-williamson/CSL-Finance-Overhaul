@@ -1,0 +1,17 @@
+# Options as a release build shows them (decided 2026-11-29): preferences only, the Local IPOs
+# presets with "Show every Local IPOs value" (off: no sliders; on: all 29), and "Detailed log (for
+# bug reports)" at the end. The player's own choice is put back.
+name options: the release page keeps the Local IPOs values behind one checkbox
+local-ipos on
+ipo-show-all off
+options-preview release
+expect-ipo-options 0
+capture options-release-short
+options-preview scroll 2000
+capture options-release-short-end
+ipo-show-all on
+options-preview release
+expect-ipo-options 29
+cleanup:
+options-preview off
+local-ipos restore

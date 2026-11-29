@@ -24,6 +24,20 @@ namespace FinanceOverhaul
         {
             switch (cmd)
             {
+                case "ipo-show-all":
+                {
+                    // ipo-show-all on|off — Options → "Show every Local IPOs value" for this
+                    // scenario (put back when it ends).
+                    ModSettings settings = Mod.EnsureSettings();
+                    if (!ctx.IpoShowAllBefore.HasValue)
+                    {
+                        ctx.IpoShowAllBefore = settings.IpoShowAllValues;
+                    }
+
+                    settings.IpoShowAllValues = a == "on";
+                    yield return null;
+                    break;
+                }
                 case "options-preview":
                 {
                     // options-preview on|off|scroll Y — builds the Options page (Options → Finance

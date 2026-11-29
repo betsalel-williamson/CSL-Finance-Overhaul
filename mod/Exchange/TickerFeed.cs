@@ -81,7 +81,7 @@ namespace FinanceOverhaul
                 lastDay = day;
                 CurrentLine = Build();
                 daysLogged++;
-                if (daysLogged <= 10 || daysLogged % 10 == 0)
+                if (ModLog.Detailed && (daysLogged <= 10 || daysLogged % 10 == 0))
                 {
                     ModLog.Info("ticker: " + CurrentLine);
                 }

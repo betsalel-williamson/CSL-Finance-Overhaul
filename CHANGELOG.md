@@ -76,6 +76,8 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 
 ### Everything else
 
+- Options are shorter: Local IPOs shows its presets, with every value one checkbox away (Show every
+  Local IPOs value). The log is quiet unless you turn on Detailed log (for bug reports).
 - When two copies of the mod are switched on, the mod asks which to keep; switching one copy off no
   longer takes the order tabs, cards and Index out of the other.
 - The Index has a coin icon of its own. "1 share", not "1 shares"; all wording now comes from one

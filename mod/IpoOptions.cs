@@ -45,7 +45,26 @@ namespace FinanceOverhaul
         public static void AddPlayerGroups(UIHelperBase helper, ModSettings settings)
         {
             rows.RemoveAll(r => r.Tuning.Audience == TuningAudience.Player);
-            AddPresets(helper, settings);
+            UIHelperBase presets = AddPresets(helper, settings);
+
+            // The values themselves only when asked for (decided 2026-11-29: a player picks a
+            // preset; 29 sliders are for those who want them). Dev builds always show them.
+            presets.AddCheckbox(
+                Strings.Get("options.ipo.showAll"),
+                settings.IpoShowAllValues,
+                v =>
+                {
+                    settings.IpoShowAllValues = v;
+                    Mod.SaveSettings();
+                    OptionsRefresh.Schedule(); // the page is rebuilt with or without them
+                }
+            );
+            if (!settings.IpoShowAllValues && !ModBuildInfo.IsDev)
+            {
+                RefreshPresets(settings);
+                return;
+            }
+
             foreach (
                 TuningGroup group in new[]
                 {
@@ -66,7 +85,7 @@ namespace FinanceOverhaul
         /// The presets section: the preset in use (a built-in, a saved one or New Preset),
         /// Save as… and Delete, as in Trackpad Camera Control.
         /// </summary>
-        private static void AddPresets(UIHelperBase helper, ModSettings settings)
+        private static UIHelperBase AddPresets(UIHelperBase helper, ModSettings settings)
         {
             UIHelperBase group = helper.AddGroup(Strings.Get("options.ipo.group.Presets"));
             presetItems = IpoPresets.Names(settings.Ipo, settings.IpoUserPresets).ToArray();
@@ -88,7 +107,7 @@ namespace FinanceOverhaul
             UIComponent container = Container(group);
             if (container == null)
             {
-                return;
+                return group;
             }
 
             UIPanel buttons = ButtonRow(container);
@@ -108,6 +127,8 @@ namespace FinanceOverhaul
                 0.875f
             );
             deleteButton.eventClick += (c, e) => DeleteCurrent(settings);
+
+            return group;
         }
 
         private static void OnPresetPicked(ModSettings settings, int index)

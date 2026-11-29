@@ -108,7 +108,7 @@ Saves
 
 Known limits
 • The game's own stock prices follow the game's rules; your trades never move them.
-• Please report problems with your mod list and the log file finance-overhaul.log from your temp folder.
+• Please report problems with your mod list and the log file finance-overhaul.log from your temp folder (turn on Options → Detailed log first).
 
 Player guide (everything, with pictures): https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 Community discussion (Discord): https://discord.com/channels/1024242828114673724/1571077936797192243

@@ -61,7 +61,7 @@ namespace FinanceOverhaul
                     + Settings.LiveTickerEnabled
             );
 
-            ModLog.Info("mod enabled product=" + (ModBuildInfo.GetProductVersionDisplay() ?? "?"));
+            ModLog.Key("mod enabled product=" + (ModBuildInfo.GetProductVersionDisplay() ?? "?"));
             GameLanguage.Follow();
             DuplicateCopyAlert.Watch();
             OptionsRefresh.Schedule();
@@ -96,7 +96,7 @@ namespace FinanceOverhaul
             GameLanguage.Unfollow();
             DuplicateCopyAlert.Unwatch();
             Settings = null;
-            ModLog.Info("mod disabled");
+            ModLog.Key("mod disabled");
         }
 
         public void OnSettingsUI(UIHelperBase helper)

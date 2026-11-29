@@ -937,6 +937,10 @@ one dwarfing the other. One city, two areas: a first look, not a sample.
 
 ## Options (Level 1, while tuning the feel)
 
+**Decided 2026-11-29:** release builds show the Local IPOs presets and a **Show every Local IPOs
+value** checkbox (`ModSettings.IpoShowAllValues`, off); the four groups of values appear only with
+it ticked (dev builds always show them). Scenario 87 checks the release page (no sliders, then 29).
+
 **Built 2026-11-25:** every value Local IPOs uses is an option, saved with the player's settings
 (`ipo.*` lines, only where a value differs from its default). The table of values is the library's
 `IpoTuning` (key, wording, range, step, group, who sees it), read and written by `SettingsFile`; the

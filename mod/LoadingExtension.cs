@@ -51,7 +51,7 @@ namespace FinanceOverhaul
         {
             try
             {
-                ModLog.Info("level loaded mode=" + mode);
+                ModLog.Key("level loaded mode=" + mode);
                 CompanyDesk.NoteMainThread();
                 DuplicateCopyAlert.Schedule(); // asks again if the question was closed unanswered
                 LogSaveData();
@@ -90,7 +90,7 @@ namespace FinanceOverhaul
                 parts.Add(k + " (" + (b == null ? 0 : b.Length) + " B)");
             }
 
-            ModLog.Info(
+            ModLog.Key(
                 "save data: "
                     + keys.Length
                     + " block(s)"

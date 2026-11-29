@@ -200,6 +200,23 @@ namespace FinanceOverhaul
             AddFooterLabel(helper, ModBuildInfo.GetBuildInfoFooterDisplay());
             AddFooterLabel(helper, ModBuildInfo.GetBuildInfoLocalDisplay());
 
+            // A quiet log unless asked for (dev builds always log in detail): for bug reports.
+            ColossalFramework.UI.UICheckBox detailed =
+                helper.AddCheckbox(
+                    Strings.Get("options.detailedLog"),
+                    Settings.DetailedLog,
+                    v =>
+                    {
+                        Settings.DetailedLog = v;
+                        Mod.SaveSettings();
+                        ModLog.Key("detailed log=" + v);
+                    }
+                ) as ColossalFramework.UI.UICheckBox;
+            if (detailed != null)
+            {
+                detailed.tooltip = Strings.Get("options.detailedLog.tip");
+            }
+
             // Always available (dev and release): one click puts version, assembly identity
             // and build time on the clipboard for bug reports.
             copyBuildInfoButton =

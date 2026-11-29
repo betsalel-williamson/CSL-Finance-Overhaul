@@ -208,5 +208,18 @@ namespace FinanceOverhaul.Core.Tests
             Assert.True(again.LocalIposIntroduced);
             Assert.False(again.LocalIposEnabled);
         }
+
+        [Fact]
+        public void DetailedLogAndEveryIpoValueAreOffUntilChosen()
+        {
+            ModSettings fresh = SettingsFile.Parse("indexStockEnabled=true\n");
+            Assert.False(fresh.DetailedLog);
+            Assert.False(fresh.IpoShowAllValues);
+            fresh.DetailedLog = true;
+            fresh.IpoShowAllValues = true;
+            ModSettings again = SettingsFile.Parse(SettingsFile.Format(fresh));
+            Assert.True(again.DetailedLog);
+            Assert.True(again.IpoShowAllValues);
+        }
     }
 }

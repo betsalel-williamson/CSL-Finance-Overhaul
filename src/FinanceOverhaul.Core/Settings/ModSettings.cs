@@ -78,6 +78,18 @@ namespace FinanceOverhaul.Core
         public bool LocalIposIntroduced { get; set; } = true;
 
         /// <summary>
+        /// Options → "Detailed log (for bug reports)": release builds write only warnings and a
+        /// few one-time lines unless this is on (dev builds always log in detail).
+        /// </summary>
+        public bool DetailedLog { get; set; }
+
+        /// <summary>
+        /// Options → "Show every Local IPOs value": the 29 values in their four groups. Off, the
+        /// page shows the Local IPOs presets alone.
+        /// </summary>
+        public bool IpoShowAllValues { get; set; }
+
+        /// <summary>
         /// Feature flag, off by default and off in release builds while it is being built: one
         /// sectioned list in place of Economy → Investments' two (design:
         /// investments-and-research.md). UI only and save-neutral; off gives the game's tab back.

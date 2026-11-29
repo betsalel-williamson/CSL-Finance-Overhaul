@@ -116,6 +116,7 @@ namespace FinanceOverhaul
 
             /// <summary>The Investments list's sort settings before the scenario (sync, sort, ▲/▼, ₡).</summary>
             public object[] ListSortBefore;
+            public bool? IpoShowAllBefore;
             public int Fireworks = IpoFireworks.Launched;
 
             /// <summary>Cents a scenario took out of the city's cash with cash-set, to put back.</summary>
@@ -242,6 +243,11 @@ namespace FinanceOverhaul
                 Mod.Settings.InvestmentListSortReversed = (bool)ctx.ListSortBefore[2];
                 Mod.Settings.InvestmentListChangeAsCurrency = (bool)ctx.ListSortBefore[3];
                 ctx.ListSortBefore = null;
+            }
+
+            if (ctx.IpoShowAllBefore.HasValue && Mod.Settings != null)
+            {
+                Mod.Settings.IpoShowAllValues = ctx.IpoShowAllBefore.Value;
             }
 
             // The player's own values are back: written to the settings file too, or a step that

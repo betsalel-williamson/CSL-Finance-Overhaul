@@ -23,6 +23,8 @@ namespace FinanceOverhaul.Core
         // Written since 0.2.0: a settings file without it comes from 0.1.0, whose player meets
         // Local IPOs through the introduction once.
         private const string LocalIposIntroducedKey = "localIposIntroduced";
+        private const string DetailedLogKey = "detailedLog";
+        private const string IpoShowAllKey = "ipoShowAllValues";
         private const string InvestmentListKey = "investmentListEnabled";
         private const string IpoDialogKey = "ipoDialogEnabled";
 
@@ -243,6 +245,14 @@ namespace FinanceOverhaul.Core
                 {
                     settings.LocalIposIntroduced = flag;
                 }
+                else if (string.Equals(key, DetailedLogKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    settings.DetailedLog = flag;
+                }
+                else if (string.Equals(key, IpoShowAllKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    settings.IpoShowAllValues = flag;
+                }
                 else if (string.Equals(key, InvestmentListKey, StringComparison.OrdinalIgnoreCase))
                 {
                     settings.InvestmentListEnabled = flag;
@@ -344,6 +354,14 @@ namespace FinanceOverhaul.Core
             sb.Append(LocalIposIntroducedKey)
                 .Append('=')
                 .Append(settings.LocalIposIntroduced ? "true" : "false")
+                .Append('\n');
+            sb.Append(DetailedLogKey)
+                .Append('=')
+                .Append(settings.DetailedLog ? "true" : "false")
+                .Append('\n');
+            sb.Append(IpoShowAllKey)
+                .Append('=')
+                .Append(settings.IpoShowAllValues ? "true" : "false")
                 .Append('\n');
             sb.Append(InvestmentListKey)
                 .Append('=')

@@ -1,5 +1,6 @@
 using System; // DateTime, Environment
 using System.IO; // File, Path
+using FinanceOverhaul.Core; // ModSettings
 
 namespace FinanceOverhaul
 {
@@ -28,7 +29,33 @@ namespace FinanceOverhaul
             }
         }
 
+        /// <summary>
+        /// Detailed logging: always in dev builds; in release builds only with Options →
+        /// "Detailed log (for bug reports)", so a player's game spends no time on it otherwise.
+        /// </summary>
+        public static bool Detailed
+        {
+            get
+            {
+                ModSettings settings = Mod.Settings;
+                return BuildInfo.ShowDevBuildIdentity || (settings != null && settings.DetailedLog);
+            }
+        }
+
+        /// <summary>A detailed line (see <see cref="Detailed"/>): what the mod did and why.</summary>
         public static void Info(string message)
+        {
+            if (Detailed)
+            {
+                Write("INFO", message);
+            }
+        }
+
+        /// <summary>
+        /// A line every build writes, rarely: the version, a city loaded, what its save holds, a
+        /// setting changed. Kept to a handful a session.
+        /// </summary>
+        public static void Key(string message)
         {
             Write("INFO", message);
         }

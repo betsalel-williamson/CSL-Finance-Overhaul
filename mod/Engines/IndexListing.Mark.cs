@@ -161,7 +161,8 @@ namespace FinanceOverhaul
         private static void LogUpdate(IndexMarkMode mode, float previous, float mark)
         {
             updateCount++;
-            if (IndexDay.LogsUpdate(updateCount))
+            // CountEligible walks the stocks: only when the detailed log is on.
+            if (ModLog.Detailed && IndexDay.LogsUpdate(updateCount))
             {
                 ModLog.Info(
                     IndexDay.UpdateLine(updateCount, mode, previous, mark, CountEligible())

@@ -603,6 +603,12 @@ namespace FinanceOverhaul.Core
             { "ipo.intro.off", "Turn them off" },
             { "ipo.intro.later", "You can change this any time in Options." },
             { "options.ipo.enabled", "Local IPOs: businesses from your city go public" },
+            { "options.ipo.showAll", "Show every Local IPOs value" },
+            { "options.detailedLog", "Detailed log (for bug reports)" },
+            {
+                "options.detailedLog.tip",
+                "Writes what the mod does to finance-overhaul.log in your temp folder. Leave off unless you are reporting a problem."
+            },
             { "ipo.hq.headline", "{0} lost its headquarters" },
             { "ipo.hq.subtitle", "{0} · {1}" },
             { "ipo.hq.subtitleHeld.one", "{0} · {1} · the city holds {2} share" },
