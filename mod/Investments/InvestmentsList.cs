@@ -1,8 +1,8 @@
 using System; // Exception
 using System.Collections.Generic; // Dictionary, IList, List
 using ColossalFramework.UI; // UIButton, UIComponent, UILabel, UIPanel, UIScrollbar, UITextureSprite
-// FinanceOverhaul.Core: InvestmentFilter, InvestmentRow, MonitorQuote, MonitorSort,
-//   StockMonitorSettings
+// FinanceOverhaul.Core: BoardView, InvestmentFilter, InvestmentRow, IpoRules, MonitorQuote,
+//   MonitorSort, StockMonitorSettings
 using FinanceOverhaul.Core;
 using UnityEngine; // MonoBehaviour, Texture2D, Time
 
@@ -166,6 +166,12 @@ namespace FinanceOverhaul
         /// <summary>A click on any pill: ₡ ↔ % for the whole list (and the Stock Monitor when synced).</summary>
         /// <summary>What the rows' pills show, as of the last read.</summary>
         private static bool pillsInCurrency;
+
+        // The local board the IPO cards read (null: Local IPOs off), its rules, and the day the
+        // next IPO is allowed as the game writes dates.
+        private static BoardView ipoBoard;
+        private static IpoRules ipoRules;
+        private static string ipoNext = string.Empty;
 
         private void TogglePills()
         {

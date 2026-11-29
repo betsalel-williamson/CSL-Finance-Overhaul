@@ -1,0 +1,46 @@
+# Local IPOs in the new Investments tab: the Local filter ends with what is coming to the
+# exchange: a Going public heading, one card per kind of business the city has (where it stands,
+# what happens next, its bar) and a line of the board's rules. Other tabs have none, and with
+# Local IPOs off they are gone. Reads only; both flags are put back.
+name local ipos: the Investments list's Local tab ends with a card per kind of business
+close-economy
+investments-list on
+local-ipos on
+ipo-scan
+show-economy
+wait 1.5
+click FinanceOverhaulInvestmentsTab-Local
+wait 1
+expect-visible FinanceOverhaulInvestmentsHeading-Coming
+expect-text FinanceOverhaulInvestmentsHeading-ComingTitle Going public
+capture ipo-cards-in-list
+# the rules line is last: the wheel (a notch per turn) takes the list to its end
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wait 0.5
+expect-visible FinanceOverhaulInvestmentsIpoFooter
+expect-text FinanceOverhaulInvestmentsIpoFooterNote Local listings
+expect-text-fits FinanceOverhaulInvestmentsIpoFooterNote
+capture ipo-cards-in-list-end
+click FinanceOverhaulInvestmentsTab-All
+wait 1
+expect-hidden FinanceOverhaulInvestmentsHeading-Coming
+click FinanceOverhaulInvestmentsTab-Local
+local-ipos off
+wait 1.5
+expect-hidden FinanceOverhaulInvestmentsHeading-Coming
+cleanup:
+click FinanceOverhaulInvestmentsTab-All
+close-economy
+local-ipos restore
+investments-list restore

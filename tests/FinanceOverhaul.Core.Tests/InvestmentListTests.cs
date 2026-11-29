@@ -1,7 +1,8 @@
 using System; // Random
 using System.Collections.Generic; // List
-// FinanceOverhaul.Core: InvestmentFilter, InvestmentList, InvestmentRow, InvestmentRowKind,
-//   InvestmentSection, MonitorQuote, MonitorSort, TradeOrder
+// FinanceOverhaul.Core: BoardView, BusinessKind, InvestmentFilter, InvestmentList, InvestmentRow,
+//   InvestmentRowKind, InvestmentSection, KindState, KindStatus, MonitorQuote, MonitorSort,
+//   TradeOrder
 using FinanceOverhaul.Core;
 using Xunit; // Assert, FactAttribute
 
@@ -334,6 +335,111 @@ namespace FinanceOverhaul.Core.Tests
             );
             Assert.Equal("1 stock", InvestmentList.HeadingDetail(InvestmentSection.Local, rows));
             Assert.Equal("4 stocks", InvestmentList.HeadingDetail(InvestmentSection.All, rows));
+        }
+
+        private static BoardView Board(params BusinessKind[] kinds)
+        {
+            var board = new BoardView { Listed = 1, Cap = 6 };
+            foreach (BusinessKind k in kinds)
+            {
+                board.Kinds.Add(
+                    new KindStatus
+                    {
+                        Kind = k,
+                        State = KindState.Locked,
+                        BarHave = 132,
+                        BarNeed = 200,
+                    }
+                );
+            }
+
+            return board;
+        }
+
+        [Fact]
+        public void TheLocalTabEndsWithTheCardsOfWhatIsGoingPublic()
+        {
+            List<InvestmentRow> rows = InvestmentList.WithBoard(
+                InvestmentList.Rows(City(), InvestmentFilter.Local, MonitorSort.Symbol, false),
+                InvestmentFilter.Local,
+                Board(BusinessKind.Office, BusinessKind.Oil)
+            );
+
+            Assert.Equal("FFS,WSO,#Coming,ipo:Office,ipo:Oil,ipo:footer", Keys(rows));
+            Assert.Equal(InvestmentRowKind.Heading, rows[2].Kind);
+            Assert.Equal("Going public", InvestmentList.Heading(rows[2].Section));
+            Assert.Equal("", InvestmentList.HeadingDetail(InvestmentSection.Coming, rows));
+            Assert.Equal(InvestmentList.IpoCardHeight, rows[3].Height);
+            Assert.Equal(InvestmentList.IpoFooterHeight, rows[5].Height);
+            Assert.Equal(BusinessKind.Oil, rows[4].Ipo.Kind);
+        }
+
+        [Fact]
+        public void OtherTabsAndNoBoardLeaveTheRowsAsTheyAre()
+        {
+            BoardView board = Board(BusinessKind.Office);
+            Assert.Equal(
+                "FFS,WSO",
+                Keys(
+                    InvestmentList.WithBoard(
+                        InvestmentList.Rows(
+                            City(),
+                            InvestmentFilter.Local,
+                            MonitorSort.Symbol,
+                            false
+                        ),
+                        InvestmentFilter.Local,
+                        null
+                    )
+                )
+            );
+            Assert.Equal(
+                "FFS,WSO",
+                Keys(
+                    InvestmentList.WithBoard(
+                        InvestmentList.Rows(
+                            City(),
+                            InvestmentFilter.Local,
+                            MonitorSort.Symbol,
+                            false
+                        ),
+                        InvestmentFilter.Local,
+                        Board()
+                    )
+                )
+            );
+            Assert.DoesNotContain(
+                "ipo:",
+                Keys(
+                    InvestmentList.WithBoard(
+                        InvestmentList.Rows(
+                            City(),
+                            InvestmentFilter.All,
+                            MonitorSort.Symbol,
+                            false
+                        ),
+                        InvestmentFilter.All,
+                        board
+                    )
+                )
+            );
+        }
+
+        [Fact]
+        public void TheCardsAloneFillAnEmptyLocalTab()
+        {
+            List<InvestmentRow> rows = InvestmentList.WithBoard(
+                InvestmentList.Rows(
+                    new List<MonitorQuote> { Q("CC", 1f, 0f) },
+                    InvestmentFilter.Local,
+                    MonitorSort.Symbol,
+                    false
+                ),
+                InvestmentFilter.Local,
+                Board(BusinessKind.Commercial)
+            );
+
+            Assert.Equal("#Coming,ipo:Commercial,ipo:footer", Keys(rows));
         }
     }
 }

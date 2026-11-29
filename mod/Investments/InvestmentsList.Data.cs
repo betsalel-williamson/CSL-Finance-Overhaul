@@ -6,12 +6,30 @@ using ColossalFramework.UI; // UIButton, UITextureSprite, UIView
 using FinanceOverhaul.Core;
 using UnityEngine; // Mathf, Vector2
 
+// Game classes used without a using (global namespace, Assembly-CSharp): SimulationManager
+
 namespace FinanceOverhaul
 {
     /// <summary>The list's data: reading the quotes, hover, scrolling, the filter and filling the pool.</summary>
     public partial class InvestmentsList
     {
         // ---------- data ----------
+
+        /// <summary>The local board for the Local tab's IPO cards, when Local IPOs is on.</summary>
+        private void ReadBoard()
+        {
+            if (filter != InvestmentFilter.Local || !CompanyDesk.Enabled)
+            {
+                ipoBoard = null;
+                return;
+            }
+
+            ipoBoard = CompanyDesk.Board();
+            ipoRules = CompanyDesk.Current;
+            ipoNext = SimulationManager
+                .instance.m_currentGameTime.AddDays(ipoBoard.NextAllowedDay - OrderDesk.Today)
+                .ToString("dd/MM/yyyy"); // not shown as written: a date format, as the old cards
+        }
 
         private void Read()
         {
@@ -26,6 +44,8 @@ namespace FinanceOverhaul
                 new List<TradeOrder>(OrderDesk.Snapshot()),
                 InCurrency
             );
+            ReadBoard();
+            next = InvestmentList.WithBoard(next, filter, ipoBoard);
             offset = InvestmentList.KeepInView(rows, offset, next, view.height);
             rows = next;
             tops = InvestmentList.Tops(rows);

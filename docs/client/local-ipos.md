@@ -20,6 +20,17 @@ listing, at most two companies list in a year, and **none list until your Stock 
 level 2**. Listed companies are under the **Local** tab of the
 [Investments tab](./investments-tab.md).
 
+### Going public
+
+The **Local** tab ends with **Going public**: a card for each kind of business your city has. It
+says how many listing slots are open and how many businesses could take one, what happens next (for
+example "A listing is likely within one to two years"), and a bar towards the next slot (or, while
+the kind is still locked, towards the squares it needs). The line under the cards sums up the local
+board: how many companies are listed of how many it can hold, the listings each map tile you own
+adds, and the IPOs a year.
+
+![Going public in the Local tab](./img/ipo-cards.jpg)
+
 ## The IPO
 
 1. **Announcement:** City Brokerage chirps, and a dialog shows the company, its building, the

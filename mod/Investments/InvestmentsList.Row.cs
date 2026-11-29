@@ -2,8 +2,8 @@ using System; // Action, Func, Math
 using System.Collections.Generic; // IList
 // ColossalFramework.UI: UIButton, UIComponent, UILabel, UIPanel, UISprite, UITextureSprite, UIView
 using ColossalFramework.UI;
-// FinanceOverhaul.Core: BondText, DialogSide, DialogSides, InvestmentList, InvestmentRow,
-//   InvestmentRowKind, MonitorQuote, StockMonitor, Strings
+// FinanceOverhaul.Core: BoardView, BondText, DialogSide, DialogSides, InvestmentList,
+//   InvestmentRow, InvestmentRowKind, IpoCardText, KindStatus, MonitorQuote, StockMonitor, Strings
 using FinanceOverhaul.Core;
 using UnityEngine; // Color32, Mathf, Screen, Texture2D, Vector2, Vector3
 
@@ -62,6 +62,8 @@ namespace FinanceOverhaul
             private readonly UILabel orderLine;
             private readonly UIButton cancel;
             private readonly UIPanel orderRule;
+            private readonly UILabel ipoLine;
+            private readonly UILabel ipoNote;
             private readonly float width;
             private string key;
             private string drawn;
@@ -174,6 +176,16 @@ namespace FinanceOverhaul
                     0.65f
                 );
                 cancel.relativePosition = new Vector3(width - 82f, 2f);
+
+                // An IPO card (a kind of business on its way to the exchange): the title in the
+                // heading label, the bar in the locked stock's, these two lines under it.
+                ipoLine = FoText.Label(back, "", "", 0.72f, FoTheme.GameText);
+                ipoLine.relativePosition = new Vector3(12f, 25f);
+                ipoLine.autoSize = false;
+                ipoNote = FoText.Label(back, "", "", 0.72f, FoTheme.TextMuted);
+                ipoNote.relativePosition = new Vector3(12f, 41f);
+                ipoNote.autoSize = false;
+                ipoNote.size = new Vector2(width - 24f, 16f);
                 cancel.eventClick += (c, p) =>
                 {
                     p.Use(); // the line's own click must not open the dialog too
@@ -335,12 +347,19 @@ namespace FinanceOverhaul
                 bool isStock = kind == InvestmentRowKind.Stock;
                 bool isOrder = kind == InvestmentRowKind.Order;
                 bool isHeading = kind == InvestmentRowKind.Heading;
+                bool isCard = kind == InvestmentRowKind.IpoCard;
+                bool isFooter = kind == InvestmentRowKind.IpoFooter;
                 // A stock and its orders are one card: no gap until the last of them.
                 back.height = row.Height - (row.JoinsNext ? 0f : 4f);
                 back.color = isHeading ? FoTheme.Header : FoTheme.SectionFill;
+                // The rules line has no fill. Not by a clear colour: a panel's alpha is its
+                // opacity, which its labels take on too.
+                back.backgroundSprite = isFooter ? string.Empty : "GenericPanelWhite"; // not shown: a game sprite name
                 orderRule.isVisible = isOrder;
-                heading.isVisible = isHeading;
-                detail.isVisible = isHeading;
+                heading.isVisible = isHeading || isCard;
+                detail.isVisible = isHeading || isCard;
+                ipoLine.isVisible = isCard;
+                ipoNote.isVisible = isCard || isFooter;
                 orderLine.isVisible = isOrder;
                 cancel.isVisible = isOrder;
                 foreach (UIComponent c in new UIComponent[] { coin, symbol, name })
@@ -379,6 +398,12 @@ namespace FinanceOverhaul
                     {
                         c.isVisible = false;
                     }
+                }
+
+                if (isCard || isFooter)
+                {
+                    ShowIpo(row);
+                    return;
                 }
 
                 if (isHeading)
@@ -448,6 +473,7 @@ namespace FinanceOverhaul
                 change.isVisible = !locked;
                 if (locked)
                 {
+                    lockFill.color = FoTheme.OfferGold;
                     lockLine.text = InvestmentList.LockLine(q);
                     lockFill.width = LockWidth * Mathf.Clamp01(q.UnlockProgress);
                 }
@@ -475,10 +501,72 @@ namespace FinanceOverhaul
                 }
             }
 
+            /// <summary>
+            /// An IPO card as the old Investments tab drew it, in a list line: title and bar
+            /// across the top, where the kind stands, what happens next; or the board's rules.
+            /// </summary>
+            private void ShowIpo(InvestmentRow row)
+            {
+                BoardView board = ipoBoard;
+                if (board == null)
+                {
+                    return;
+                }
+
+                if (row.Kind == InvestmentRowKind.IpoFooter)
+                {
+                    ipoNote.relativePosition = new Vector3(12f, 7f);
+                    FoText.Shrink(ipoNote, IpoCardText.Footer(board, ipoRules), 0.72f, 0.55f);
+                    return;
+                }
+
+                KindStatus k = row.Ipo;
+                string note = IpoCardText.Note(k, board, ipoNext, ipoRules);
+                string signature =
+                    IpoCardText.Line(k)
+                    + "|"
+                    + note
+                    + "|"
+                    + IpoCardText.BarText(k)
+                    + "|"
+                    + Strings.Language;
+                // The bar's parts are hidden for every line but a locked stock's: shown again here.
+                bool bar = IpoCardText.HasBar(k);
+                lockLine.isVisible = bar;
+                lockTrack.isVisible = bar;
+                lockFill.isVisible = bar;
+                lockFill.color = FoTheme.GamePositive;
+                if (signature == drawn)
+                {
+                    return;
+                }
+
+                drawn = signature;
+                heading.text = IpoCardText.Title(k.Kind);
+                if (bar)
+                {
+                    lockLine.text = IpoCardText.BarCaption(k);
+                    detail.text = IpoCardText.BarText(k);
+                    detail.relativePosition = new Vector3(PriceRight - detail.width, 7f);
+                    lockFill.width = Mathf.Max(2f, LockWidth * IpoCardText.BarFraction(k));
+                }
+                else
+                {
+                    detail.text = string.Empty;
+                }
+
+                ipoLine.size = new Vector2((bar ? SparkX - 12f : width - 12f) - 12f, 16f);
+                FoText.Shrink(ipoLine, IpoCardText.Line(k), 0.72f, 0.55f);
+                ipoNote.relativePosition = new Vector3(12f, 41f);
+                FoText.Shrink(ipoNote, note, 0.72f, 0.55f);
+            }
+
             private void Rename(InvestmentRow row)
             {
                 string n =
                     row.Kind == InvestmentRowKind.Heading ? Prefix + "Heading-" + row.Section
+                    : row.Kind == InvestmentRowKind.IpoCard ? Prefix + "Ipo-" + row.Ipo.Kind
+                    : row.Kind == InvestmentRowKind.IpoFooter ? Prefix + "IpoFooter"
                     : row.Kind == InvestmentRowKind.Order ? Prefix + "Order-" + row.Order.Id
                     : Prefix + "Row-" + row.Stock.Symbol;
                 back.name = n;
@@ -493,6 +581,8 @@ namespace FinanceOverhaul
                 gain.name = n + "Gain";
                 lockLine.name = n + "Lock";
                 orderLine.name = n + "Text";
+                ipoLine.name = n + "Line";
+                ipoNote.name = n + "Note";
                 cancel.name = n + "Cancel";
                 for (int i = 0; i < outline.Length; i++)
                 {

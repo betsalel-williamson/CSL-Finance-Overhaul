@@ -18,6 +18,8 @@ just under their stock, with **Cancel** and the days left.
   buy (see [Buying, selling and orders](./trading-and-orders.md)).
 - **A click on any change pill** shows every change in ₡ (points) instead of %, and back.
 - A locked stock shows what the game still needs before you can buy it.
+- **Local** ends with **Going public**: what is on its way to the exchange from your city, one card
+  per kind of business (see [Local IPOs](./local-ipos.md#going-public)).
 
 The list and the [Stock Monitor](./stock-monitor.md) share one sort and one % / ₡ by default, and
 the Stock Exchange's [LED boards](./led-ticker.md) follow the pills too. To give the list its own,

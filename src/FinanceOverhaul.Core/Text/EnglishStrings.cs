@@ -201,6 +201,7 @@ namespace FinanceOverhaul.Core
             { "investments.section.Portfolio", "Your portfolio" },
             { "investments.section.Local", "Local companies" },
             { "investments.section.All", "All stocks" },
+            { "investments.section.Coming", "Going public" },
             { "investments.section.count.one", "{0} stock" },
             { "investments.section.count.other", "{0} stocks" },
             { "investments.section.portfolioDetail", "{0} · {1}" },

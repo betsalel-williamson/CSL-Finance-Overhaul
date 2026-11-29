@@ -28,6 +28,9 @@ namespace FinanceOverhaul.Core
         Portfolio,
         Local,
         All,
+
+        /// <summary>The kinds of business that can go public next (Local tab, Local IPOs on).</summary>
+        Coming,
     }
 
     /// <summary>What a line of the list is.</summary>
@@ -39,6 +42,12 @@ namespace FinanceOverhaul.Core
 
         /// <summary>An open order, tucked under its stock.</summary>
         Order,
+
+        /// <summary>A kind of business on its way to the exchange: where it stands, with its bar.</summary>
+        IpoCard,
+
+        /// <summary>The local board's rules under the cards: listings, per tile, per year.</summary>
+        IpoFooter,
     }
 
     /// <summary>One line of the list: a section heading, a stock, or an open order under it.</summary>
@@ -55,6 +64,9 @@ namespace FinanceOverhaul.Core
 
         /// <summary>A heading's stock count.</summary>
         public int Count;
+
+        /// <summary>An IPO card's kind of business and where it stands.</summary>
+        public KindStatus Ipo;
 
         /// <summary>
         /// An open order of this stock is the next line: the two are drawn as one card, with no
@@ -78,6 +90,10 @@ namespace FinanceOverhaul.Core
                         return "#" + Section;
                     case InvestmentRowKind.Order:
                         return "order:" + Order.Id.ToString(CultureInfo.InvariantCulture);
+                    case InvestmentRowKind.IpoCard:
+                        return "ipo:" + Ipo.Kind;
+                    case InvestmentRowKind.IpoFooter:
+                        return "ipo:footer";
                     default:
                         return Stock.Symbol;
                 }
@@ -95,6 +111,10 @@ namespace FinanceOverhaul.Core
                         return InvestmentList.HeadingHeight;
                     case InvestmentRowKind.Order:
                         return InvestmentList.OrderHeight;
+                    case InvestmentRowKind.IpoCard:
+                        return InvestmentList.IpoCardHeight;
+                    case InvestmentRowKind.IpoFooter:
+                        return InvestmentList.IpoFooterHeight;
                     default:
                         return Stock.Owned > 0
                             ? InvestmentList.HeldHeight
@@ -125,6 +145,12 @@ namespace FinanceOverhaul.Core
 
         /// <summary>Height of a section heading, with its gap.</summary>
         public const float HeadingHeight = 30f;
+
+        /// <summary>Height of an IPO card (title and bar, where it stands, what happens next).</summary>
+        public const float IpoCardHeight = 64f;
+
+        /// <summary>Height of the line of board rules under the IPO cards.</summary>
+        public const float IpoFooterHeight = 30f;
 
         /// <summary>Pixels a wheel notch moves: three plain lines.</summary>
         public const float NotchPixels = 3f * RowHeight;
@@ -249,6 +275,52 @@ namespace FinanceOverhaul.Core
                 InvestmentSection.All,
                 Ordered(rest, sort, reversed, changeInCurrency),
                 orders
+            );
+            return rows;
+        }
+
+        /// <summary>
+        /// The Local tab ends with what is coming: a Going public heading, one card per kind of
+        /// business the city has (the old Investments tab's cards) and the board's rules. Other
+        /// tabs, no board (Local IPOs off) or a board with no kinds leave the rows as they are.
+        /// </summary>
+        public static List<InvestmentRow> WithBoard(
+            List<InvestmentRow> rows,
+            InvestmentFilter filter,
+            BoardView board
+        )
+        {
+            if (filter != InvestmentFilter.Local || board == null || board.Kinds.Count == 0)
+            {
+                return rows;
+            }
+
+            rows.Add(
+                new InvestmentRow
+                {
+                    Kind = InvestmentRowKind.Heading,
+                    Section = InvestmentSection.Coming,
+                    Count = board.Kinds.Count,
+                }
+            );
+            foreach (KindStatus k in board.Kinds)
+            {
+                rows.Add(
+                    new InvestmentRow
+                    {
+                        Kind = InvestmentRowKind.IpoCard,
+                        Section = InvestmentSection.Coming,
+                        Ipo = k,
+                    }
+                );
+            }
+
+            rows.Add(
+                new InvestmentRow
+                {
+                    Kind = InvestmentRowKind.IpoFooter,
+                    Section = InvestmentSection.Coming,
+                }
             );
             return rows;
         }
@@ -387,6 +459,11 @@ namespace FinanceOverhaul.Core
                     worth += r.Stock.ValueHeld;
                     spent += r.Stock.Spent;
                 }
+            }
+
+            if (section == InvestmentSection.Coming)
+            {
+                return string.Empty; // the board's rules are the line under the cards
             }
 
             if (section != InvestmentSection.Portfolio)

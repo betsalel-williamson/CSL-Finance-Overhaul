@@ -11,22 +11,23 @@ patterns as the source of the rules.
 Built one slice at a time (maths with proofs → engine → Figma → UI → game UI test → docs), behind
 the Local IPOs flag.
 
-| Slice                                                     | Where                                                                        | Status               |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------- |
-| Candidate rule and healthy-day count; the rare daily draw | `Market/IpoCalendar.cs`, `IpoCalendarTests`                                  | **Built 2026-11-17** |
-| Offering price and first-day pop                          | `Market/IpoPricing.cs`, `IpoPricingTests`                                    | **Built 2026-11-17** |
-| Gates, slots, board cap, pacing and the draw              | `Market/IpoBoard.cs`, `IpoBoardTests`                                        | **Built 2026-11-17** |
-| Buy-outs: chance, premium, payout                         | `Market/IpoBuyout.cs`, `IpoBuyoutTests`                                      | **Built 2026-11-17** |
-| Daily price movement after the first day                  | `Market/IpoPricing.cs` (`NextDayPriceCents`), `IpoEngine`, scenario 72       | **Built 2026-11-18** |
-| A company that loses its headquarters: moves, or closes   | `IpoEngine` (`Homes`), `IpoPricing.HomelessDayPriceCents`, scenario 74       | **Built 2026-11-19** |
-| Daily scan of businesses, the flag, save of the counts    | `mod/Engines/CompanyDesk.cs`, scenario 64                                    | **Built 2026-11-17** |
-| Company registry, daily steps, save of companies          | `Market/IpoEngine.cs`, `IpoEngineTests`                                      | **Built 2026-11-17** |
-| Yearly earnings of a business                             | `Market/IpoEarnings.cs`, `CompanyDesk`, scenario 65                          | **Built 2026-11-18** |
-| A company as a game stock; the engine runs daily          | `mod/Engines/CompanyListing.cs`, `CompanyDesk`, scenario 66                  | **Built 2026-11-18** |
-| Chirps and the IPO dialog                                 | `Notices`, `Views/IpoDialogText.cs`, `mod/Windows/IpoDialog.cs`, scenario 67 | **Built 2026-11-18** |
-| The Investments tab cards                                 | `Views/IpoCardText.cs`, `mod/Investments/CompanyCards.cs`, scenario 68       | **Built 2026-11-18** |
-| IPO dialog and cards in Figma                             | Figma library                                                                | Not started          |
-| Industry areas and unique factories as companies          | [Designed](#industry-areas-and-unique-factories-design-2026-11-19-not-built) | Not started          |
+| Slice                                                       | Where                                                                        | Status               |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------- |
+| Candidate rule and healthy-day count; the rare daily draw   | `Market/IpoCalendar.cs`, `IpoCalendarTests`                                  | **Built 2026-11-17** |
+| Offering price and first-day pop                            | `Market/IpoPricing.cs`, `IpoPricingTests`                                    | **Built 2026-11-17** |
+| Gates, slots, board cap, pacing and the draw                | `Market/IpoBoard.cs`, `IpoBoardTests`                                        | **Built 2026-11-17** |
+| Buy-outs: chance, premium, payout                           | `Market/IpoBuyout.cs`, `IpoBuyoutTests`                                      | **Built 2026-11-17** |
+| Daily price movement after the first day                    | `Market/IpoPricing.cs` (`NextDayPriceCents`), `IpoEngine`, scenario 72       | **Built 2026-11-18** |
+| A company that loses its headquarters: moves, or closes     | `IpoEngine` (`Homes`), `IpoPricing.HomelessDayPriceCents`, scenario 74       | **Built 2026-11-19** |
+| Daily scan of businesses, the flag, save of the counts      | `mod/Engines/CompanyDesk.cs`, scenario 64                                    | **Built 2026-11-17** |
+| Company registry, daily steps, save of companies            | `Market/IpoEngine.cs`, `IpoEngineTests`                                      | **Built 2026-11-17** |
+| Yearly earnings of a business                               | `Market/IpoEarnings.cs`, `CompanyDesk`, scenario 65                          | **Built 2026-11-18** |
+| A company as a game stock; the engine runs daily            | `mod/Engines/CompanyListing.cs`, `CompanyDesk`, scenario 66                  | **Built 2026-11-18** |
+| Chirps and the IPO dialog                                   | `Notices`, `Views/IpoDialogText.cs`, `mod/Windows/IpoDialog.cs`, scenario 67 | **Built 2026-11-18** |
+| The Investments tab cards                                   | `Views/IpoCardText.cs`, `mod/Investments/CompanyCards.cs`, scenario 68       | **Built 2026-11-18** |
+| The cards in the new Investments list (Local, Going public) | `Views/InvestmentList.WithBoard`, `InvestmentsList.Row`, scenario 82         | **Built 2026-11-28** |
+| IPO dialog and cards in Figma                               | Figma library                                                                | Not started          |
+| Industry areas and unique factories as companies            | [Designed](#industry-areas-and-unique-factories-design-2026-11-19-not-built) | Not started          |
 
 ## Road to 0.2.0 (list of 2026-11-25)
 
@@ -1122,6 +1123,13 @@ investment update: it scans the businesses, runs `IpoEngine.Step`, and carries o
   with the dialog.
 - **Game UI scenario 67** opens the dialog, checks its lines and that nothing overflows, closes it,
   buys 10 shares, and checks the three chirps and that the buy-out paid for the 10 shares.
+
+- **The cards in the new Investments list (built 2026-11-28):** with "Investments list and research"
+  on, the game's Purchasable list (and so `CompanyCards`) is hidden. The list's **Local** filter
+  ends with the same cards as list lines (`InvestmentList.WithBoard`): a "Going public" heading, one
+  `IpoCard` line per kind (title and bar on top, where it stands, what comes next) and an
+  `IpoFooter` line with the board's rules. Other filters, Local IPOs off, or no kinds: none.
+  Scenario 82.
 
 - **The Investments tab cards (built, `CompanyCards`):** at the end of Purchasable Investments,
   below the game's stocks (above them, five cards pushed every stock out of sight), a "Local
