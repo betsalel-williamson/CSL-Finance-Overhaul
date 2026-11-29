@@ -32,6 +32,13 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 - The company's building is marked Historical and its panel shows the listing with Buy, Sell and
   Show in Investments. Buy-outs at a premium now and then; a company that loses its headquarters
   moves to another business of its kind, or closes after 90 days and pays the city its last price.
+- When a company's headquarters is lost the game pauses and you choose: move it to any business of
+  its kind (best earners first), let it find a home on its own, or close it at today's price.
+- A new listing swings twice as much on its first trading day, settling to normal over its first
+  year. During the offering window the IPO dialog opens again from the company's building panel
+  (Offering) or its Coming up item in the Feed.
+- Players updating from 0.1.0 meet Local IPOs once, with the choice to keep them on or turn them
+  off; Local IPOs is an option for everyone.
 - Every value is an option, with Less likely, Default and More likely presets and your own saved
   ones. Companies are kept in the save and come back with your shares after time without the mod.
 - The Investments tab's All and Local filters end with Going public: a card per kind of business in

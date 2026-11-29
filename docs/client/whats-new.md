@@ -11,6 +11,7 @@ over: nothing to do but update.
 - **[Local IPOs](./local-ipos.md):** a business that has done well in your city for a long time can
   go public. Buy in at the offering price, follow it from its building, and watch it trade. Going
   public cards at the end of the list show what each kind of business still needs, as a checklist.
+  When a company loses its headquarters, you choose where it moves.
 - **Chirps tab** in the Invest dialog: what Chirper said about that stock lately (see
   [Buying, selling and orders](./trading-and-orders.md#chirps)).
 - **Buy | Sell tabs** in the Invest dialog: turn an open dialog from buying to selling without
