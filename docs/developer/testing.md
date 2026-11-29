@@ -123,19 +123,22 @@ newest company, an area; scenario 78), `investments-list on|off|restore` (the "I
 research" flag), `investments-sort sync on|off` or `investments-sort SORT [currency]` (the list's
 own sort settings, put back after), `investments-group on|off` (the list's Group button),
 `expect-daily-scan MAX_MS` (waits for the game's own next daily step and logs the real Local IPOs
-scan's time and thread; fails on the main thread or over MAX_MS), `options-preview release` (the
-Options page as a release build shows it: no feature flags, no Built footer), `save-snapshot NAME` /
-`expect-snapshot NAME` (what the mod keeps in the save, written before and compared after a load),
-`save-game NAME` (the game's quick save under a name of its own; the game adds the time) and
-`quick-load` (loads it back; the scenario ends with the load), `investments-scroll PIXELS` (moves
-that list as the wheel would), `expect-investments SECTION SYMBOL` (the stock is in Portfolio, Local
-or All, or `none`; logs the list; scenarios 79 and 80), `log-modal` (dev: which control holds the
-game's modal and which is under the mouse), `ipo-open-buy` (the game's dialog on Buy for the test
-company), `button-state NAME Normal|Hovered|Pressed|Focused|Disabled` (dev: puts a button in that
-state to capture its art), `investments-scroll-to KEY` (that line at the top of the list: a symbol,
-a heading such as `#Other`, or `ipo:KIND` / `ipo:footer`), `focus-exchange` (frames the Stock
-Exchange; the LED boards only redraw near the camera), `investments-scroll-smooth PIXELS SECONDS`
-(scrolls a little every frame, as a wheel does), `record NAME [CONTROL]`, `record-stop` and
+scan's time and thread; fails on the main thread or over MAX_MS),
+`options-window open|measure|expect-clear|close` (the game's real Options window on this mod's page:
+logs its layout and scroll bar; expect-clear fails when anything reaches over the bar or the bar
+does not fit the page), `options-preview release` (the Options page as a release build shows it: no
+feature flags, no Built footer), `save-snapshot NAME` / `expect-snapshot NAME` (what the mod keeps
+in the save, written before and compared after a load), `save-game NAME` (the game's quick save
+under a name of its own; the game adds the time) and `quick-load` (loads it back; the scenario ends
+with the load), `investments-scroll PIXELS` (moves that list as the wheel would),
+`expect-investments SECTION SYMBOL` (the stock is in Portfolio, Local or All, or `none`; logs the
+list; scenarios 79 and 80), `log-modal` (dev: which control holds the game's modal and which is
+under the mouse), `ipo-open-buy` (the game's dialog on Buy for the test company),
+`button-state NAME Normal|Hovered|Pressed|Focused|Disabled` (dev: puts a button in that state to
+capture its art), `investments-scroll-to KEY` (that line at the top of the list: a symbol, a heading
+such as `#Other`, or `ipo:KIND` / `ipo:footer`), `focus-exchange` (frames the Stock Exchange; the
+LED boards only redraw near the camera), `investments-scroll-smooth PIXELS SECONDS` (scrolls a
+little every frame, as a wheel does), `record NAME [CONTROL]`, `record-stop` and
 `record-format video|jpeg|count|probe` (every shown frame saved as an MP4 or JPEGs; see
 [Live reload](./live-reload.md#video-capture-every-shown-frame)), scenarios that check the game's
 own Investments lists start with `investments-list off` and restore it), `dump-all NAME` (every
