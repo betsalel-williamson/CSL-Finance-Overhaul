@@ -102,7 +102,7 @@ namespace FinanceOverhaul.Core
                 "overview.heatmap.indexTip",
                 "{0}: the average of the tiles, so it has no tile of its own. Click: show the change in ₡ or %"
             },
-            { "overview.heatmap.scale", "Colour scale" },
+            { "overview.heatmap.scale", "Color scale" },
             { "overview.city.heading", "What moves each stock" },
             {
                 "overview.city.tip",
@@ -785,12 +785,12 @@ namespace FinanceOverhaul.Core
             },
             { "notice.expired.one", "{0} for {1} {2} expired after {3} day without filling." },
             { "notice.expired.other", "{0} for {1} {2} expired after {3} days without filling." },
-            { "notice.cancelled", "{0} for {1} {2} cancelled: {3}." },
+            { "notice.cancelled", "{0} for {1} {2} canceled: {3}." },
             { "notice.why.funds", "not enough cash" },
             { "notice.why.fundsNeeds", "not enough cash (needs {0})" },
             { "notice.why.shareLimit", "the exchange has no more shares to sell" },
             { "notice.why.noShares", "the city no longer holds any {0}" },
-            { "notice.why.cancelled", "cancelled" },
+            { "notice.why.cancelled", "canceled" },
             { "notice.bond.matured", "Bond #{0} repaid at maturity: {1}." },
             {
                 "notice.bond.maturedCoupon",
@@ -804,7 +804,7 @@ namespace FinanceOverhaul.Core
             { "notice.summary", "{0} order updates today: {1}. Details in Economy → Investments." },
             { "notice.summary.filled", "{0} filled ({1})" },
             { "notice.summary.expired", "{0} expired ({1})" },
-            { "notice.summary.cancelled", "{0} cancelled ({1})" },
+            { "notice.summary.cancelled", "{0} canceled ({1})" },
             // Welcome back dialog
             { "welcome.title", "Welcome back" },
             { "welcome.lead.one", "Finance Overhaul was off for {0} day in this city." },

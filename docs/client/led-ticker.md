@@ -1,7 +1,7 @@
 # LED ticker on the Stock Exchange
 
 The boards on the Stock Exchange building scroll real prices on an LED dot-matrix display: green for
-up, red for down, grey for unchanged. They are full as soon as the city loads.
+up, red for down, gray for unchanged. They are full as soon as the city loads.
 
 ![LED ticker](./img/led-ticker.jpg)
 

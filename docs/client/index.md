@@ -21,5 +21,5 @@ treasury. Version 0.2.
 
 Questions, ideas or problems? Join the
 [community discussion on Discord](https://discord.com/channels/1024242828114673724/1571077936797192243).
-Enjoying the mod? Please rate it, add it to your favourites and leave a comment on the
+Enjoying the mod? Please rate it, add it to your favorites and leave a comment on the
 [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3840721874).

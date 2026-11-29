@@ -7,7 +7,7 @@ A click on a stock (in the [Investments tab](./investments-tab.md), the overview
   stats: yesterday, the 30-day high and low, shares owned, average cost, value held, gain and open
   orders.
 - **Buy | Sell | Chirps** tabs: turn the open dialog from buying to selling and back, or read its
-  chirps. Sell is greyed out, with a tooltip, when the city holds none.
+  chirps. Sell is grayed out, with a tooltip, when the city holds none.
 - The order types for each side, and a typed share amount.
 
 ![The Sell side with its order types](./img/sell-orders.jpg)
@@ -34,9 +34,9 @@ Each ticket shows what will happen before you place it, for example "Est. procee
 stop)". When an order's price is reached:
 
 - a limit buy fills if the city has the cash and is under the game's 1,000-share limit for that
-  stock; otherwise it is cancelled, and City Brokerage tells you why;
+  stock; otherwise it is canceled, and City Brokerage tells you why;
 - a sell order sells the shares the city still holds, up to the number you set; if it holds none, it
-  is cancelled.
+  is canceled.
 
 Open orders appear under their stock in the [Investments tab](./investments-tab.md) (with Cancel and
 the days left), in its Portfolio view, and in the Stock Monitor's **Orders** tab.

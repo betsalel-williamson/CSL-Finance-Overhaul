@@ -6,7 +6,7 @@ The mod tells you what happened through Chirper.
 
 | From           | When                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------ |
-| City Brokerage | An order fills, expires or is cancelled                                                    |
+| City Brokerage | An order fills, expires or is canceled                                                     |
 | City Brokerage | A [local company](./local-ipos.md) goes public, starts trading, moves, closes or is bought |
 | City Brokerage | Your Index shares came back after time without the mod                                     |
 | City Treasury  | A bond is repaid at maturity (and every coupon, if you turn that on)                       |

@@ -5,9 +5,9 @@ over: nothing to do but update.
 
 ## New
 
-- **[One Investments tab](./investments-tab.md):** Economy → Investments is now one list of every
-  stock, with your holdings, average cost, gain and open orders on each line, and an overview beside
-  it with five views: Market, Portfolio, Heatmap, City and Feed.
+- **[Updated Investments tab](./investments-tab.md):** Economy → Investments now shows every stock
+  in one list, with your holdings, average cost, gain and open orders on each line, and an overview
+  beside it with five views: Market, Portfolio, Heatmap, City and Feed.
 - **[Local IPOs](./local-ipos.md):** a business that has done well in your city for a long time can
   go public. Buy in at the offering price, follow it from its building, and watch it trade. Going
   public cards at the end of the list show what each kind of business still needs, as a checklist.
@@ -30,8 +30,8 @@ over: nothing to do but update.
   scroll.
 - **City bonds** look like the game's loan cards, pay their coupon every week like loans do, have
   terms in weeks (52, 104 or 260) and a name you can type.
-- **The game's look:** the mod's windows, tabs, pills, charts and numbers use the game's own
-  colours, fonts and controls.
+- **The game's look:** the mod's windows, tabs, pills, charts and numbers use the game's own colors,
+  fonts and controls.
 
 ## Fixed
 
@@ -45,7 +45,7 @@ The full list is in the
 
 ## Enjoying Finance Overhaul?
 
-Please **rate it**, **add it to your favourites** and **leave a comment** on the
+Please **rate it**, **add it to your favorites** and **leave a comment** on the
 [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3840721874): it helps other
 mayors find it, and every comment is read. Ideas and problems are welcome on
 [Discord](https://discord.com/channels/1024242828114673724/1571077936797192243).

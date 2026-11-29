@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the Steam Workshop images (1920 × 1080) from in-game captures: a title band in the mod's
 # window colour with a cyan accent, and the cropped screenshot under it. Five feature images and a
-# sixth that sends players to the online guide and asks them to rate, favourite and comment.
+# sixth that sends players to the online guide and asks them to rate, favorite and comment.
 #
 # Captures come from the --dev mod in the game's settings folder: the store-* ones from
 # tests/game-ui/store/captures.uitest, led-exchange from the FinanceOverhaul.focus trigger
@@ -43,7 +43,7 @@ shot() {
 # pair NAME TITLE SUBTITLE CAP1 CROP1 CAP2 CROP2: two tall crops side by side on the window colour.
 pair() {
   band "$2" "$3" "$TMP/band.png"
-  # Each crop as large as fits its half (a close crop of one feature), centred on the window colour.
+  # Each crop as large as fits its half (a close crop of one feature), centered on the window colour.
   magick "$4" -crop "$5" +repage -resize 900x870 "$TMP/a.png"
   magick "$6" -crop "$7" +repage -resize 900x870 "$TMP/b.png"
   magick -background "$BG" -gravity center "$TMP/a.png" -size 40x10 "xc:$BG" "$TMP/b.png" \
@@ -55,8 +55,8 @@ pair() {
 
 # Close crops: each image shows the feature it names and little else.
 shot 1-investments-tab \
-  "One Investments tab" \
-  "Every stock in one list, with your holdings and orders - and the market beside it" \
+  "Updated Investments tab" \
+  "Updated the stock list, making it easier to navigate with additional details to help research." \
   "$(cap store-investments-market)" 1280x610+340+155
 
 pair 2-overview \
@@ -66,13 +66,13 @@ pair 2-overview \
   "$(cap investments-overview-city)" 580x600+985+160
 
 pair 3-local-ipos \
-  "Your city's businesses go public" \
+  "Your city's businesses can now go public!" \
   "Local IPOs: buy in at the offering price, then follow the company from its building" \
   "$(cap ipo-dialog-area)" 590x500+680+365 \
   "$(cap area-home-pog)" 640x640+960+80
 
 pair 4-orders-and-chirps \
-  "Orders that trade while you build" \
+  "Submit stock orders to make money while you build" \
   "Limit, stop-loss, take-profit and trailing stop - and a Chirps tab for every stock" \
   "$(cap invest-dialog-sell-side)" 660x920+650+150 \
   "$(cap store-chirps)" 660x880+640+170
@@ -96,6 +96,6 @@ magick -size 1920x1080 "xc:$BG" \
   -fill "rgb(30,36,44)" -draw "roundrectangle 120,720 1800,940 18,18" \
   -font "$BOLD" -pointsize 50 -fill white -annotate +170+810 "Enjoying Finance Overhaul?" \
   -font "$REG" -pointsize 36 -fill "$MUTED" \
-  -annotate +172+880 "Please rate it, add it to your favourites and leave a comment - it really helps." \
+  -annotate +172+880 "Please rate it, add it to your favorites and leave a comment - it really helps." \
   -quality 92 "$OUT/6-player-guide.jpg"
 echo "wrote $OUT/6-player-guide.jpg"

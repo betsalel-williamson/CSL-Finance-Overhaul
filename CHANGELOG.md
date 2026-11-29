@@ -7,14 +7,14 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 
 ### The Investments tab
 
-- Economy → Investments is one list of every stock: coin, symbol and name, a 30-day line, price and
-  change, and for a holding the shares, average cost and gain since bought; open orders sit under
-  their stock with Cancel and the days left. All, Owned, Orders, Local and Locked tabs, Group (Your
-  portfolio, Local companies, Other stocks, Locked stocks), and the Stock Monitor's sorts with a
-  direction button. A click on a line opens the Invest dialog.
+- The updated Economy → Investments tab shows every stock in one list: coin, symbol and name, a
+  30-day line, price and change, and for a holding the shares, average cost and gain since bought;
+  open orders sit under their stock with Cancel and the days left. All, Owned, Orders, Local and
+  Locked tabs, Group (Your portfolio, Local companies, Other stocks, Locked stocks), and the Stock
+  Monitor's sorts with a direction button. A click on a line opens the Invest dialog.
 - An overview beside it with five views: Market (the market index, its 7 or 30 day chart, today's
   top gainers and losers), Portfolio (value, today and since bought, a chart, a donut of holdings,
-  open orders), Heatmap (a treemap sized by market value, coloured by today's or the 7 or 30 day
+  open orders), Heatmap (a treemap sized by market value, colored by today's or the 7 or 30 day
   change), City (the city figure behind each stock and what moves it) and Feed (what is coming up
   and what happened lately; a chirp opens in the Chirper).
 - One % / ₡ switch: a click on any change pill turns every pill, and the Stock Exchange's LED boards
@@ -41,21 +41,21 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 
 ### Invest dialog
 
-- Buy | Sell tabs turn an open dialog from buying to selling and back; Sell is greyed out, with a
+- Buy | Sell tabs turn an open dialog from buying to selling and back; Sell is grayed out, with a
   tooltip, when the city holds none.
 - A Chirps tab: what Chirper said about the stock lately (the game's rising and falling chirps and
   the mod's notices).
 - The stats the Stock Monitor's detail page had: 7D | 30D on the chart, the change since yesterday,
   yesterday, the 30-day high and low, shares owned, average cost, value held, gain, open orders. The
-  dialog stays centred as it grows. The game's own look for tabs, fields, charts and colours.
-- A Buy dialog with nothing left to buy no longer ignores every click: Buy is greyed out, and a Buy
+  dialog stays centered as it grows. The game's own look for tabs, fields, charts and colors.
+- A Buy dialog with nothing left to buy no longer ignores every click: Buy is grayed out, and a Buy
   dialog opened anyway turns to Sell.
 
 ### Stock Monitor
 
 - A click on a stock opens the game's Invest dialog. An Orders tab lists every open order with how
   far its stock is from the trigger and the days left, sorted by nearest, soonest or symbol.
-- The game's grey window and caption, solid under the mouse, the whole window fading with the
+- The game's gray window and caption, solid under the mouse, the whole window fading with the
   opacity setting, Esc closes it, heavier text on the pills, and the list fades at an edge with more
   to scroll.
 
@@ -112,7 +112,7 @@ First public release. Player guide: https://betsalel-williamson.github.io/CSL-Fi
 
 ### Notices
 
-- Chirps from City Brokerage (orders filled, expired or cancelled; Index shares restored) and City
+- Chirps from City Brokerage (orders filled, expired or canceled; Index shares restored) and City
   Treasury (bonds repaid, optionally every coupon); busy days roll up into one chirp.
 
 ### Saves

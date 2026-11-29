@@ -43,7 +43,7 @@ orders with Cancel.
 
 ![Portfolio view](./img/overview-portfolio.jpg)
 
-**Heatmap:** every stock as a tile, coloured from orange (falling) to green (rising) by its change
+**Heatmap:** every stock as a tile, colored from orange (falling) to green (rising) by its change
 today or over 7 or 30 days. Bigger tiles are bigger companies (market value). Stocks you hold are
 outlined; the Index has no tile of its own (it is the average of the tiles) and shows its change by
 the heading.

@@ -33,13 +33,13 @@ namespace FinanceOverhaul.Core.Tests
                 NoticeText.Expired(OrderKind.LimitBuy, 100, "IDX", 90).Text
             );
             Assert.Equal(
-                "Limit buy for 100 IDX cancelled: not enough cash (needs ₡145,200). #orders",
+                "Limit buy for 100 IDX canceled: not enough cash (needs ₡145,200). #orders",
                 NoticeText
                     .Cancelled(OrderKind.LimitBuy, 100, "IDX", OrderRules.ReasonFunds, 145200)
                     .Text
             );
             Assert.Equal(
-                "Stop-loss for 100 GGI cancelled: the city no longer holds any GGI. #orders",
+                "Stop-loss for 100 GGI canceled: the city no longer holds any GGI. #orders",
                 NoticeText
                     .Cancelled(OrderKind.StopLossSell, 100, "GGI", OrderRules.ReasonNoShares, 0)
                     .Text
@@ -153,7 +153,7 @@ namespace FinanceOverhaul.Core.Tests
                     Assert.Equal(NoticeKind.Summary, summary.Kind);
                     Assert.StartsWith(orders.Count + " order updates today: ", summary.Text);
                     int counted = 0;
-                    foreach (string word in new[] { "filled", "expired", "cancelled" })
+                    foreach (string word in new[] { "filled", "expired", "canceled" })
                     {
                         var m = System.Text.RegularExpressions.Regex.Match(
                             summary.Text,

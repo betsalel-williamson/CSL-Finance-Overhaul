@@ -8,7 +8,7 @@ Exchange as a stock of its own, and the city can buy a stake in it.
 ## What can go public
 
 - **Shops, offices and industry** at the top level of their kind (level 3, or the one level of a
-  specialisation such as leisure, tourism, organic produce, IT cluster, farming, forestry, oil or
+  specialization such as leisure, tourism, organic produce, IT cluster, farming, forestry, oil or
   ore).
 - **Industry areas** at level 3 or above, and **unique factories** running at full production.
 - Only a business that has been **healthy for a year**: staffed, no problem icons, and among the
@@ -31,7 +31,7 @@ for example "5 of 6 met · next: Steady for a year: 209 / 329 days". **Click a c
 checklist, every rule ticked or not:
 
 - **200 squares built** of that kind in your city.
-- **At the top level** of its kind (level 3, or the one level of a specialisation).
+- **At the top level** of its kind (level 3, or the one level of a specialization).
 - **At least 45 workers** (50 for farms, forests, oil and ore), with the best business's count.
 - **Fully staffed, no problem icons.**
 - **Good land value** (shops and offices).
