@@ -27,7 +27,12 @@ namespace FinanceOverhaul.Core
     {
         Portfolio,
         Local,
-        All,
+
+        /// <summary>The game's own stocks the city can buy (ungrouped: every stock).</summary>
+        Other,
+
+        /// <summary>Stocks whose requirement is not met yet.</summary>
+        Locked,
 
         /// <summary>The kinds of business that can go public next (All and Local, Local IPOs on).</summary>
         Coming,
@@ -128,7 +133,7 @@ namespace FinanceOverhaul.Core
     /// The list that replaces Economy → Investments' two (design: investments-and-research.md,
     /// Figma band 18 "Condensed B"): which stocks show for a filter tab and in which order; one
     /// list sorted as a whole unless the player turns Group on, which splits it into Your
-    /// portfolio, Local companies and All stocks; open orders under their stock; the lines'
+    /// portfolio, Local companies, Other stocks and Locked; open orders under their stock; the lines'
     /// places for a scroll offset; keeping the same line in view when the list changes; and the
     /// list's wording. Cities-free.
     /// </summary>
@@ -195,7 +200,8 @@ namespace FinanceOverhaul.Core
         /// <summary>
         /// The lines for a filter tab, sorted as one list (locked stocks last, A–Z), each stock
         /// followed by its open orders. With <paramref name="grouped"/> the same stocks are split
-        /// into Your portfolio (held), Local companies (not held) and All stocks (the rest), each
+        /// into Your portfolio (held), Local companies (not held), Other stocks (the game's, not
+        /// held) and Locked (not buyable yet), each
         /// under a heading, empty ones left out; the sort applies within each.
         /// </summary>
         /// <param name="orders">Open orders; matched to stocks by <see cref="MonitorQuote.Prefab"/>.</param>
@@ -239,7 +245,7 @@ namespace FinanceOverhaul.Core
                 Add(
                     rows,
                     null,
-                    InvestmentSection.All,
+                    InvestmentSection.Other,
                     Ordered(shown, sort, reversed, changeInCurrency),
                     orders
                 );
@@ -249,10 +255,12 @@ namespace FinanceOverhaul.Core
             var portfolio = new List<MonitorQuote>();
             var local = new List<MonitorQuote>();
             var rest = new List<MonitorQuote>();
+            var locked = new List<MonitorQuote>();
             foreach (MonitorQuote q in shown)
             {
                 (
                     q.Owned > 0 ? portfolio
+                    : q.Locked ? locked
                     : q.Local ? local
                     : rest
                 ).Add(q);
@@ -272,8 +280,14 @@ namespace FinanceOverhaul.Core
             );
             Add(
                 rows,
-                InvestmentSection.All,
+                InvestmentSection.Other,
                 Ordered(rest, sort, reversed, changeInCurrency),
+                orders
+            );
+            Add(
+                rows,
+                InvestmentSection.Locked,
+                Ordered(locked, sort, reversed, changeInCurrency),
                 orders
             );
             return rows;

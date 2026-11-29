@@ -121,10 +121,11 @@ mod adds to it for a listed company; `dump (Library) UniqueFactoryWorldInfoPanel
 name with a space in it), `ipo-area-panel` (opens the industry area's own panel for the scenario's
 newest company, an area; scenario 78), `investments-list on|off|restore` (the "Investments list and
 research" flag), `investments-sort sync on|off` or `investments-sort SORT [currency]` (the list's
-own sort settings, put back after), `investments-scroll PIXELS` (moves that list as the wheel
-would), `expect-investments SECTION SYMBOL` (the stock is in Portfolio, Local or All, or `none`;
-logs the list; scenarios 79 and 80), `log-modal` (dev: which control holds the game's modal and
-which is under the mouse), `ipo-open-buy` (the game's dialog on Buy for the test company),
+own sort settings, put back after), `investments-group on|off` (the list's Group button),
+`investments-scroll PIXELS` (moves that list as the wheel would),
+`expect-investments SECTION SYMBOL` (the stock is in Portfolio, Local or All, or `none`; logs the
+list; scenarios 79 and 80), `log-modal` (dev: which control holds the game's modal and which is
+under the mouse), `ipo-open-buy` (the game's dialog on Buy for the test company),
 `button-state NAME Normal|Hovered|Pressed|Focused|Disabled` (dev: puts a button in that state to
 capture its art), `investments-scroll-to SYMBOL` (that stock's line at the top of the list),
 `investments-scroll-smooth PIXELS SECONDS` (scrolls a little every frame, as a wheel does),

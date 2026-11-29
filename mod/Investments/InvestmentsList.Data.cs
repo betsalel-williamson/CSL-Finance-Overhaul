@@ -183,6 +183,20 @@ namespace FinanceOverhaul
             Top();
         }
 
+        /// <summary>Whether the list is split into sections (the Group button).</summary>
+        internal bool Grouped
+        {
+            get { return grouped; }
+            set
+            {
+                if (grouped != value)
+                {
+                    grouped = value;
+                    Top();
+                }
+            }
+        }
+
         /// <summary>A new tab, grouping or order starts from the top of the list.</summary>
         private void Top()
         {

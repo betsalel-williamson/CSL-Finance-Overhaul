@@ -93,6 +93,21 @@ namespace FinanceOverhaul
                     yield return new WaitForSeconds(0.5f);
                     break;
                 }
+                case "investments-group":
+                {
+                    // investments-group on|off — the Group button's state, whatever the player
+                    // left it at.
+                    InvestmentsList shown = InvestmentsList.Current;
+                    if (shown == null)
+                    {
+                        r.Error = "the investments list is not shown";
+                        break;
+                    }
+
+                    shown.Grouped = a == "on";
+                    yield return new WaitForSeconds(0.3f);
+                    break;
+                }
                 case "investments-scroll":
                 {
                     // investments-scroll PIXELS — moves the list as the wheel would.

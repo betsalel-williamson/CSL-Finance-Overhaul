@@ -179,17 +179,48 @@ monitor-sort Change
 monitor-change percent
 wait 0.5
 expect-no-overflow FinanceOverhaulInvestmentsList
-# All is not split into sections until Group is pressed
-expect-hidden FinanceOverhaulInvestmentsHeading-All
+# All is not split into sections until Group is pressed (set here: the player may have left it on)
+investments-group off
+expect-hidden FinanceOverhaulInvestmentsHeading-Other
 expect-hidden FinanceOverhaulInvestmentsHeading-Portfolio
 expect-text FinanceOverhaulInvestmentsGroup Group
 click FinanceOverhaulInvestmentsGroup
 wait 0.5
 expect-text FinanceOverhaulInvestmentsGroup Ungroup
 capture investments-list-grouped
+# the game's buyable stocks are Other stocks; ones not buyable yet come last, as Locked stocks
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wait 0.5
+expect-text FinanceOverhaulInvestmentsHeading-OtherTitle Other stocks
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wait 0.5
+expect-text FinanceOverhaulInvestmentsHeading-LockedTitle Locked stocks
+capture investments-list-grouped-locked
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
+wheel FinanceOverhaulInvestmentsView 1
 click FinanceOverhaulInvestmentsGroup
 wait 0.5
-expect-hidden FinanceOverhaulInvestmentsHeading-All
+expect-hidden FinanceOverhaulInvestmentsHeading-Other
 click FinanceOverhaulInvestmentsTab-Owned
 wait 0.5
 click FinanceOverhaulInvestmentsTab-Orders

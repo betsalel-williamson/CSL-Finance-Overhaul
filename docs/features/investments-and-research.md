@@ -127,8 +127,10 @@ appear only when asked for. Rows follow Figma band 18, "Condensed B".
   again (or a hot reload) shows them again.
 - **Top bar:** sub tabs (secondary, under the Economy panel's own tabs) All · Owned · Orders · Local
   · Locked with their counts (Orders: stocks with an open order, 2026-11-26); **Group** (pressed:
-  "Ungroup") splits the stocks shown into Your portfolio (value and gain), Local companies and All
-  stocks; the Stock Monitor's sorts and direction. A new tab, grouping or sort starts from the top.
+  "Ungroup") splits the stocks shown into Your portfolio (value and gain), Local companies, Other
+  stocks (the game's own, buyable) and Locked stocks (2026-11-29: "All stocks" read oddly under the
+  All tab, and locked stocks had no group of their own); then Going public (Local IPOs); the Stock
+  Monitor's sorts and direction. A new tab, grouping or sort starts from the top.
 - **Sort and pills, as in the Stock Monitor (2026-11-25):** the sort is the Monitor's kind of
   control (a muted "Sort: Change %" to click through Change, Symbol, Price, Value held, then ▲/▼),
   and a click on any change pill shows every change in ₡ or %, with Sort: Change then sorting by the

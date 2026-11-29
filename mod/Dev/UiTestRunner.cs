@@ -579,11 +579,13 @@ namespace FinanceOverhaul
                     continue;
                 }
 
-                // "any": the first stock on sale (a scenario that needs some stock, not one).
+                // "any": the first stock on sale with shares left to buy (a scenario that needs
+                // some stock, not one: the dialog opens on Buy, whatever the city holds).
                 if (
                     symbol == "any"
                         ? info.m_investmentAI != null
                             && info.m_investmentAI.IsAvailable((byte)i, ref buffer[i])
+                            && info.m_investmentAI.AvailableForBuyingCount(ref buffer[i]) > 0
                         : info.name == symbol
                             || string.Equals(
                                 StockSymbols.For(info),

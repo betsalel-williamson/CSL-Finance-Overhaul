@@ -17,7 +17,7 @@ namespace FinanceOverhaul
     /// on. The game's page has five controls of its own (two titles, two lists, the Total value
     /// bar): they are hidden and this list takes their place; switching the flag off, or a hot
     /// reload, shows them again. Filter sub tabs (All, Owned, Orders, Local, Locked) and the Stock Monitor's sorts;
-    /// sections Your portfolio, Local companies and All stocks; a fixed pool of rows refilled
+    /// sections Your portfolio, Local companies, Other stocks and Locked stocks; a fixed pool of rows refilled
     /// from the scroll offset, so any number of stocks scrolls alike and the place is kept
     /// through a purchase, the daily update and closing the panel. A click on a line opens the
     /// game's own dialog (<see cref="TradeDialog"/>); the overview is the right column. Split

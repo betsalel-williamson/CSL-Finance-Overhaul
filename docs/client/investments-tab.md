@@ -12,7 +12,8 @@ you bought; a **LOCAL** badge marks [a company from your own city](./local-ipos.
 just under their stock, with **Cancel** and the days left.
 
 - **All · Owned · Orders · Local · Locked** filter the list; each tab shows how many it holds.
-- **Group** splits All into Your portfolio, Local companies and All stocks.
+- **Group** splits All into Your portfolio, Local companies, Other stocks (the game's own) and
+  Locked stocks.
 - **Sort** cycles Change, Symbol, Price and Value held; the arrow reverses it.
 - **A click on a line** opens the game's Invest dialog: Buy, or Sell when there is nothing left to
   buy (see [Buying, selling and orders](./trading-and-orders.md)).

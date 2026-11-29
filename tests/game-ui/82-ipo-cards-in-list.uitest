@@ -11,6 +11,11 @@ show-economy
 wait 1.5
 click FinanceOverhaulInvestmentsTab-Local
 wait 1
+investments-group off
+# the heading follows the city's local stocks: two notches bring it up from the bottom edge
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wait 0.5
 expect-visible FinanceOverhaulInvestmentsHeading-Coming
 expect-text FinanceOverhaulInvestmentsHeading-ComingTitle Going public
 capture ipo-cards-in-list

@@ -86,7 +86,10 @@ namespace FinanceOverhaul.Core.Tests
                 null
             );
             // Held first (a held local company is in Your portfolio), then local, then the rest.
-            Assert.Equal("#Portfolio,DS,FFS,GGI,#Local,WSO,#All,IDX,HS,CC,FoI", Keys(rows));
+            Assert.Equal(
+                "#Portfolio,DS,FFS,GGI,#Local,WSO,#Other,IDX,HS,CC,#Locked,FoI",
+                Keys(rows)
+            );
             Assert.Equal(3, rows[0].Count);
         }
 
@@ -142,7 +145,7 @@ namespace FinanceOverhaul.Core.Tests
         public void TheSortAndItsDirectionApplyWithinEachSection()
         {
             Assert.Equal(
-                "#Portfolio,GGI,FFS,DS,#Local,WSO,#All,IDX,HS,CC,FoI",
+                "#Portfolio,GGI,FFS,DS,#Local,WSO,#Other,IDX,HS,CC,#Locked,FoI",
                 Keys(
                     InvestmentList.Rows(
                         City(),
@@ -216,17 +219,17 @@ namespace FinanceOverhaul.Core.Tests
             Assert.Equal(0f, tops[0]);
             Assert.Equal(InvestmentList.HeadingHeight, tops[1]);
             Assert.Equal(
-                3 * InvestmentList.HeadingHeight
+                4 * InvestmentList.HeadingHeight
                     + 3 * InvestmentList.HeldHeight
                     + 5 * InvestmentList.RowHeight,
-                tops[11]
+                tops[12]
             );
             Assert.Equal(0, InvestmentList.FirstVisible(tops, 0f));
             Assert.Equal(0, InvestmentList.FirstVisible(tops, 29f));
             Assert.Equal(1, InvestmentList.FirstVisible(tops, 30f));
-            Assert.Equal(10, InvestmentList.FirstVisible(tops, 10000f));
+            Assert.Equal(11, InvestmentList.FirstVisible(tops, 10000f));
             Assert.Equal(0f, InvestmentList.MaxOffset(tops, 5000f));
-            Assert.Equal(tops[11] - 200f, InvestmentList.Clamp(9999f, tops, 200f));
+            Assert.Equal(tops[12] - 200f, InvestmentList.Clamp(9999f, tops, 200f));
         }
 
         [Fact]
@@ -334,7 +337,10 @@ namespace FinanceOverhaul.Core.Tests
                 InvestmentList.HeadingDetail(InvestmentSection.Portfolio, rows)
             );
             Assert.Equal("1 stock", InvestmentList.HeadingDetail(InvestmentSection.Local, rows));
-            Assert.Equal("4 stocks", InvestmentList.HeadingDetail(InvestmentSection.All, rows));
+            Assert.Equal("3 stocks", InvestmentList.HeadingDetail(InvestmentSection.Other, rows));
+            Assert.Equal("1 stock", InvestmentList.HeadingDetail(InvestmentSection.Locked, rows));
+            Assert.Equal("Other stocks", InvestmentList.Heading(InvestmentSection.Other));
+            Assert.Equal("Locked stocks", InvestmentList.Heading(InvestmentSection.Locked));
         }
 
         private static BoardView Board(params BusinessKind[] kinds)
@@ -454,7 +460,7 @@ namespace FinanceOverhaul.Core.Tests
                 )
             );
             Assert.EndsWith(",#Coming,ipo:Office,ipo:footer", grouped);
-            Assert.True(grouped.IndexOf("#All") < grouped.IndexOf("#Coming"));
+            Assert.True(grouped.IndexOf("#Locked") < grouped.IndexOf("#Coming"));
         }
 
         [Fact]

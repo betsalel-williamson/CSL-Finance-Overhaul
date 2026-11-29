@@ -9,8 +9,9 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
 
 - Economy → Investments is one list of every stock: coin, symbol and name, a 30-day line, price and
   change, and for a holding the shares, average cost and gain since bought; open orders sit under
-  their stock with Cancel and the days left. All, Owned, Orders, Local and Locked tabs, Group, and
-  the Stock Monitor's sorts with a direction button. A click on a line opens the Invest dialog.
+  their stock with Cancel and the days left. All, Owned, Orders, Local and Locked tabs, Group (Your
+  portfolio, Local companies, Other stocks, Locked stocks), and the Stock Monitor's sorts with a
+  direction button. A click on a line opens the Invest dialog.
 - An overview beside it with five views: Market (the market index, its 7 or 30 day chart, today's
   top gainers and losers), Portfolio (value, today and since bought, a chart, a donut of holdings,
   open orders), Heatmap (a treemap sized by market value, coloured by today's or the 7 or 30 day
