@@ -1,14 +1,21 @@
-# The game's real Options window on this mod's page: nothing on the page reaches over the window's
-# scroll bar (the game's group template ran 8 pixels under it, so on a long page clicks on the bar
-# went to a group: dragging it, or clicking above or below its thumb, worked only now and then),
-# and the bar covers the whole page, with the Local IPOs values shown and hidden.
-name options window: nothing covers the scroll bar, and the bar fits the page either way
+# The game's real Options window on this mod's page: every click down the middle of the window's
+# scroll bar lands on the bar (the game's own ray cast), at the top and at the bottom of the page,
+# with the Local IPOs values hidden and shown, and the bar covers the whole page. Measured
+# 2026-11-29: the page's scroll area sat in front of the bar and the game's groups ran 8 pixels
+# under it, so dragging the bar or clicking above or below its thumb worked only now and then.
+name options window: every click on the scroll bar reaches it, and the bar fits the page
 local-ipos on
 options-window open
 options-window expect-clear
+options-window bottom
+options-window expect-clear
+options-window top
 click FinanceOverhaulIpoShowAll
 wait 0.5
 options-window expect-clear
+options-window bottom
+options-window expect-clear
+options-window top
 click FinanceOverhaulIpoShowAll
 wait 0.5
 options-window expect-clear

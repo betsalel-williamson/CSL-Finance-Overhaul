@@ -90,6 +90,31 @@ namespace FinanceOverhaul
         {
             switch (cmd)
             {
+                case "probe-uiview":
+                {
+                    foreach (System.Reflection.MethodInfo m in typeof(UIView).GetMethods())
+                    {
+                        if (
+                            m.Name.Contains("Hit")
+                            || m.Name.Contains("Raycast")
+                            || m.Name.Contains("Pick")
+                        )
+                        {
+                            var ps = new System.Text.StringBuilder();
+                            foreach (System.Reflection.ParameterInfo pi in m.GetParameters())
+                            {
+                                ps.Append(pi.ParameterType.Name).Append(' ');
+                            }
+
+                            ModLog.Info(
+                                "probe: UIView." + m.Name + "(" + ps + ") static=" + m.IsStatic
+                            );
+                        }
+                    }
+
+                    yield return null;
+                    break;
+                }
                 case "save-snapshot":
                 {
                     // save-snapshot NAME — writes what the mod keeps in the save to a file.

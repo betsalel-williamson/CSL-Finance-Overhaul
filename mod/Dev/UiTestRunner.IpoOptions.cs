@@ -1,10 +1,10 @@
 using System.Collections; // IEnumerator
 using System.Collections.Generic; // List
-// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UILabel, UIPanel,
+// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UIHitInfo, UILabel, UIPanel,
 //   UIScrollablePanel, UIScrollbar, UISlider, UITextField, UIView
 using ColossalFramework.UI;
 using FinanceOverhaul.Core; // IpoRules, IpoTuning, IpoUserPreset, ModSettings
-using UnityEngine; // Mathf, Object, RectOffset, Resources, Vector2, Vector3, WaitForSeconds
+using UnityEngine; // Mathf, Object, RectOffset, Resources, Screen, Vector2, Vector3, WaitForSeconds
 
 // Game classes used without a using (global namespace, Assembly-CSharp): OptionsMainPanel,
 //   UIHelper
@@ -27,7 +27,7 @@ namespace FinanceOverhaul
             {
                 case "options-window":
                 {
-                    // options-window open|measure|expect-clear|close — the game's real Options window on
+                    // options-window open|top|bottom|measure|expect-clear|close — the game's real Options window on
                     // this mod's page: opens it, logs the page's layout and its scroll bar
                     // (to compare with what the page holds), or closes it.
                     if (a == "open")
@@ -48,6 +48,33 @@ namespace FinanceOverhaul
                         }
 
                         yield return new WaitForSeconds(0.8f);
+                        break;
+                    }
+
+                    if (a == "bottom" || a == "top")
+                    {
+                        UIComponent shown = FindControl(IpoOptions.ShowAllName);
+                        UIScrollablePanel scroll = null;
+                        for (
+                            UIComponent c = shown == null ? null : shown.parent;
+                            c != null && scroll == null;
+                            c = c.parent
+                        )
+                        {
+                            scroll = c as UIScrollablePanel;
+                        }
+
+                        if (scroll == null)
+                        {
+                            r.Error = "the Options window is not open on this mod's page";
+                            break;
+                        }
+
+                        scroll.scrollPosition = new Vector2(
+                            0f,
+                            a == "top" ? 0f : scroll.CalculateViewSize().y
+                        );
+                        yield return new WaitForSeconds(0.3f);
                         break;
                     }
 
@@ -126,6 +153,124 @@ namespace FinanceOverhaul
                             widest = edge;
                             widestName =
                                 c.GetType().Name + " '" + c.name + "' w=" + c.width.ToString("0");
+                        }
+                    }
+
+                    // Every visible control of the window whose box overlaps the bar's (not the
+                    // bar itself, its parts, or the panels it sits in).
+                    if (bar != null)
+                    {
+                        Vector3 bp = bar.absolutePosition;
+                        var over = new System.Text.StringBuilder();
+                        UIComponent window = page.parent;
+                        foreach (UIComponent c in window.GetComponentsInChildren<UIComponent>())
+                        {
+                            if (
+                                !c.isVisible
+                                || !c.isInteractive
+                                || c == page // the scroll area itself: behind the bar (ray cast below)
+                                || c == bar
+                                || c.transform.IsChildOf(bar.transform)
+                                || bar.transform.IsChildOf(c.transform)
+                            )
+                            {
+                                continue;
+                            }
+
+                            Vector3 cp = c.absolutePosition;
+                            bool overlaps =
+                                cp.x < bp.x + bar.width
+                                && cp.x + c.width > bp.x
+                                && cp.y < bp.y + bar.height
+                                && cp.y + c.height > bp.y;
+                            if (overlaps)
+                            {
+                                over.Append(c.GetType().Name)
+                                    .Append(" '")
+                                    .Append(c.name)
+                                    .Append("' x=")
+                                    .Append(cp.x.ToString("0"))
+                                    .Append("..")
+                                    .Append((cp.x + c.width).ToString("0"))
+                                    .Append(" y=")
+                                    .Append(cp.y.ToString("0"))
+                                    .Append("; ");
+                            }
+                        }
+
+                        ModLog.Info(
+                            "uitest: over the bar ("
+                                + bp.x.ToString("0")
+                                + ".."
+                                + (bp.x + bar.width).ToString("0")
+                                + "): "
+                                + (over.Length == 0 ? "nothing" : over.ToString())
+                        );
+                        if (a == "expect-clear" && over.Length > 0)
+                        {
+                            r.Error = "over the scroll bar: " + over;
+                            break;
+                        }
+                    }
+
+                    // What a click lands on, down the middle of the bar: the game's own ray cast.
+                    if (bar != null)
+                    {
+                        UIView view = UIView.GetAView();
+                        var hits = new System.Text.StringBuilder();
+                        int missed = 0;
+                        float x = bar.absolutePosition.x + bar.width / 2f;
+                        for (
+                            float y = bar.absolutePosition.y + 6f;
+                            y < bar.absolutePosition.y + bar.height - 6f;
+                            y += 24f
+                        )
+                        {
+                            // The UI scales with the screen's height (its width follows the aspect).
+                            float k = Screen.height / (float)view.fixedHeight;
+                            var screen = new Vector3(x * k, Screen.height - y * k, 0f);
+                            ColossalFramework.PoolList<UIHitInfo> all = view.RaycastAll(
+                                view.uiCamera.ScreenPointToRay(screen)
+                            );
+                            UIComponent top = null;
+                            for (int i = 0; i < all.Count; i++)
+                            {
+                                UIComponent c = all[i].component;
+                                if (
+                                    c != null
+                                    && c.isVisible
+                                    && c.isInteractive
+                                    && (top == null || c.renderOrder > top.renderOrder)
+                                )
+                                {
+                                    top = c;
+                                }
+                            }
+
+                            all.Release();
+
+                            bool onBar =
+                                top != null
+                                && (top == bar || top.transform.IsChildOf(bar.transform));
+                            if (!onBar)
+                            {
+                                missed++;
+                                hits.Append(y.ToString("0"))
+                                    .Append(':')
+                                    .Append(top == null ? "none" : top.name)
+                                    .Append("; ");
+                            }
+                        }
+
+                        ModLog.Info(
+                            "uitest: bar clicks that miss it: "
+                                + missed
+                                + (missed > 0 ? " (" + hits + ")" : string.Empty)
+                        );
+                        if (a == "expect-clear" && missed > 0)
+                        {
+                            r.Error = missed + " point(s) of the bar go to something else: " + hits;
+                            break;
                         }
                     }
 

@@ -242,6 +242,15 @@ namespace FinanceOverhaul
                 return;
             }
 
+            // The page's scroll area is wider than it shows and sits in front of the window's
+            // scroll bar (measured in game: its render order above the bar's), so a click on
+            // the bar often went to the area instead. The bar goes back in front.
+            var scrollArea = page as ColossalFramework.UI.UIScrollablePanel;
+            if (scrollArea != null && scrollArea.verticalScrollbar != null)
+            {
+                scrollArea.verticalScrollbar.BringToFront();
+            }
+
             foreach (ColossalFramework.UI.UIComponent group in page.components)
             {
                 group.width -= ScrollbarClearance;
