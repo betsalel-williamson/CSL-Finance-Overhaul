@@ -33,7 +33,8 @@ leaves it alone.
    city loads with no mod warnings. Without driving the desktop: `options-preview release` in a dev
    build shows the release Options page, and a release install loaded live logs
    `mod enabled product=<version>` with no warnings.
-4. `mod/PreviewImage.png` is 512×512 (at most 644×644) and shows the current build.
+4. `mod/PreviewImage.png` is 512×512 (at most 644×644) and shows the current build, or the owner
+   chose to keep it (0.2.0 keeps 0.1.0's).
 5. The player guide (`docs/client`) matches the release; it publishes to
    [GitHub Pages](https://betsalel-williamson.github.io/CSL-Finance-Overhaul/) on push (Astro
    Starlight in `site/`; preview locally with `npm --prefix site run dev`).

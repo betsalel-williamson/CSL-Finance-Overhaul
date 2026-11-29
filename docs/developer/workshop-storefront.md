@@ -160,8 +160,8 @@ If you enjoy it, please rate it, add it to your favorites and leave a comment on
 
 ## Share dialog and Steam page
 
-| Field          | Value                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| Required items | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402) only          |
-| Preview        | `mod/PreviewImage.png` (512×512): in-game evening shot of the LED boards and Stock Monitor |
-| Visibility     | Hidden or friends only for the soft launch, then public                                    |
+| Field          | Value                                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Required items | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402) only                                    |
+| Preview        | `mod/PreviewImage.png` (512×512): in-game evening shot of the LED boards and Stock Monitor (0.1.0's, kept for 0.2.0) |
+| Visibility     | Hidden or friends only for the soft launch, then public                                                              |
