@@ -15,10 +15,13 @@ namespace FinanceOverhaul
     {
         // ---------- data ----------
 
-        /// <summary>The local board for the Local tab's IPO cards, when Local IPOs is on.</summary>
+        /// <summary>The local board for the All and Local tabs' IPO cards, when Local IPOs is on.</summary>
         private void ReadBoard()
         {
-            if (filter != InvestmentFilter.Local || !CompanyDesk.Enabled)
+            if (
+                (filter != InvestmentFilter.Local && filter != InvestmentFilter.All)
+                || !CompanyDesk.Enabled
+            )
             {
                 ipoBoard = null;
                 return;

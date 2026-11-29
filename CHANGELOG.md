@@ -33,8 +33,8 @@ https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
   moves to another business of its kind, or closes after 90 days and pays the city its last price.
 - Every value is an option, with Less likely, Default and More likely presets and your own saved
   ones. Companies are kept in the save and come back with your shares after time without the mod.
-- The Investments tab's Local filter ends with Going public: a card per kind of business in your
-  city, saying how close it is to its next listing, and the local board's rules.
+- The Investments tab's All and Local filters end with Going public: a card per kind of business in
+  your city, saying how close it is to its next listing, and the local board's rules.
 
 ### Invest dialog
 

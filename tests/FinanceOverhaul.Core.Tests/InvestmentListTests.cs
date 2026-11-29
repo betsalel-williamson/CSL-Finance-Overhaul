@@ -375,7 +375,7 @@ namespace FinanceOverhaul.Core.Tests
         }
 
         [Fact]
-        public void OtherTabsAndNoBoardLeaveTheRowsAsTheyAre()
+        public void OwnedAndNoBoardLeaveTheRowsAsTheyAre()
         {
             BoardView board = Board(BusinessKind.Office);
             Assert.Equal(
@@ -414,15 +414,47 @@ namespace FinanceOverhaul.Core.Tests
                     InvestmentList.WithBoard(
                         InvestmentList.Rows(
                             City(),
-                            InvestmentFilter.All,
+                            InvestmentFilter.Owned,
                             MonitorSort.Symbol,
                             false
                         ),
-                        InvestmentFilter.All,
+                        InvestmentFilter.Owned,
                         board
                     )
                 )
             );
+        }
+
+        [Fact]
+        public void TheAllTabEndsWithTheCardsToo_GroupedAfterEverySection()
+        {
+            BoardView board = Board(BusinessKind.Office);
+            string all = Keys(
+                InvestmentList.WithBoard(
+                    InvestmentList.Rows(City(), InvestmentFilter.All, MonitorSort.Symbol, false),
+                    InvestmentFilter.All,
+                    board
+                )
+            );
+            Assert.EndsWith(",#Coming,ipo:Office,ipo:footer", all);
+            Assert.StartsWith("CC,", all);
+
+            string grouped = Keys(
+                InvestmentList.WithBoard(
+                    InvestmentList.Rows(
+                        City(),
+                        InvestmentFilter.All,
+                        MonitorSort.Symbol,
+                        false,
+                        true,
+                        null
+                    ),
+                    InvestmentFilter.All,
+                    board
+                )
+            );
+            Assert.EndsWith(",#Coming,ipo:Office,ipo:footer", grouped);
+            Assert.True(grouped.IndexOf("#All") < grouped.IndexOf("#Coming"));
         }
 
         [Fact]

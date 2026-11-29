@@ -29,7 +29,7 @@ namespace FinanceOverhaul.Core
         Local,
         All,
 
-        /// <summary>The kinds of business that can go public next (Local tab, Local IPOs on).</summary>
+        /// <summary>The kinds of business that can go public next (All and Local, Local IPOs on).</summary>
         Coming,
     }
 
@@ -280,9 +280,10 @@ namespace FinanceOverhaul.Core
         }
 
         /// <summary>
-        /// The Local tab ends with what is coming: a Going public heading, one card per kind of
-        /// business the city has (the old Investments tab's cards) and the board's rules. Other
-        /// tabs, no board (Local IPOs off) or a board with no kinds leave the rows as they are.
+        /// The All and Local tabs end with what is coming: a Going public heading, one card per
+        /// kind of business the city has (the old Investments tab's cards) and the board's rules.
+        /// Owned, Orders and Locked, no board (Local IPOs off) or a board with no kinds leave the
+        /// rows as they are.
         /// </summary>
         public static List<InvestmentRow> WithBoard(
             List<InvestmentRow> rows,
@@ -290,7 +291,11 @@ namespace FinanceOverhaul.Core
             BoardView board
         )
         {
-            if (filter != InvestmentFilter.Local || board == null || board.Kinds.Count == 0)
+            if (
+                (filter != InvestmentFilter.Local && filter != InvestmentFilter.All)
+                || board == null
+                || board.Kinds.Count == 0
+            )
             {
                 return rows;
             }

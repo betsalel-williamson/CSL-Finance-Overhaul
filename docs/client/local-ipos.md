@@ -22,12 +22,12 @@ level 2**. Listed companies are under the **Local** tab of the
 
 ### Going public
 
-The **Local** tab ends with **Going public**: a card for each kind of business your city has. It
-says how many listing slots are open and how many businesses could take one, what happens next (for
-example "A listing is likely within one to two years"), and a bar towards the next slot (or, while
-the kind is still locked, towards the squares it needs). The line under the cards sums up the local
-board: how many companies are listed of how many it can hold, the listings each map tile you own
-adds, and the IPOs a year.
+The **All** and **Local** tabs end with **Going public**: a card for each kind of business your city
+has. It says how many listing slots are open and how many businesses could take one, what happens
+next (for example "A listing is likely within one to two years"), and a bar towards the next slot
+(or, while the kind is still locked, towards the squares it needs). The line under the cards sums up
+the local board: how many companies are listed of how many it can hold, the listings each map tile
+you own adds, and the IPOs a year.
 
 ![Going public in the Local tab](./img/ipo-cards.jpg)
 

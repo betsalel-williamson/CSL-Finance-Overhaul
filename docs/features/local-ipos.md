@@ -1125,11 +1125,11 @@ investment update: it scans the businesses, runs `IpoEngine.Step`, and carries o
   buys 10 shares, and checks the three chirps and that the buy-out paid for the 10 shares.
 
 - **The cards in the new Investments list (built 2026-11-28):** with "Investments list and research"
-  on, the game's Purchasable list (and so `CompanyCards`) is hidden. The list's **Local** filter
-  ends with the same cards as list lines (`InvestmentList.WithBoard`): a "Going public" heading, one
-  `IpoCard` line per kind (title and bar on top, where it stands, what comes next) and an
-  `IpoFooter` line with the board's rules. Other filters, Local IPOs off, or no kinds: none.
-  Scenario 82.
+  on, the game's Purchasable list (and so `CompanyCards`) is hidden. The list's **All** and
+  **Local** filters end with the same cards as list lines (`InvestmentList.WithBoard`): a "Going
+  public" heading, one `IpoCard` line per kind (title and bar on top, where it stands, what comes
+  next) and an `IpoFooter` line with the board's rules. Owned, Orders, Locked, Local IPOs off, or no
+  kinds: none. Scenario 82.
 
 - **The Investments tab cards (built, `CompanyCards`):** at the end of Purchasable Investments,
   below the game's stocks (above them, five cards pushed every stock out of sight), a "Local

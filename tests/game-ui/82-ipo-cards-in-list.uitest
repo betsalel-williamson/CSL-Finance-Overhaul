@@ -1,8 +1,8 @@
-# Local IPOs in the new Investments tab: the Local filter ends with what is coming to the
+# Local IPOs in the new Investments tab: the All and Local filters end with what is coming to the
 # exchange: a Going public heading, one card per kind of business the city has (where it stands,
-# what happens next, its bar) and a line of the board's rules. Other tabs have none, and with
-# Local IPOs off they are gone. Reads only; both flags are put back.
-name local ipos: the Investments list's Local tab ends with a card per kind of business
+# what happens next, its bar) and a line of the board's rules. Owned has none, and with Local
+# IPOs off they are gone. Reads only; both flags are put back.
+name local ipos: the Investments list's All and Local tabs end with a card per kind of business
 close-economy
 investments-list on
 local-ipos on
@@ -32,9 +32,32 @@ expect-visible FinanceOverhaulInvestmentsIpoFooter
 expect-text FinanceOverhaulInvestmentsIpoFooterNote Local listings
 expect-text-fits FinanceOverhaulInvestmentsIpoFooterNote
 capture ipo-cards-in-list-end
+# All ends with them too, after every stock
 click FinanceOverhaulInvestmentsTab-All
 wait 1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wheel FinanceOverhaulInvestmentsView -1
+wait 0.5
+expect-visible FinanceOverhaulInvestmentsIpoFooter
+capture ipo-cards-in-list-all
+click FinanceOverhaulInvestmentsTab-Owned
+wait 1
 expect-hidden FinanceOverhaulInvestmentsHeading-Coming
+expect-hidden FinanceOverhaulInvestmentsIpoFooter
 click FinanceOverhaulInvestmentsTab-Local
 local-ipos off
 wait 1.5
