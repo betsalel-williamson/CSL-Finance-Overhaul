@@ -181,7 +181,8 @@ namespace FinanceOverhaul
                 }
                 case "investments-scroll-to":
                 {
-                    // investments-scroll-to SYMBOL — that stock's line at the top of the list.
+                    // investments-scroll-to KEY — that line at the top of the list: a stock's symbol,
+                    // a heading (#Portfolio, #Local, #Other, #Locked, #Coming), ipo:KIND or ipo:footer.
                     InvestmentsList shown = InvestmentsList.Current;
                     if (shown == null || !shown.ScrollTo(a))
                     {

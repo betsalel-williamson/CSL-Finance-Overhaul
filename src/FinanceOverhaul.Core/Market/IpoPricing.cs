@@ -96,14 +96,23 @@ namespace FinanceOverhaul.Core
         /// What the business would list at today (<see cref="OfferingPriceCents"/> of its
         /// earnings now); 0 or less when that is unknown, and then nothing pulls.
         /// </param>
+        /// <param name="daysTrading">
+        /// Days since its first trading day: in its first year the swing is larger
+        /// (<see cref="SwingFactor"/>). Left out: a seasoned company.
+        /// </param>
         public static long NextDayPriceCents(
             long priceCents,
             long fairPriceCents,
             IpoRules rules,
-            IpoDice dice
+            IpoDice dice,
+            int daysTrading = int.MaxValue
         )
         {
-            double swing = Math.Max(0, rules.DailySwingPercent) / 100d * dice.Normal();
+            double swing =
+                Math.Max(0, rules.DailySwingPercent)
+                / 100d
+                * SwingFactor(daysTrading, rules)
+                * dice.Normal();
             double pull =
                 fairPriceCents <= 0 || priceCents <= 0
                     ? 0d
@@ -115,6 +124,18 @@ namespace FinanceOverhaul.Core
             double move = Math.Max(-most, Math.Min(most, swing + pull));
             long next = (long)Math.Round(priceCents * (1d + move), MidpointRounding.AwayFromZero);
             return Math.Max(MinPriceCents, Math.Min(MaxPriceCents, next));
+        }
+
+        /// <summary>
+        /// How much more a company swings for how long it has traded: the new-listing share of
+        /// the swing on its first trading day (<see cref="IpoRules.NewListingVolatilityPercent"/>,
+        /// never under 100%), settling evenly to 1 at a year.
+        /// </summary>
+        public static double SwingFactor(int daysTrading, IpoRules rules)
+        {
+            double extra = Math.Max(0, rules.NewListingVolatilityPercent - 100) / 100d;
+            double left = 1d - Math.Max(0, daysTrading) / (double)IpoRules.DaysPerYear;
+            return 1d + extra * Math.Max(0d, left);
         }
 
         /// <summary>

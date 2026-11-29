@@ -648,6 +648,17 @@ namespace FinanceOverhaul.Core
             );
             Add(
                 list,
+                "newListingVolatilityPercent",
+                D,
+                TuningGroup.Market,
+                100,
+                500,
+                10,
+                r => r.NewListingVolatilityPercent,
+                (r, v) => r.NewListingVolatilityPercent = v
+            );
+            Add(
+                list,
                 "fairPullPercent",
                 D,
                 TuningGroup.Market,

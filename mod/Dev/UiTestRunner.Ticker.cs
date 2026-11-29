@@ -98,6 +98,20 @@ namespace FinanceOverhaul
 
                     break;
                 }
+                case "focus-exchange":
+                {
+                    // focus-exchange — frames the city's (first) Stock Exchange, as the
+                    // FinanceOverhaul.focus trigger does: the boards scroll, and so redraw, only
+                    // while the camera is near them.
+                    if (!DevCapture.FocusStockExchange(1))
+                    {
+                        r.Error = "no Stock Exchange to frame";
+                        break;
+                    }
+
+                    yield return new WaitForSeconds(1.5f);
+                    break;
+                }
                 case "info-view-swap":
                 {
                     // info-view-swap traffic|none shown|hidden — switches the info view and checks,

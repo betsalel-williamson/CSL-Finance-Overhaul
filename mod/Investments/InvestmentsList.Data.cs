@@ -2,7 +2,7 @@ using System; // Array
 using System.Collections.Generic; // HashSet, KeyValuePair, List
 using ColossalFramework.UI; // UIButton, UITextureSprite, UIView
 // FinanceOverhaul.Core: BusinessKind, InvestmentFilter, InvestmentList, InvestmentRow,
-//   InvestmentRowKind, StockMonitor, TradeOrder
+//   StockMonitor, TradeOrder
 using FinanceOverhaul.Core;
 using UnityEngine; // Mathf, Vector2
 
@@ -151,12 +151,15 @@ namespace FinanceOverhaul
             }
         }
 
-        /// <summary>Scrolls so that stock's line is at the top (game UI tests); false if not listed.</summary>
-        internal bool ScrollTo(string symbol)
+        /// <summary>
+        /// Scrolls so that line is at the top (game UI tests): a stock's symbol, or any line's key
+        /// ("#Other" a heading, "ipo:Office" a Going public card, "ipo:footer"); false if not listed.
+        /// </summary>
+        internal bool ScrollTo(string key)
         {
             for (int i = 0; i < rows.Count; i++)
             {
-                if (rows[i].Kind == InvestmentRowKind.Stock && rows[i].Key == symbol)
+                if (rows[i].Key == key)
                 {
                     ScrollBy(tops[i] - offset);
                     return true;

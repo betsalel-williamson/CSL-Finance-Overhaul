@@ -189,35 +189,13 @@ wait 0.5
 expect-text FinanceOverhaulInvestmentsGroup Ungroup
 capture investments-list-grouped
 # the game's buyable stocks are Other stocks; ones not buyable yet come last, as Locked stocks
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
+investments-scroll-to #Other
 wait 0.5
 expect-text FinanceOverhaulInvestmentsHeading-OtherTitle Other stocks
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
+investments-scroll-to #Locked
 wait 0.5
 expect-text FinanceOverhaulInvestmentsHeading-LockedTitle Locked stocks
 capture investments-list-grouped-locked
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
-wheel FinanceOverhaulInvestmentsView 1
 click FinanceOverhaulInvestmentsGroup
 wait 0.5
 expect-hidden FinanceOverhaulInvestmentsHeading-Other
@@ -260,6 +238,7 @@ expect-visible OwnedInvestmentsPanel
 expect-visible OwnedInvestmentsSummaryPanel
 expect-hidden FinanceOverhaulInvestmentsList
 cleanup:
+click FinanceOverhaulInvestmentsTab-All
 close-dialog
 chirper close
 overview-orders off

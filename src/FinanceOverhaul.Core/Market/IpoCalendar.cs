@@ -129,6 +129,13 @@ namespace FinanceOverhaul.Core
         public int DailySwingPercent = 2;
 
         /// <summary>
+        /// A new listing swings more: on its first trading day its daily swing is this share of
+        /// <see cref="DailySwingPercent"/> (200: twice as much), settling evenly to the normal
+        /// swing over its first year of trading, like real new listings (decided 2026-11-25).
+        /// </summary>
+        public int NewListingVolatilityPercent = 200;
+
+        /// <summary>
         /// How much of the gap to what the business is worth today (its earnings, priced as on
         /// the day it listed) a price closes each day, in percent. The game's own stocks
         /// follow a city figure; a local company follows its business.

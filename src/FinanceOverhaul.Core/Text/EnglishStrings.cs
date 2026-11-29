@@ -739,6 +739,10 @@ namespace FinanceOverhaul.Core
             { "options.ipo.badDayCost", "Healthy days lost for one bad day: {0}" },
             { "options.ipo.dailySwingPercent", "A company's daily swing: {0}%" },
             {
+                "options.ipo.newListingVolatilityPercent",
+                "A new listing's swing on its first day, settling over a year: {0}% of the daily swing"
+            },
+            {
                 "options.ipo.fairPullPercent",
                 "Daily pull towards what the business is worth: {0}%"
             },

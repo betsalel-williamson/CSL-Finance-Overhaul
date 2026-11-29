@@ -360,7 +360,8 @@ namespace FinanceOverhaul.Core
                                     rules
                                 ),
                                 rules,
-                                dice
+                                dice,
+                                today - c.FirstTradingDay
                             );
                 }
             }

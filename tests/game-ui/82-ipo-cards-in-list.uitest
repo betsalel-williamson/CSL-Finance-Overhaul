@@ -12,9 +12,8 @@ wait 1.5
 click FinanceOverhaulInvestmentsTab-Local
 wait 1
 investments-group off
-# the heading follows the city's local stocks: two notches bring it up from the bottom edge
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
+# the heading follows the city's local stocks, however many there are
+investments-scroll-to #Coming
 wait 0.5
 expect-visible FinanceOverhaulInvestmentsHeading-Coming
 expect-text FinanceOverhaulInvestmentsHeading-ComingTitle Going public
@@ -37,19 +36,8 @@ click FinanceOverhaulInvestmentsIpo-Commercial
 wait 0.8
 expect-hidden FinanceOverhaulInvestmentsIpo-CommercialCheck-0
 expect-text FinanceOverhaulInvestmentsIpo-CommercialNote  met
-# the rules line is last: the wheel (a notch per turn) takes the list to its end
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
+# the rules line is last
+investments-scroll-to ipo:footer
 wait 0.5
 expect-visible FinanceOverhaulInvestmentsIpoFooter
 expect-text FinanceOverhaulInvestmentsIpoFooterCheckText-0 Stock Exchange at level
@@ -62,22 +50,7 @@ capture ipo-cards-in-list-end
 # All ends with them too, after every stock
 click FinanceOverhaulInvestmentsTab-All
 wait 1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
-wheel FinanceOverhaulInvestmentsView -1
+investments-scroll-to ipo:footer
 wait 0.5
 expect-visible FinanceOverhaulInvestmentsIpoFooter
 capture ipo-cards-in-list-all

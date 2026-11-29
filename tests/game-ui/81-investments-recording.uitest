@@ -9,6 +9,10 @@ investments-list on
 show-economy
 wait 1.5
 expect-visible FinanceOverhaulInvestmentsList
+# every stock, ungrouped, from the top (an earlier scenario may have left another tab)
+click FinanceOverhaulInvestmentsTab-All
+investments-group off
+wait 0.5
 record investments-scroll FinanceOverhaulInvestmentsList
 wait 0.5
 investments-scroll-smooth 600 2

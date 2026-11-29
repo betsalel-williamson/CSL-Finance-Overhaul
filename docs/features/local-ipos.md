@@ -37,22 +37,22 @@ Decisions of 2026-11-25: a factory outside any area qualifies; the first-year sw
 tuning values become player options; Local IPOs are on for everyone, and players updating from 0.1.0
 are asked; a lost headquarters brings up a dialog to choose the new one.
 
-| #   | Kind   | Work                                                                                                                                                                                                                                                                                     | Status               |
-| --- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| 1   | Build  | The [Stock Exchange gate](#the-stock-exchange-gate-built-2026-11-25): library rule with unit tests, the cards' "Needs the Stock Exchange at level 2.", game UI scenario                                                                                                                  | **Built 2026-11-25** |
-| 2   | Build  | Industry areas and unique factories, slices 2–4 of [the design](#industry-areas-and-unique-factories-design-2026-11-19-not-built): rule and earnings (`IpoIndustry`), the daily scan reads them, cards, symbols, dialog wording, icon. A factory outside any area qualifies the same way | Built 2026-11-25     |
-| 3   | Build  | The extra swing of a new listing's first year ("New-listing volatility", 2×, settling over the year)                                                                                                                                                                                     | Not started          |
-| 4   | Build  | [The player chooses the new headquarters](#losing-a-headquarters-the-player-chooses-decided-2026-11-25-not-built): a dialog when a headquarters burns, collapses, is abandoned or deleted                                                                                                | Not started          |
-| 5   | Build  | The tuning values as [Options](#options-level-1-while-tuning-the-feel) for every player, in a "Local IPOs" group                                                                                                                                                                         | **Built 2026-11-25** |
-| 6   | Build  | [A dialog introducing Local IPOs](#switched-on-for-every-player-decided-2026-11-25-not-built) to players updating from 0.1.0                                                                                                                                                             | Not started          |
-| 7   | Decide | [Open decisions](#open-decisions) 3, 4, 6, 7 and 8: settle or park each (the dialog already plays the sale sound and draws the money banner, so 4 and 6 may be done)                                                                                                                     | Open                 |
-| 8   | Check  | Tuning in a city left alone: how many candidates hold under the steadiness rule, how often IPOs come, prices over years; then the industry level and profit rules                                                                                                                        | Not started          |
-| 9   | Check  | A real abandoned, burned-down and deleted headquarters, with the new dialog (scenario 74 only treats buildings as lost)                                                                                                                                                                  | Not started          |
-| 10  | Check  | Saves: quit and reload with companies and a holding, the city without the mod and with it back ([Save compatibility](./save-compatibility.md)), a DLL hot reload with companies listed                                                                                                   | Not started          |
-| 11  | Check  | A release install with the flag pinned on: Options, a city loads with no warnings, the daily scan's cost in a large city                                                                                                                                                                 | Not started          |
-| 12  | Ship   | Figma: the IPO dialog, cards, building panel, industry cards and the two new dialogs match what is built                                                                                                                                                                                 | Not started          |
-| 13  | Ship   | Player guide: a Local IPOs page in `docs/client` and the Options page; the Workshop description                                                                                                                                                                                          | **Done 2026-11-27**  |
-| 14  | Ship   | One `minor` changeset for the feature; this shard's stale "not built" notes; the [Roadmap](./roadmap.md) row; `PinReleaseFlags` turns Local IPOs on                                                                                                                                      | **Done 2026-11-27**  |
+| #   | Kind   | Work                                                                                                                                                                                                                                                                                     | Status                                                                            |
+| --- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 1   | Build  | The [Stock Exchange gate](#the-stock-exchange-gate-built-2026-11-25): library rule with unit tests, the cards' "Needs the Stock Exchange at level 2.", game UI scenario                                                                                                                  | **Built 2026-11-25**                                                              |
+| 2   | Build  | Industry areas and unique factories, slices 2–4 of [the design](#industry-areas-and-unique-factories-design-2026-11-19-not-built): rule and earnings (`IpoIndustry`), the daily scan reads them, cards, symbols, dialog wording, icon. A factory outside any area qualifies the same way | Built 2026-11-25                                                                  |
+| 3   | Build  | The extra swing of a new listing's first year ("New-listing volatility", 2×, settling over the year)                                                                                                                                                                                     | **Built 2026-11-29**                                                              |
+| 4   | Build  | [The player chooses the new headquarters](#losing-a-headquarters-the-player-chooses-decided-2026-11-25-not-built): a dialog when a headquarters burns, collapses, is abandoned or deleted                                                                                                | Not started                                                                       |
+| 5   | Build  | The tuning values as [Options](#options-level-1-while-tuning-the-feel) for every player, in a "Local IPOs" group                                                                                                                                                                         | **Built 2026-11-25**                                                              |
+| 6   | Build  | [A dialog introducing Local IPOs](#switched-on-for-every-player-decided-2026-11-25-not-built) to players updating from 0.1.0                                                                                                                                                             | Not started                                                                       |
+| 7   | Decide | [Open decisions](#open-decisions) 3, 4, 6, 7 and 8: settle or park each (the dialog already plays the sale sound and draws the money banner, so 4 and 6 may be done)                                                                                                                     | **Decided 2026-11-29** (7: reopen from the Feed and the building panel, to build) |
+| 8   | Check  | Tuning in a city left alone: how many candidates hold under the steadiness rule, how often IPOs come, prices over years; then the industry level and profit rules                                                                                                                        | Not started                                                                       |
+| 9   | Check  | A real abandoned, burned-down and deleted headquarters, with the new dialog (scenario 74 only treats buildings as lost)                                                                                                                                                                  | Not started                                                                       |
+| 10  | Check  | Saves: quit and reload with companies and a holding, the city without the mod and with it back ([Save compatibility](./save-compatibility.md)), a DLL hot reload with companies listed                                                                                                   | Not started                                                                       |
+| 11  | Check  | A release install with the flag pinned on: Options, a city loads with no warnings, the daily scan's cost in a large city                                                                                                                                                                 | Not started                                                                       |
+| 12  | Ship   | Figma: the IPO dialog, cards, building panel, industry cards and the two new dialogs match what is built                                                                                                                                                                                 | Not started                                                                       |
+| 13  | Ship   | Player guide: a Local IPOs page in `docs/client` and the Options page; the Workshop description                                                                                                                                                                                          | **Done 2026-11-27**                                                               |
+| 14  | Ship   | One `minor` changeset for the feature; this shard's stale "not built" notes; the [Roadmap](./roadmap.md) row; `PinReleaseFlags` turns Local IPOs on                                                                                                                                      | **Done 2026-11-27**                                                               |
 
 The library slices: `CandidateBook` counts healthy days per building (id plus build index, so a
 building that reuses an id starts from nothing) and lists the candidates of each kind in a fixed
@@ -288,13 +288,16 @@ than 15% in a day) and closes 1% of the gap to what the business is worth now (i
 priced as on the day it listed). So a company whose business earns more rises over the months, one
 whose business earns less falls, and in between the price wanders within about 15% of that worth:
 the size of the random variance the game gives its own stocks. If the building is gone its worth is
-unknown and only the swing moves the price. The two points below are the first design; of them, the
-extra swing of the first year and a different swing for each kind of business are not built.
+unknown and only the swing moves the price. The two points below are the first design; of them, a
+different swing for each kind of business is not built (the first year's extra swing is,
+2026-11-29).
 
 - **Drift** follows the building's health: staffed, problem-free and earning → gentle rise; problems
   → decline. Not tied to the game's sector stocks (they already follow city industry).
-- **Volatility** starts high and settles over the first year, like real new listings. Decided
-  2026-11-25: built for 0.2.0 (option "New-listing volatility", 2×).
+- **Volatility** starts high and settles over the first year, like real new listings. Built
+  2026-11-29: on its first trading day a company's swing is `NewListingVolatilityPercent` (200%) of
+  the daily swing, settling evenly to 100% at a year (`IpoPricing.SwingFactor`); a dev-build option
+  beside the daily swing.
 - **Moving (built 2026-11-19):** the company is stored separately from its building (building id
   plus the game's build index, since ids are reused). Its headquarters counts as lost when the
   building is demolished or replaced, abandoned, collapsed or burned down (`HomeStands`). The next
@@ -622,17 +625,17 @@ can be filled. If the chosen business is no longer a candidate on its day, that 
 
 ```text
 worth = offering price of the business's earnings today (0 if its building is gone: no pull)
-swing = Normal(0, 1) × 2%
+swing = Normal(0, 1) × 2% × first-year factor (2 on the first trading day, settling to 1 at a year)
 pull  = 1% × (worth − price) ÷ price
 move  = swing + pull, kept between −15% and +15%
 price tomorrow = price × (1 + move), to the cent, between ₡1 and ₡100,000
 ```
 
-The three numbers are options (`DailySwingPercent`, `FairPullPercent`, `MaxDailyMovePercent`). With
-the defaults a price left alone for ten simulated years stays between half and double its worth, and
-a business whose earnings double takes the price nearly all the way there within a year
-(`IpoPricingTests`). The game shows the new price on the next daily close, as it does for its own
-stocks. A share at the ₡1 floor moves by a cent or two at most.
+The four numbers are options (`DailySwingPercent`, `NewListingVolatilityPercent`, `FairPullPercent`,
+`MaxDailyMovePercent`). With the defaults a price left alone for ten simulated years stays between
+half and double its worth, and a business whose earnings double takes the price nearly all the way
+there within a year (`IpoPricingTests`). The game shows the new price on the next daily close, as it
+does for its own stocks. A share at the ₡1 floor moves by a cent or two at most.
 
 ### Earnings
 
@@ -983,8 +986,8 @@ moves in a day (15%), daily fall without a headquarters (2%), lowest and highest
 (−50%, 300%), lowest and highest buy-out premium (10%, 150%).
 
 Not an option: the game's own limits (1,000 shares a stock, the price range of the game's stocks,
-Stock Exchange levels 1 to 5). Not built yet, so not here: the extra swing of a new listing's first
-year (Road to 0.2.0, item 3).
+Stock Exchange levels 1 to 5). The first year's extra swing (200%) is a dev-build option beside the
+daily swing.
 
 ## In the game (built 2026-11-18)
 
@@ -1205,17 +1208,17 @@ steadiness rule still has to be measured in a city left alone.
    only applies at the cap.
 2. Decided: earnings are a share of the zone's reported income, by the game's formula weighted by
    jobs.
-3. Whether the city may sell IPO shares during the offering window.
-4. The bell: confirm by ear that `stock_exchange_levelup` suits; if not, pick another shipped clip
-   or bundle a bell with the mod (needs a licensed recording). Confirm in game how the mod reaches
-   the clip.
+3. Decided 2026-11-29: the city may sell during the offering window, at the offering price (no gain
+   or loss), as built.
+4. Decided 2026-11-29: no bell. The dialog plays the game's own sound for a sale at a gain
+   (`InvestmentPanel.m_sellingSoundGood`), as built; nothing to license.
 5. Decided: the IPO dialog pauses the simulation the moment a company is announced (built
    2026-11-18).
-6. The dialog's header art: the headquarters' own thumbnail, a sector icon or drawn art (Figma).
-7. Whether the dialog can be reopened later, as the academic year report can from the campus panel,
-   and from where (the listing in the Stock Monitor is the likely place).
-8. Whether the first trading day gets its own moment (a chirp with the first-day pop). On a real
-   exchange the bell belongs to that day; this design rings it at the announcement because that is
-   when the dialog appears.
+6. Decided 2026-11-29: the header is the green money banner with "Congratulations!", as built.
+7. Decided 2026-11-29: during the offering window the dialog reopens from both the Feed (a click on
+   the IPO's "Coming up" item) and the company's building panel (a button in its listing section).
+   Designed in Figma first; not built yet.
+8. Decided 2026-11-29: the first trading day gets a chirp with the opening move ("opened at ₡X, 12%
+   above the offering price"), no dialog, as built.
 9. Decided: the IPO chirps follow the "Order and bond notices in Chirper" preference. A player with
    notices off and the dialog hidden gets no announcement; the label does not mention IPOs yet.

@@ -4,6 +4,8 @@
 # the screen (point the camera at the Stock Exchange to see the boards). The player's choice
 # and the list's pills are put back at the end.
 name ticker shows: change %, price and ₡ change, or as the change pills show it
+# the boards scroll, and so redraw, only while the camera is near them
+focus-exchange
 live-ticker on
 ticker-shows price
 expect-log ticker PriceAndChange: 

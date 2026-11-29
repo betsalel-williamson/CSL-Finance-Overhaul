@@ -217,5 +217,39 @@ namespace FinanceOverhaul.Core.Tests
             Assert.Equal(pa, pb);
             Assert.Equal(a.State, b.State);
         }
+
+        [Fact]
+        public void ANewListingSwingsTwiceAsMuchAndSettlesOverItsFirstYear()
+        {
+            var rules = new IpoRules();
+            Assert.Equal(200, rules.NewListingVolatilityPercent);
+            Assert.Equal(2.0, IpoPricing.SwingFactor(0, rules), 6);
+            Assert.Equal(1.5, IpoPricing.SwingFactor(IpoRules.DaysPerYear / 2, rules), 2);
+            Assert.Equal(1.0, IpoPricing.SwingFactor(IpoRules.DaysPerYear, rules), 6);
+            Assert.Equal(1.0, IpoPricing.SwingFactor(int.MaxValue, rules), 6);
+            rules.NewListingVolatilityPercent = 50; // never calmer than a seasoned stock
+            Assert.Equal(1.0, IpoPricing.SwingFactor(0, rules), 6);
+        }
+
+        [Fact]
+        public void OnItsFirstDaysANewListingsDailyMovesAreAboutTwiceAsWide()
+        {
+            var rules = new IpoRules { FairPullPercent = 0 };
+            double fresh = 0,
+                seasoned = 0;
+            var a = new IpoDice(21UL);
+            var b = new IpoDice(21UL);
+            const int n = 20000;
+            for (int i = 0; i < n; i++)
+            {
+                double x = IpoPricing.NextDayPriceCents(1_000_000, 0, rules, a, 0) / 1_000_000d - 1;
+                double y = IpoPricing.NextDayPriceCents(1_000_000, 0, rules, b) / 1_000_000d - 1;
+                fresh += x * x;
+                seasoned += y * y;
+            }
+
+            double ratio = System.Math.Sqrt(fresh / n) / System.Math.Sqrt(seasoned / n);
+            Assert.InRange(ratio, 1.9, 2.1);
+        }
     }
 }

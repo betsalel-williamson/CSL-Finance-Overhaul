@@ -378,7 +378,7 @@ namespace FinanceOverhaul
         }
 
         /// <summary>Frames Stock Exchange <paramref name="index"/> (1-based) of the city's n, if any.</summary>
-        private static bool FocusStockExchange(int index)
+        internal static bool FocusStockExchange(int index)
         {
             var found = new List<ushort>();
             Building[] buffer = BuildingManager.instance.m_buildings.m_buffer;
