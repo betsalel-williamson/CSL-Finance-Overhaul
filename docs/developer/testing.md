@@ -86,19 +86,18 @@ unique factory candidate), `sprites PATTERN` (logs the game's sprite names that 
 ends, not recorded), `ipo-site-workers N|real` (the workers every area and factory reports until the
 scenario ends), `ipo-credit-sites-again` (dev: the areas' one-time credit starts again, as for a
 city updating to 0.2.0), `ipo-home-back` (buildings the scenario treated as lost stand again;
-today's step runs), `expect-company-site area|factory|zoned`, `options-preview on|off` (builds the
-Options page into a panel over the game), `expect-ipo-options N` (N Local IPOs sliders, each with
-its number field and a label saying its value), `ipo-option-type KEY TEXT|restore` (types into an
-option's number field and submits it; restore puts back its value from before),
-`expect-ipo-option KEY VALUE` (the value in the settings and its field), `options-preview scroll Y`,
-`ipo-options-keep` / `ipo-options-put-back` (remember and put back the player's values and saved
-presets), `ipo-section GROUP LessLikely|Default|MoreLikely` (clicks a section's button),
-`ipo-preset-save NAME` (Save as…, the name, OK), `ipo-preset-delete`, `expect-ipo-preset NAME` (the
-preset the dropdown shows), `ipo-exchange-level N|real` (the Stock Exchange level IPOs see, until
-the scenario ends; 0 = none), `expect-exchange-note on|off` (every card with a slot open says the
-Stock Exchange must grow, or none does), `ipo-lose-home [nowhere]` (the scenario's company loses its
-headquarters at a step run now; with `nowhere`, every business of its kind counts as lost too, also
-one that qualifies later; the buildings are not touched) and
+today's step runs), `expect-company-site area|factory|zoned`, `expect-ipo-options N` (the Options
+window's page shows N visible Local IPOs sliders, each with its number field and a label saying its
+value), `ipo-option-type KEY TEXT|restore` (types into an option's number field and submits it;
+restore puts back its value from before), `expect-ipo-option KEY VALUE` (the value in the settings
+and its field), `ipo-options-keep` / `ipo-options-put-back` (remember and put back the player's
+values and saved presets), `ipo-section GROUP LessLikely|Default|MoreLikely` (clicks a section's
+button), `ipo-preset-save NAME` (Save as…, the name, OK), `ipo-preset-delete`,
+`expect-ipo-preset NAME` (the preset the dropdown shows), `ipo-exchange-level N|real` (the Stock
+Exchange level IPOs see, until the scenario ends; 0 = none), `expect-exchange-note on|off` (every
+card with a slot open says the Stock Exchange must grow, or none does), `ipo-lose-home [nowhere]`
+(the scenario's company loses its headquarters at a step run now; with `nowhere`, every business of
+its kind counts as lost too, also one that qualifies later; the buildings are not touched) and
 `expect-company-home moved|same|lost|gone` (scenario 74), `ipo-income` (per zone: the income the
 game reports and the offering prices its businesses would list at — scenario 65),
 `log-loan-expenses` and `expect-loan-expenses ₡MIN` (what Economy shows as loan expenses — scenario
@@ -127,8 +126,8 @@ scan's time and thread; fails on the main thread or over MAX_MS),
 `options-window open|top|bottom|measure|expect-clear|remember|expect-moved|expect-still|focus NAME|close`
 (the game's real Options window on this mod's page, scrolled to its top or bottom: logs its layout
 and scroll bar and casts the game's own ray at points down the bar; expect-clear fails when a click
-there would reach anything but the bar, or the bar does not fit the page), `options-preview release`
-(the Options page as a release build shows it: no feature flags, no Built footer),
+there would reach anything but the bar, or the bar does not fit the page; `open release` rebuilds
+the page as a release build shows it, no feature flags and no Built footer, until `close`),
 `save-snapshot NAME` / `expect-snapshot NAME` (what the mod keeps in the save, written before and
 compared after a load), `save-game NAME` (the game's quick save under a name of its own; the game
 adds the time) and `quick-load` (loads it back; the scenario ends with the load),

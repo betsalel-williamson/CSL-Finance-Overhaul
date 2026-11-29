@@ -1,10 +1,11 @@
-# Options as a release build shows them (decided 2026-11-29): preferences only, the Local IPOs
-# presets with "Show every Local IPOs value" (off: no sliders; on: all 29), and "Detailed log (for
-# bug reports)" at the end. The player's own choice is put back.
+# The game's Options window as a release build shows it (decided 2026-11-29): preferences only,
+# the Local IPOs presets with "Show every Local IPOs value" (off: no sliders; a click shows all 29
+# at once, another hides them), and "Detailed log (for bug reports)" at the end; a dev build
+# follows the box too and adds only its 11 finer workings. The player's own choice is put back.
 name options: the release page keeps the Local IPOs values behind one checkbox
 local-ipos on
 ipo-show-all off
-options-preview release
+options-window open release
 expect-ipo-options 0
 capture options-release-short
 # the box shows and hides the values in place, at once (no page rebuild)
@@ -14,15 +15,12 @@ expect-ipo-options 29
 click FinanceOverhaulIpoShowAll
 wait 0.3
 expect-ipo-options 0
-options-preview scroll 2000
+options-window bottom
 capture options-release-short-end
-ipo-show-all on
-options-preview release
-expect-ipo-options 29
-# a dev build follows the checkbox too: off, only its own finer workings (11)
-ipo-show-all off
-options-preview on
+options-window close
+# a dev build follows the box too: off, only its own finer workings (11)
+options-window open
 expect-ipo-options 11
 cleanup:
-options-preview off
+options-window close
 local-ipos restore

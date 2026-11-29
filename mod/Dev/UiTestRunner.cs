@@ -245,6 +245,13 @@ namespace FinanceOverhaul
                 ctx.ListSortBefore = null;
             }
 
+            if (ModBuildInfo.PreviewRelease)
+            {
+                // A scenario left the Options page in the release look: the dev page again.
+                ModBuildInfo.PreviewRelease = false;
+                GameInternals.Options.RebuildModPages();
+            }
+
             if (ctx.IpoShowAllBefore.HasValue && Mod.Settings != null)
             {
                 Mod.Settings.IpoShowAllValues = ctx.IpoShowAllBefore.Value;

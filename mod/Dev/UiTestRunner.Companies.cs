@@ -18,8 +18,6 @@ namespace FinanceOverhaul
     /// <summary>Game UI test commands: Local IPOs (the daily scan of businesses).</summary>
     public partial class UiTestRunner
     {
-        private const string OptionsPreviewName = "FinanceOverhaulOptionsPreview";
-
         // The player's Local IPOs values and saved presets, kept by ipo-options-keep.
         private static IpoRules keptValues;
         private static List<IpoUserPreset> keptPresets;

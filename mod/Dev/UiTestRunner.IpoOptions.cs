@@ -1,13 +1,12 @@
 using System.Collections; // IEnumerator
 using System.Collections.Generic; // List
-// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UIHitInfo, UILabel, UIPanel,
-//   UIScrollablePanel, UIScrollbar, UISlider, UITextField, UIView
+// ColossalFramework.UI: UIButton, UIComponent, UIHitInfo, UILabel, UIPanel, UIScrollablePanel,
+//   UIScrollbar, UISlider, UITextField, UIView
 using ColossalFramework.UI;
 using FinanceOverhaul.Core; // IpoRules, IpoTuning, IpoUserPreset, ModSettings
-using UnityEngine; // Mathf, Object, RectOffset, Resources, Screen, Vector2, Vector3, WaitForSeconds
+using UnityEngine; // Mathf, Resources, Screen, Vector2, Vector3, WaitForSeconds
 
-// Game classes used without a using (global namespace, Assembly-CSharp): OptionsMainPanel,
-//   UIHelper
+// Game classes used without a using (global namespace, Assembly-CSharp): OptionsMainPanel
 
 namespace FinanceOverhaul
 {
@@ -15,6 +14,22 @@ namespace FinanceOverhaul
     public partial class UiTestRunner
     {
         private float rememberedScroll;
+
+        /// <summary>The real Options window's page for this mod (its scroll area), or null when not open.</summary>
+        private static UIScrollablePanel OptionsPage()
+        {
+            UIComponent box = FindControl(IpoOptions.ShowAllName);
+            for (UIComponent c = box == null ? null : box.parent; c != null; c = c.parent)
+            {
+                var page = c as UIScrollablePanel;
+                if (page != null)
+                {
+                    return page;
+                }
+            }
+
+            return null;
+        }
 
         private IEnumerator IpoOptionSteps(
             string line,
@@ -29,11 +44,18 @@ namespace FinanceOverhaul
             {
                 case "options-window":
                 {
-                    // options-window open|top|bottom|measure|expect-clear|close — the game's real Options window on
+                    // options-window open [release]|top|bottom|measure|expect-clear|remember|expect-moved|expect-still|focus NAME|close —
+                    // the game's real Options window on
                     // this mod's page: opens it, logs the page's layout and its scroll bar
                     // (to compare with what the page holds), or closes it.
                     if (a == "open")
                     {
+                        // open [release] — the page is rebuilt first, so it shows the settings as
+                        // they are now; release: as a release build shows it (no feature flags,
+                        // no Built footer), until options-window close.
+                        ModBuildInfo.PreviewRelease = b == "release";
+                        GameInternals.Options.RebuildModPages();
+                        yield return null;
                         UIView.library.ShowModal("OptionsPanel"); // not shown: a game panel name
                         yield return new WaitForSeconds(0.5f);
                         foreach (
@@ -144,6 +166,12 @@ namespace FinanceOverhaul
                     if (a == "close")
                     {
                         UIView.library.Hide("OptionsPanel"); // not shown: a game panel name
+                        if (ModBuildInfo.PreviewRelease)
+                        {
+                            ModBuildInfo.PreviewRelease = false; // the dev page again
+                            GameInternals.Options.RebuildModPages();
+                        }
+
                         yield return new WaitForSeconds(0.3f);
                         break;
                     }
@@ -424,65 +452,6 @@ namespace FinanceOverhaul
                     yield return null;
                     break;
                 }
-                case "options-preview":
-                {
-                    // options-preview on|off|scroll Y — builds the Options page (Options → Finance
-                    // Overhaul) into a panel over the game, as the game would, so a scenario can
-                    // read and capture it; logs how many Local IPOs sliders it has. scroll Y
-                    // scrolls the preview down Y pixels.
-                    if (a == "scroll")
-                    {
-                        var shown = FindControl(OptionsPreviewName, true) as UIScrollablePanel;
-                        string[] parts = line.Substring(cmd.Length).Trim().Split(' ');
-                        if (shown != null && parts.Length == 2)
-                        {
-                            shown.scrollPosition = new Vector2(0f, ParseFloat(parts[1], 0f));
-                        }
-
-                        yield return new WaitForSeconds(0.3f);
-                        break;
-                    }
-
-                    UIComponent old = FindControl(OptionsPreviewName, true);
-                    if (old != null)
-                    {
-                        Object.Destroy(old.gameObject);
-                    }
-
-                    if (a != "on" && a != "release")
-                    {
-                        break;
-                    }
-
-                    // release: as a release build shows it (no feature flags, no Built footer).
-                    ModBuildInfo.PreviewRelease = a == "release";
-
-                    UIView view = UIView.GetAView();
-                    var root = view.AddUIComponent(typeof(UIScrollablePanel)) as UIScrollablePanel;
-                    root.name = OptionsPreviewName;
-                    root.backgroundSprite = "MenuPanel2"; // not shown: a game sprite name
-                    root.size = new Vector2(1860f, 1080f);
-                    root.relativePosition = new Vector3(30f, 40f);
-                    root.autoLayout = true;
-                    root.autoLayoutDirection = LayoutDirection.Horizontal;
-                    root.wrapLayout = true;
-                    root.autoLayoutPadding = new RectOffset(10, 10, 10, 0);
-                    root.clipChildren = true;
-                    ModOptions.Build(new UIHelper(root));
-                    ModBuildInfo.PreviewRelease = false;
-                    int sliders = 0;
-                    foreach (UISlider s in root.GetComponentsInChildren<UISlider>())
-                    {
-                        if (s.name.StartsWith("FinanceOverhaulIpoOption-") && s.isVisible)
-                        {
-                            sliders++;
-                        }
-                    }
-
-                    ModLog.Info("uitest: options preview has " + sliders + " Local IPOs slider(s)");
-                    yield return new WaitForSeconds(0.5f);
-                    break;
-                }
                 case "ipo-option-type":
                 {
                     // ipo-option-type KEY TEXT|restore — types TEXT into that option's number
@@ -507,7 +476,7 @@ namespace FinanceOverhaul
                     string shown = IpoOptions.TestType(t.Key, text);
                     if (shown == null)
                     {
-                        r.Error = "no number field for " + t.Key + " (options-preview on first)";
+                        r.Error = "no number field for " + t.Key + " (options-window open first)";
                         break;
                     }
 
@@ -586,7 +555,7 @@ namespace FinanceOverhaul
                             : null;
                     if (sectionButton == null)
                     {
-                        r.Error = "no such section button (options-preview on first)";
+                        r.Error = "no such section button (options-window open first)";
                         break;
                     }
 
@@ -600,7 +569,7 @@ namespace FinanceOverhaul
                     UIButton save = FindControl(IpoOptions.SaveAsName, true) as UIButton;
                     if (save == null)
                     {
-                        r.Error = "no Save as… button (options-preview on first)";
+                        r.Error = "no Save as… button (options-window open first)";
                         break;
                     }
 
@@ -628,7 +597,7 @@ namespace FinanceOverhaul
                     UIButton delete = FindControl(IpoOptions.DeleteName, true) as UIButton;
                     if (delete == null)
                     {
-                        r.Error = "no Delete button (options-preview on first)";
+                        r.Error = "no Delete button (options-window open first)";
                         break;
                     }
 
@@ -650,12 +619,12 @@ namespace FinanceOverhaul
                 }
                 case "expect-ipo-options":
                 {
-                    // expect-ipo-options N — the Options preview shows N Local IPOs sliders (visible
+                    // expect-ipo-options N — the Options window's page shows N Local IPOs sliders (visible
                     // ones), each label saying its value.
-                    UIComponent root = FindControl(OptionsPreviewName, true);
+                    UIComponent root = OptionsPage();
                     if (root == null)
                     {
-                        r.Error = "options-preview on first";
+                        r.Error = "options-window open first";
                         break;
                     }
 

@@ -30,9 +30,9 @@ leaves it alone.
 2. `CHANGELOG.md` has the new version; `package.json` carries the same version.
 3. In game with a release install: Options title reads **Finance Overhaul <version>**, no Built
    footer, no feature-flags group (preferences only); Content Manager shows the preview image; a
-   city loads with no mod warnings. Without driving the desktop: `options-preview release` in a dev
-   build shows the release Options page, and a release install loaded live logs
-   `mod enabled product=<version>` with no warnings.
+   city loads with no mod warnings. Without driving the desktop: `options-window open release` in a
+   dev build opens the real Options window as a release build shows it, and a release install loaded
+   live logs `mod enabled product=<version>` with no warnings.
 4. `mod/PreviewImage.png` is 512×512 (at most 644×644) and shows the current build, or the owner
    chose to keep it (0.2.0 keeps 0.1.0's).
 5. The player guide (`docs/client`) matches the release; it publishes to
