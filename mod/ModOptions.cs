@@ -222,6 +222,41 @@ namespace FinanceOverhaul
             copyBuildInfoButton =
                 helper.AddButton(Strings.Get("options.copyBuildInfo"), OnCopyBuildInfo)
                 as ColossalFramework.UI.UIButton;
+            KeepClearOfScrollbar(helper);
+        }
+
+        /// <summary>Room the page's groups leave on their right for the window's scroll bar.</summary>
+        private const float ScrollbarClearance = 16f;
+
+        /// <summary>
+        /// The game's group template is as wide as the page and runs 8 pixels under the window's
+        /// scroll bar: a click there goes to the group, not the bar, so on a long page (the
+        /// Local IPOs values shown) dragging the bar or clicking above or below its thumb worked
+        /// only now and then. Each group, and the panel that holds its controls, is made narrower.
+        /// </summary>
+        private static void KeepClearOfScrollbar(UIHelperBase helper)
+        {
+            var page = (helper as UIHelper)?.self as ColossalFramework.UI.UIComponent;
+            if (page == null)
+            {
+                return;
+            }
+
+            foreach (ColossalFramework.UI.UIComponent group in page.components)
+            {
+                group.width -= ScrollbarClearance;
+                foreach (ColossalFramework.UI.UIComponent part in group.components)
+                {
+                    if (part.width > group.width)
+                    {
+                        part.width = group.width;
+                    }
+                    else if (part.name == "Content") // not shown: the game's control name
+                    {
+                        part.width -= ScrollbarClearance;
+                    }
+                }
+            }
         }
 
         private static ColossalFramework.UI.UIButton copyBuildInfoButton;

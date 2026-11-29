@@ -1,12 +1,13 @@
 using System.Collections; // IEnumerator
 using System.Collections.Generic; // List
-// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UILabel, UIScrollablePanel,
-//   UISlider, UITextField, UIView
+// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UILabel, UIPanel,
+//   UIScrollablePanel, UIScrollbar, UISlider, UITextField, UIView
 using ColossalFramework.UI;
 using FinanceOverhaul.Core; // IpoRules, IpoTuning, IpoUserPreset, ModSettings
-using UnityEngine; // Object, RectOffset, Vector2, Vector3, WaitForSeconds
+using UnityEngine; // Mathf, Object, RectOffset, Resources, Vector2, Vector3, WaitForSeconds
 
-// Game classes used without a using (global namespace, Assembly-CSharp): UIHelper
+// Game classes used without a using (global namespace, Assembly-CSharp): OptionsMainPanel,
+//   UIHelper
 
 namespace FinanceOverhaul
 {
@@ -24,6 +25,183 @@ namespace FinanceOverhaul
         {
             switch (cmd)
             {
+                case "options-window":
+                {
+                    // options-window open|measure|expect-clear|close — the game's real Options window on
+                    // this mod's page: opens it, logs the page's layout and its scroll bar
+                    // (to compare with what the page holds), or closes it.
+                    if (a == "open")
+                    {
+                        UIView.library.ShowModal("OptionsPanel"); // not shown: a game panel name
+                        yield return new WaitForSeconds(0.5f);
+                        foreach (
+                            OptionsMainPanel panel in Resources.FindObjectsOfTypeAll<OptionsMainPanel>()
+                        )
+                        {
+                            if (panel != null && panel.gameObject.scene.IsValid())
+                            {
+                                GameInternals.Options.SelectMod.Invoke(
+                                    panel,
+                                    new object[] { ModBuildInfo.OptionsTitle }
+                                );
+                            }
+                        }
+
+                        yield return new WaitForSeconds(0.8f);
+                        break;
+                    }
+
+                    if (a == "close")
+                    {
+                        UIView.library.Hide("OptionsPanel"); // not shown: a game panel name
+                        yield return new WaitForSeconds(0.3f);
+                        break;
+                    }
+
+                    UIComponent box = FindControl(IpoOptions.ShowAllName);
+                    if (box == null)
+                    {
+                        r.Error = "the Options window is not open on this mod's page";
+                        break;
+                    }
+
+                    UIScrollablePanel page = null;
+                    var chain = new System.Text.StringBuilder();
+                    for (UIComponent c = box.parent; c != null; c = c.parent)
+                    {
+                        var asPanel = c as UIPanel;
+                        chain
+                            .Append(c.GetType().Name)
+                            .Append(" '")
+                            .Append(c.name)
+                            .Append("' h=")
+                            .Append(c.height.ToString("0"))
+                            .Append(
+                                asPanel != null && asPanel.autoLayout ? " autoLayout" : string.Empty
+                            )
+                            .Append(
+                                asPanel != null && asPanel.autoFitChildrenVertically
+                                    ? " autoFit"
+                                    : string.Empty
+                            )
+                            .Append(" < ");
+                        if (page == null && c is UIScrollablePanel)
+                        {
+                            page = (UIScrollablePanel)c;
+                        }
+                    }
+
+                    ModLog.Info("uitest: options page chain " + chain);
+                    if (page == null)
+                    {
+                        r.Error = "no scrollable page around the box";
+                        break;
+                    }
+
+                    float content = 0f;
+                    foreach (UIComponent child in page.components)
+                    {
+                        if (child.isVisible)
+                        {
+                            content = Mathf.Max(content, child.relativePosition.y + child.height);
+                        }
+                    }
+
+                    UIScrollbar bar = page.verticalScrollbar;
+                    // Anything on the page reaching right of the content area, over the bar?
+                    float right = page.absolutePosition.x + page.width;
+                    float barLeft = bar == null ? right : bar.absolutePosition.x;
+                    float widest = 0f;
+                    string widestName = null;
+                    foreach (UIComponent c in page.GetComponentsInChildren<UIComponent>())
+                    {
+                        if (c == page || !c.isVisible || !c.isInteractive)
+                        {
+                            continue;
+                        }
+
+                        float edge = c.absolutePosition.x + c.width;
+                        if (edge > widest)
+                        {
+                            widest = edge;
+                            widestName =
+                                c.GetType().Name + " '" + c.name + "' w=" + c.width.ToString("0");
+                        }
+                    }
+
+                    if (a == "expect-clear")
+                    {
+                        // Nothing over the scroll bar, and the bar covers the whole page.
+                        if (widest > barLeft)
+                        {
+                            r.Error =
+                                widestName
+                                + " reaches over the scroll bar ("
+                                + widest.ToString("0")
+                                + " > "
+                                + barLeft.ToString("0")
+                                + ")";
+                        }
+                        else if (
+                            bar != null
+                            && Mathf.Abs(bar.maxValue - page.CalculateViewSize().y) > 2f
+                        )
+                        {
+                            r.Error =
+                                "the scroll bar ends at "
+                                + bar.maxValue.ToString("0")
+                                + ", the page at "
+                                + page.CalculateViewSize().y.ToString("0");
+                        }
+                    }
+
+                    ModLog.Info(
+                        "uitest: options page edges: content right="
+                            + right.ToString("0")
+                            + " bar left="
+                            + barLeft.ToString("0")
+                            + " widest control right="
+                            + widest.ToString("0")
+                            + " ("
+                            + widestName
+                            + ")"
+                    );
+                    ModLog.Info(
+                        "uitest: options page "
+                            + a
+                            + ": view="
+                            + page.height.ToString("0")
+                            + " content="
+                            + content.ToString("0")
+                            + " viewSize="
+                            + page.CalculateViewSize().y.ToString("0")
+                            + " scroll="
+                            + page.scrollPosition.y.ToString("0")
+                            + (
+                                bar == null
+                                    ? " no bar"
+                                    : " bar min="
+                                        + bar.minValue.ToString("0")
+                                        + " max="
+                                        + bar.maxValue.ToString("0")
+                                        + " value="
+                                        + bar.value.ToString("0")
+                                        + " scrollSize="
+                                        + bar.scrollSize.ToString("0")
+                                        + " thumb="
+                                        + (
+                                            bar.thumbObject == null
+                                                ? "none"
+                                                : bar.thumbObject.height.ToString("0")
+                                                    + "@"
+                                                    + bar.thumbObject.relativePosition.y.ToString(
+                                                        "0"
+                                                    )
+                                        )
+                            )
+                    );
+                    break;
+                }
                 case "ipo-show-all":
                 {
                     // ipo-show-all on|off — Options → "Show every Local IPOs value" for this

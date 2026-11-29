@@ -1,0 +1,17 @@
+# The game's real Options window on this mod's page: nothing on the page reaches over the window's
+# scroll bar (the game's group template ran 8 pixels under it, so on a long page clicks on the bar
+# went to a group: dragging it, or clicking above or below its thumb, worked only now and then),
+# and the bar covers the whole page, with the Local IPOs values shown and hidden.
+name options window: nothing covers the scroll bar, and the bar fits the page either way
+local-ipos on
+options-window open
+options-window expect-clear
+click FinanceOverhaulIpoShowAll
+wait 0.5
+options-window expect-clear
+click FinanceOverhaulIpoShowAll
+wait 0.5
+options-window expect-clear
+cleanup:
+options-window close
+local-ipos restore

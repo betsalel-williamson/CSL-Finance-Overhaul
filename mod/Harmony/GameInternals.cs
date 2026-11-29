@@ -58,6 +58,12 @@ namespace FinanceOverhaul
                 "CreateCategories"
             );
 
+            /// <summary>Opens a category of the window (game UI tests: a mod's own page).</summary>
+            public static readonly MethodInfo SelectMod = AccessTools.Method(
+                typeof(OptionsMainPanel),
+                "SelectMod"
+            );
+
             /// <summary>
             /// Rebuilds the mods' pages, as the game does when a mod is switched on or off: a
             /// mod reloaded in place gets no such event, and its page would stay the old
