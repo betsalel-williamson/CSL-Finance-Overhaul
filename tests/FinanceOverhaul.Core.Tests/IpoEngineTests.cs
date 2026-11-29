@@ -636,6 +636,82 @@ namespace FinanceOverhaul.Core.Tests
         }
 
         [Fact]
+        public void WithThePlayerChoosingALostHeadquartersWaitsForTheAnswer()
+        {
+            IpoRules rules = Certain();
+            var registry = new CompanyRegistry { NextDrawDay = int.MaxValue, HoldLostHomes = true };
+            CandidateBook book = Offices(4, rules);
+            var dice = new IpoDice(5UL);
+            var city = new City();
+            LocalCompany c = Trading(registry, rules, city);
+            city.EarningsOf[3] = 9_000_000;
+
+            Assert.Empty(Day(registry, book, 200, rules, dice, city));
+            city.Lost.Add(new BuildingKey(1, 1));
+            IpoEvent asked = Assert.Single(Day(registry, book, 201, rules, dice, city));
+            Assert.Equal(IpoEventKind.HomeLost, asked.Kind);
+            Assert.True(asked.Ask);
+            Assert.True(c.AwaitingHome);
+            Assert.Equal(201, c.HomeLostDay);
+            Assert.Empty(Day(registry, book, 202, rules, dice, city)); // still waiting, no move
+            Assert.Equal(new BuildingKey(1, 1), c.Home);
+
+            // Move here: any building the player picks, at once.
+            IpoEvent moved = IpoEngine.MoveHome(c, new BuildingKey(2, 2));
+            Assert.Equal(IpoEventKind.Moved, moved.Kind);
+            Assert.Equal(new BuildingKey(1, 1), moved.From);
+            Assert.Equal(new BuildingKey(2, 2), c.Home);
+            Assert.False(c.AwaitingHome);
+            Assert.Equal(-1, c.HomeLostDay);
+        }
+
+        [Fact]
+        public void LetItFindAHomeMovesToTheBestCandidate_CloseItPaysTheDaysPrice()
+        {
+            IpoRules rules = Certain();
+            var registry = new CompanyRegistry { NextDrawDay = int.MaxValue, HoldLostHomes = true };
+            CandidateBook book = Offices(4, rules);
+            var dice = new IpoDice(5UL);
+            var city = new City();
+            LocalCompany c = Trading(registry, rules, city);
+            city.EarningsOf[3] = 9_000_000;
+            Assert.Empty(Day(registry, book, 200, rules, dice, city));
+            city.Lost.Add(new BuildingKey(1, 1));
+            Day(registry, book, 201, rules, dice, city);
+
+            IpoEvent found = IpoEngine.FindHome(registry, book, rules, city, c);
+            Assert.Equal(IpoEventKind.Moved, found.Kind);
+            Assert.Equal(new BuildingKey(3, 3), c.Home);
+            Assert.False(c.AwaitingHome);
+
+            long price = c.PriceCents;
+            IpoEvent closed = IpoEngine.Close(registry, c);
+            Assert.Equal(IpoEventKind.Defunct, closed.Kind);
+            Assert.Equal(price, closed.PricePerShareCents);
+            Assert.Empty(registry.Companies);
+        }
+
+        [Fact]
+        public void LetItFindAHomeWithNowhereToGoStartsTheGracePeriod()
+        {
+            IpoRules rules = Certain();
+            var registry = new CompanyRegistry { NextDrawDay = int.MaxValue, HoldLostHomes = true };
+            CandidateBook book = Offices(1, rules); // only its own building
+            var dice = new IpoDice(5UL);
+            var city = new City();
+            LocalCompany c = Trading(registry, rules, city);
+            Assert.Empty(Day(registry, book, 200, rules, dice, city));
+            city.Lost.Add(new BuildingKey(1, 1));
+            Day(registry, book, 201, rules, dice, city);
+
+            IpoEvent e = IpoEngine.FindHome(registry, book, rules, city, c);
+            Assert.Equal(IpoEventKind.HomeLost, e.Kind);
+            Assert.False(e.Ask);
+            Assert.Equal(201, c.HomeLostDay); // the grace counts from the day it was lost
+            Assert.False(c.AwaitingHome);
+        }
+
+        [Fact]
         public void AnAreaCompanyNeverMovesIntoAZonedBusinessAndWaitsToBeRebuilt()
         {
             IpoRules rules = Certain();

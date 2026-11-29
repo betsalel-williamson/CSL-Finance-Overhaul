@@ -603,6 +603,45 @@ namespace FinanceOverhaul.Core
             { "ipo.intro.off", "Turn them off" },
             { "ipo.intro.later", "You can change this any time in Options." },
             { "options.ipo.enabled", "Local IPOs: businesses from your city go public" },
+            { "ipo.hq.headline", "{0} lost its headquarters" },
+            { "ipo.hq.subtitle", "{0} · {1}" },
+            { "ipo.hq.subtitleHeld.one", "{0} · {1} · the city holds {2} share" },
+            { "ipo.hq.subtitleHeld.other", "{0} · {1} · the city holds {2} shares" },
+            { "ipo.hq.loss.Demolished", "Demolished" },
+            { "ipo.hq.loss.BurnedDown", "Burned down" },
+            { "ipo.hq.loss.Collapsed", "Collapsed" },
+            { "ipo.hq.loss.Abandoned", "Abandoned" },
+            { "ipo.hq.loss.SwitchedOff", "Switched off" },
+            { "ipo.hq.what", "{0} · {1}" },
+            { "ipo.hq.place", "{0}, {1}" },
+            {
+                "ipo.hq.lead",
+                "Choose the building that takes it in. The company keeps its name, symbol, price and shareholders; the new building becomes Historical."
+            },
+            { "ipo.hq.list", "Businesses of its kind that can take it in, best first" },
+            { "ipo.hq.earns", "earns {0} a year" },
+            { "ipo.hq.workers.one", "{0} worker" },
+            { "ipo.hq.workers.other", "{0} workers" },
+            { "ipo.hq.candidate", "{0} · {1} · {2}" },
+            { "ipo.hq.candidateNoPlace", "{0} · {1}" },
+            {
+                "ipo.hq.nobody",
+                "No business of its kind can take it in today. Let it find a home: it keeps looking every day for {0} days."
+            },
+            {
+                "ipo.hq.waitsArea",
+                "An industry area has no other building to move to. The company waits up to {0} days for its main building to be switched back on or rebuilt; until then its price falls {1}% a day."
+            },
+            {
+                "ipo.hq.waitsFactory",
+                "A unique factory has no other building to move to. The company waits up to {0} days for the factory to be switched back on or rebuilt; until then its price falls {1}% a day."
+            },
+            { "ipo.hq.moveHere", "Move here" },
+            { "ipo.hq.view", "View" },
+            { "ipo.hq.findHome", "Let it find a home" },
+            { "ipo.hq.wait", "Wait for it" },
+            { "ipo.hq.close", "Close it at {0} a share" },
+            { "ipo.hq.dontShow", "Don't show dialogs for local companies" },
             { "ipo.dialog.congrats", "Congratulations!" },
             { "ipo.dialog.title", "{0} is going public" },
             { "ipo.dialog.where.crossDistrict", "{0} · on {1} at {2}, {3}" },
@@ -641,7 +680,10 @@ namespace FinanceOverhaul.Core
             { "ipo.dialog.view", "View headquarters" },
             { "ipo.dialog.dontShow", "Don't show this for future IPOs" },
             { "ipo.dialog.closeTip", "Close (the listing stays; nothing else changes)" },
-            { "options.ipo.dialog", "Show a dialog when a local company goes public" },
+            {
+                "options.ipo.dialog",
+                "Show dialogs for local companies (going public, a lost headquarters)"
+            },
             { "options.ipo.group.Listing", "Local IPOs: when companies list" },
             { "options.ipo.group.Candidates", "Local IPOs: which businesses can list" },
             { "options.ipo.group.Prices", "Local IPOs: prices" },

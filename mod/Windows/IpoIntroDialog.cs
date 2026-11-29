@@ -68,6 +68,7 @@ namespace FinanceOverhaul
                     || !LoadingManager.instance.m_loadingComplete
                     || (WelcomeBackDialog.Current != null && WelcomeBackDialog.Current.IsShown)
                     || (IpoDialog.Current != null && IpoDialog.Current.IsShown)
+                    || (HeadquartersDialog.Current != null && HeadquartersDialog.Current.IsShown)
                 )
                 {
                     return;

@@ -31,6 +31,11 @@ namespace FinanceOverhaul
                     return false;
                 }
 
+                if (HeadquartersDialog.Current != null && HeadquartersDialog.Current.HandleEscape())
+                {
+                    return false;
+                }
+
                 StockMonitorHost monitor = StockMonitorHost.Current;
                 return monitor == null || !monitor.HandleEscape();
             }

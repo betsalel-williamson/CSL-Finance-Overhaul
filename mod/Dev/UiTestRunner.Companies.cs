@@ -722,6 +722,12 @@ namespace FinanceOverhaul
                         {
                             IpoDialog.Current.Close();
                         }
+
+                        // And a lost headquarters dialog, left as it is (no answer).
+                        if (HeadquartersDialog.Current != null)
+                        {
+                            HeadquartersDialog.Current.Dismiss();
+                        }
                     }
                     else
                     {

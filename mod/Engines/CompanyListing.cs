@@ -294,6 +294,20 @@ namespace FinanceOverhaul
             return -1;
         }
 
+        /// <summary>The shares of a company the city holds now (0 if it is not listed).</summary>
+        public static uint Owned(int companyId)
+        {
+            int slot = SlotOf(companyId);
+            if (slot <= 0)
+            {
+                return 0;
+            }
+
+            Investment[] buffer = EconomyManager.instance.m_investments.m_buffer;
+            InvestmentAI ai = buffer[slot].Info == null ? null : buffer[slot].Info.m_investmentAI;
+            return ai == null ? 0u : ai.OwnedCount(ref buffer[slot]);
+        }
+
         /// <summary>
         /// Simulation thread: the company leaves the exchange. With a buyer's price (cents a
         /// share, above 0) the city's shares are sold at it first, through the game's own sale

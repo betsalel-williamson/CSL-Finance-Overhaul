@@ -52,6 +52,13 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public int HomeLostDay = -1;
 
+        /// <summary>
+        /// Its headquarters is lost and the player is choosing where it moves (the lost
+        /// headquarters dialog): the engine leaves it where it is until the answer. Not saved: a
+        /// city loaded mid-choice lets it find a home on its own the next day.
+        /// </summary>
+        public bool AwaitingHome;
+
         /// <summary>The last day its price was set (not saved: at most one extra move after a load).</summary>
         public int MovedDay = int.MinValue;
 
@@ -149,6 +156,12 @@ namespace FinanceOverhaul.Core
 
         /// <summary>Moved: the headquarters it left.</summary>
         public BuildingKey From;
+
+        /// <summary>
+        /// HomeLost: the player is asked (<see cref="CompanyRegistry.HoldLostHomes"/>): a zoned
+        /// company waits for the answer; an industry area or factory waits for its building.
+        /// </summary>
+        public bool Ask;
     }
 
     /// <summary>
@@ -173,6 +186,12 @@ namespace FinanceOverhaul.Core
         public bool BuyoutScheduled;
         public int BuyoutCompanyId;
         public int BuyoutDay;
+
+        /// <summary>
+        /// The player chooses where a company that lost its headquarters moves (the host sets
+        /// it each day from the dialog preference; not saved). Off: companies move on their own.
+        /// </summary>
+        public bool HoldLostHomes;
 
         public LocalCompany Find(int id)
         {
@@ -465,34 +484,49 @@ namespace FinanceOverhaul.Core
                     else if (c.HomeLostDay < 0)
                     {
                         c.HomeLostDay = today;
-                        events.Add(new IpoEvent { Kind = IpoEventKind.HomeLost, Company = c });
+                        events.Add(
+                            new IpoEvent
+                            {
+                                Kind = IpoEventKind.HomeLost,
+                                Company = c,
+                                Ask = registry.HoldLostHomes,
+                            }
+                        );
                     }
 
                     continue;
                 }
 
-                BuildingKey best = default(BuildingKey);
-                long bestEarnings = -1;
-                foreach (BuildingKey b in candidates.Candidates(rules, c.Kind))
+                if (c.AwaitingHome)
                 {
-                    if (
-                        candidates.SiteOf(b) != BusinessSite.Zoned
-                        || registry.IsHome(b)
-                        || (registry.IpoScheduled && registry.IpoBusiness.Equals(b))
-                        || !source.HomeStands(b)
-                    )
-                    {
-                        continue;
-                    }
-
-                    long earnings = source.AnnualEarningsCents(b);
-                    if (earnings > bestEarnings)
-                    {
-                        best = b;
-                        bestEarnings = earnings;
-                    }
+                    continue; // the player is choosing
                 }
 
+                if (registry.HoldLostHomes && c.HomeLostDay < 0)
+                {
+                    // The day it is lost: the player chooses where it goes.
+                    c.HomeLostDay = today;
+                    c.AwaitingHome = true;
+                    events.Add(
+                        new IpoEvent
+                        {
+                            Kind = IpoEventKind.HomeLost,
+                            Company = c,
+                            Ask = true,
+                        }
+                    );
+                    continue;
+                }
+
+                BuildingKey best;
+                long bestEarnings = BestCandidate(
+                    registry,
+                    candidates,
+                    rules,
+                    source,
+                    c.Kind,
+                    out best
+                );
                 if (bestEarnings >= 0)
                 {
                     BuildingKey from = c.Home;
@@ -513,6 +547,107 @@ namespace FinanceOverhaul.Core
                     events.Add(new IpoEvent { Kind = IpoEventKind.HomeLost, Company = c });
                 }
             }
+        }
+
+        /// <summary>
+        /// The candidate of a kind that earns the most (first in the queue on a tie) and can take
+        /// a company in: a zoned business, not already a headquarters nor picked for the coming
+        /// IPO, still standing. Returns its yearly earnings, or −1 when there is none.
+        /// </summary>
+        private static long BestCandidate(
+            CompanyRegistry registry,
+            CandidateBook candidates,
+            IpoRules rules,
+            IBusinessSource source,
+            BusinessKind kind,
+            out BuildingKey best
+        )
+        {
+            best = default(BuildingKey);
+            long bestEarnings = -1;
+            foreach (BuildingKey b in candidates.Candidates(rules, kind))
+            {
+                if (
+                    candidates.SiteOf(b) != BusinessSite.Zoned
+                    || registry.IsHome(b)
+                    || (registry.IpoScheduled && registry.IpoBusiness.Equals(b))
+                    || !source.HomeStands(b)
+                )
+                {
+                    continue;
+                }
+
+                long earnings = source.AnnualEarningsCents(b);
+                if (earnings > bestEarnings)
+                {
+                    best = b;
+                    bestEarnings = earnings;
+                }
+            }
+
+            return bestEarnings;
+        }
+
+        /// <summary>
+        /// The player's answer "Move here": the company moves to <paramref name="to"/> at once,
+        /// keeping its name, symbol, price and shareholders.
+        /// </summary>
+        public static IpoEvent MoveHome(LocalCompany company, BuildingKey to)
+        {
+            BuildingKey from = company.Home;
+            company.Home = to;
+            company.HomeLostDay = -1;
+            company.AwaitingHome = false;
+            return new IpoEvent
+            {
+                Kind = IpoEventKind.Moved,
+                Company = company,
+                From = from,
+            };
+        }
+
+        /// <summary>
+        /// The player's answer "Let it find a home" (also Esc and ×): as without the dialog,
+        /// the candidate of its kind that earns the most, else its grace period (a HomeLost
+        /// event, the day it was lost kept).
+        /// </summary>
+        public static IpoEvent FindHome(
+            CompanyRegistry registry,
+            CandidateBook candidates,
+            IpoRules rules,
+            IBusinessSource source,
+            LocalCompany company
+        )
+        {
+            company.AwaitingHome = false;
+            BuildingKey best;
+            long bestEarnings = BestCandidate(
+                registry,
+                candidates,
+                rules,
+                source,
+                company.Kind,
+                out best
+            );
+            return bestEarnings >= 0
+                ? MoveHome(company, best)
+                : new IpoEvent { Kind = IpoEventKind.HomeLost, Company = company };
+        }
+
+        /// <summary>
+        /// The player's answer "Close it": the company leaves the exchange at today's price and
+        /// the city is paid for its shares, as at the end of a grace period.
+        /// </summary>
+        public static IpoEvent Close(CompanyRegistry registry, LocalCompany company)
+        {
+            company.AwaitingHome = false;
+            registry.Companies.Remove(company);
+            return new IpoEvent
+            {
+                Kind = IpoEventKind.Defunct,
+                Company = company,
+                PricePerShareCents = company.PriceCents,
+            };
         }
 
         private static void DrawIpo(

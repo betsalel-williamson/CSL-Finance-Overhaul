@@ -100,7 +100,7 @@ frames with `planned` pins — not shippable chrome.
 
 Local IPOs plan one window and one preference
 ([The IPO moment](./local-ipos.md#the-ipo-moment-planned)): an IPO dialog in the mod's own windows,
-and "Show a dialog when a local company goes public" (checkbox, on by default) under Preferences,
+and "Show dialogs for local companies (going public, a lost headquarters)" (checkbox, on by default) under Preferences,
 shown while Local IPOs is on. Neither is shipped.
 
 ## Parity

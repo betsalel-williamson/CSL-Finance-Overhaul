@@ -3,14 +3,11 @@ using System.Collections.Generic; // HashSet, Queue
 // ColossalFramework.UI: UIButton, UIComponent, UIHorizontalAlignment, UILabel, UIPanel,
 //   UISlicedSprite, UISprite, UIView
 using ColossalFramework.UI;
-// FinanceOverhaul.Core: BuildingKey, CompanyStatus, DialogSide, IpoDialogText, LocalCompany,
-//   ModSettings
-using FinanceOverhaul.Core;
+using FinanceOverhaul.Core; // CompanyStatus, DialogSide, IpoDialogText, LocalCompany, ModSettings
 using UnityEngine; // AudioClip, Color32, Mathf, MonoBehaviour, RectOffset, Time, Vector2, Vector3
 
-// Game classes used without a using (global namespace, Assembly-CSharp): AudioManager, Building,
-//   BuildingManager, BuySellInvestmentPanel, DistrictManager, LoadingManager, NetManager,
-//   NetSegment, SimulationManager
+// Game classes used without a using (global namespace, Assembly-CSharp): AudioManager,
+//   BuySellInvestmentPanel, LoadingManager, SimulationManager
 
 namespace FinanceOverhaul
 {
@@ -373,7 +370,7 @@ namespace FinanceOverhaul
             string street,
                 cross,
                 district;
-            Address(company.Home, out street, out cross, out district);
+            CompanyHome.Address(company.Home, out street, out cross, out district);
             UILabel where = Label(
                 card,
                 IpoDialogText.Where(company, street, cross, district),
@@ -471,62 +468,6 @@ namespace FinanceOverhaul
             ModLog.Info(
                 "ipo dialog: shown for " + company.Name + (again ? " (again)" : string.Empty)
             );
-        }
-
-        /// <summary>
-        /// The street the building is reached from, the nearest cross street if there is one,
-        /// and its district if it stands in one. Each is null when there is none.
-        /// </summary>
-        private static void Address(
-            BuildingKey home,
-            out string street,
-            out string cross,
-            out string district
-        )
-        {
-            street = null;
-            cross = null;
-            district = null;
-            Building building = BuildingManager.instance.m_buildings.m_buffer[home.Id];
-            if (building.m_buildIndex != home.BuildIndex)
-            {
-                return;
-            }
-
-            byte id = DistrictManager.instance.GetDistrict(building.m_position);
-            district = id == 0 ? null : DistrictManager.instance.GetDistrictName(id);
-
-            NetManager net = NetManager.instance;
-            ushort segment = building.m_accessSegment;
-            if (segment == 0)
-            {
-                return;
-            }
-
-            street = net.GetSegmentName(segment);
-            NetSegment road = net.m_segments.m_buffer[segment];
-            ushort start = road.m_startNode,
-                end = road.m_endNode;
-            ushort near =
-                (net.m_nodes.m_buffer[start].m_position - building.m_position).sqrMagnitude
-                <= (net.m_nodes.m_buffer[end].m_position - building.m_position).sqrMagnitude
-                    ? start
-                    : end;
-            for (int i = 0; i < 8; i++)
-            {
-                ushort other = net.m_nodes.m_buffer[near].GetSegment(i);
-                if (other == 0 || other == segment)
-                {
-                    continue;
-                }
-
-                string name = net.GetSegmentName(other);
-                if (!string.IsNullOrEmpty(name) && name != street)
-                {
-                    cross = name;
-                    return;
-                }
-            }
         }
 
         private float Row(float y, string label, string value, Color32 colour, string name)

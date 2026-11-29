@@ -67,18 +67,24 @@ with Buy, Sell and Show in Investments.
 
 - **Buy-outs:** now and then a listed company is bought out at a premium. The city's shares are sold
   at the buyer's price and the company leaves the exchange.
-- **Losing its headquarters:** if its building is demolished, abandoned or burns down, the company
-  moves to another healthy business of its kind and keeps trading. If none can take it in, its price
-  falls for 90 days while it keeps looking, then it closes and the city is paid the last price.
+- **Losing its headquarters:** if its building is demolished, abandoned, collapses or burns down,
+  the game pauses and you choose: **Move here** on any business of its kind (best earners first,
+  **View** to look first), **Let it find a home** (it moves to the healthiest business that earns
+  the most), or **Close it** (it leaves the exchange at today's price and the city is paid for its
+  shares). It keeps its name, symbol, price and shareholders. If no business can take it in, its
+  price falls for 90 days while it keeps looking, then it closes and the city is paid the last
+  price. An industry area or unique factory has no other building: it waits for its main building or
+  factory to be switched back on or rebuilt. With the dialogs for local companies turned off,
+  companies find a home on their own.
 
 Chirper tells you each step ([Notices](./notices.md)).
 
 ## Options
 
-**Show a dialog when a local company goes public** turns the IPO dialog on or off (the chirp stays).
-Every value Local IPOs uses is an option in four groups (when companies list, which businesses can
-list, prices, buy-outs and closing), with **Less likely**, **Default** and **More likely** presets
-and your own saved presets. See [Options](./options.md).
+**Show dialogs for local companies (going public, a lost headquarters)** turns the IPO dialog on or
+off (the chirp stays). Every value Local IPOs uses is an option in four groups (when companies list,
+which businesses can list, prices, buy-outs and closing), with **Less likely**, **Default** and
+**More likely** presets and your own saved presets. See [Options](./options.md).
 
 Your companies are kept in the save. Without the mod they leave Investments and come back, with your
 shares, when the mod is on again (see [Saves](./saves.md)).

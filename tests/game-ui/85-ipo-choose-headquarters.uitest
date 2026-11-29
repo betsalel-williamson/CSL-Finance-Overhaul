@@ -1,0 +1,54 @@
+# Local IPOs: a company that loses its headquarters, with the dialogs for local companies on
+# (Figma UI Map band 22 A): the game pauses and the player chooses. Move here moves it at once;
+# Let it find a home moves it as without the dialog; Close it pays the city today's price. The buildings themselves are not touched: the scenario
+# only treats them as lost. Everything listed is removed in cleanup.
+name local ipos: a lost headquarters asks the player where the company goes
+local-ipos on
+ipo-forget
+ipo-healthy-days 1
+ipo-scan
+ipo-list-now
+ipo-first-day
+ipo-buy 10
+ipo-dialog on
+ipo-lose-home
+wait 1
+expect-visible FinanceOverhaulHqDialog
+expect-text FinanceOverhaulHqDialogHeadline lost its headquarters
+expect-text FinanceOverhaulHqDialogSubtitle the city holds 10 shares
+expect-visible FinanceOverhaulHqDialogChoice-0
+expect-text FinanceOverhaulHqDialogChoice-0Move Move here
+expect-text-fits FinanceOverhaulHqDialogChoice-0Detail
+expect-no-overflow FinanceOverhaulHqDialog
+# it waits for the answer: not moved, its headquarters still lost
+expect-company-home lost
+capture hq-dialog
+click FinanceOverhaulHqDialogChoice-0Move
+wait 1.5
+expect-hidden FinanceOverhaulHqDialog
+expect-company-home moved
+expect-log ) and moved to
+# lost again: Let it find a home, as without the dialog
+ipo-lose-home
+wait 1
+expect-visible FinanceOverhaulHqDialog
+click FinanceOverhaulHqDialogFindHome
+wait 1.5
+expect-hidden FinanceOverhaulHqDialog
+expect-company-home moved
+# lost a third time: Close it delists at today's price and pays the city
+ipo-lose-home
+wait 1
+expect-visible FinanceOverhaulHqDialog
+expect-text FinanceOverhaulHqDialogClose Close it at
+capture hq-dialog-close
+click FinanceOverhaulHqDialogClose
+wait 1.5
+expect-hidden FinanceOverhaulHqDialog
+expect-company gone unlisted
+expect-log for 10 share(s)
+cleanup:
+ipo-dialog close
+ipo-dialog off
+ipo-remove-test
+local-ipos restore

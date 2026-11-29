@@ -1,12 +1,13 @@
-using System; // Enum, Exception, Math
+using System; // Action, Enum, Exception, Func, Math
 using System.Collections.Generic; // Dictionary, HashSet, KeyValuePair, List
 using System.Diagnostics; // Stopwatch
 using System.Text; // Encoding, StringBuilder
 using ColossalFramework.Math; // Randomizer
 // FinanceOverhaul.Core: BoardView, BondText, BuildingKey, BusinessFacts, BusinessKind,
 //   BusinessKinds, BusinessSite, CandidateBook, CompaniesCodec, CompanyRegistry, CompanyStatus,
-//   IBusinessSource, IpoCardText, IpoChecklist, IpoDice, IpoEarnings, IpoEngine, IpoEvent,
-//   IpoEventKind, IpoRules, KindFacts, LocalCompany, ModSettings, Notice, NoticeText
+//   HeadquartersChoice, IBusinessSource, IpoCardText, IpoChecklist, IpoDice, IpoEarnings,
+//   IpoEngine, IpoEvent, IpoEventKind, IpoRules, KindFacts, LocalCompany, ModSettings, Notice,
+//   NoticeText
 using FinanceOverhaul.Core;
 
 // Game classes used without a using (global namespace, Assembly-CSharp): Building, BuildingInfo,
@@ -269,6 +270,10 @@ namespace FinanceOverhaul
             lock (Sync)
             {
                 Book();
+                // The player chooses where a company that lost its headquarters goes, while the
+                // dialogs for local companies are on (and no game UI test silenced them).
+                registry.HoldLostHomes =
+                    Mod.Settings != null && Mod.Settings.IpoDialogEnabled && !IpoDialog.Silenced;
                 events = IpoEngine.Step(
                     registry,
                     book,
@@ -283,9 +288,139 @@ namespace FinanceOverhaul
                 );
             }
 
+            var asked = new List<LocalCompany>();
             foreach (IpoEvent e in events)
             {
                 Carry(e);
+                if (e.Kind == IpoEventKind.HomeLost && e.Ask)
+                {
+                    asked.Add(e.Company);
+                }
+            }
+
+            if (asked.Count == 1)
+            {
+                HeadquartersDialog.Ask(asked[0].Id);
+            }
+            else if (asked.Count > 1)
+            {
+                // Several the same day: no dialog; each finds a home on its own.
+                foreach (LocalCompany c in asked)
+                {
+                    if (c.AwaitingHome)
+                    {
+                        Answer(
+                            c.Id,
+                            (co, reg) => IpoEngine.FindHome(reg, book, Current, Source, co),
+                            false
+                        );
+                    }
+                }
+            }
+        }
+
+        /// <summary>The player's answer "Move here" (main thread): carried out on the simulation thread.</summary>
+        public static void AnswerMove(int companyId, BuildingKey to)
+        {
+            Answer(companyId, (c, reg) => IpoEngine.MoveHome(c, to), true);
+        }
+
+        /// <summary>"Let it find a home" (also Esc and ×): as without the dialog.</summary>
+        public static void AnswerFindHome(int companyId)
+        {
+            Answer(companyId, (c, reg) => IpoEngine.FindHome(reg, book, Current, Source, c), true);
+        }
+
+        /// <summary>"Close it": delisted at today's price, the city paid for its shares.</summary>
+        public static void AnswerClose(int companyId)
+        {
+            Answer(companyId, (c, reg) => IpoEngine.Close(reg, c), true);
+        }
+
+        private static void Answer(
+            int companyId,
+            Func<LocalCompany, CompanyRegistry, IpoEvent> act,
+            bool queued
+        )
+        {
+            Action run = () =>
+            {
+                IpoEvent e;
+                lock (Sync)
+                {
+                    LocalCompany c = registry.Find(companyId);
+                    if (c == null)
+                    {
+                        return;
+                    }
+
+                    e = act(c, registry);
+                }
+
+                Carry(e);
+            };
+            if (queued)
+            {
+                SimulationManager.instance.AddAction(run);
+            }
+            else
+            {
+                run();
+            }
+        }
+
+        /// <summary>
+        /// The buildings the lost headquarters dialog offers for a company (main thread): the
+        /// standing zoned businesses of its kind, ranked by <see cref="HeadquartersChoice"/>.
+        /// </summary>
+        public static List<BuildingKey> HomeChoices(int companyId)
+        {
+            var found = new List<KeyValuePair<BuildingKey, long>>();
+            LocalCompany c = CompanyOf(companyId);
+            if (c == null)
+            {
+                return new List<BuildingKey>();
+            }
+
+            Building[] buffer = BuildingManager.instance.m_buildings.m_buffer;
+            for (int i = 1; i < buffer.Length; i++)
+            {
+                if ((buffer[i].m_flags & Building.Flags.Created) == 0)
+                {
+                    continue;
+                }
+
+                BuildingInfo info = buffer[i].Info;
+                BusinessKind kind;
+                if (
+                    info == null
+                    || !(info.m_buildingAI is PrivateBuildingAI)
+                    || info.m_class == null
+                    || !BusinessKinds.TryFromGame(
+                        info.m_class.m_service.ToString(),
+                        info.m_class.m_subService.ToString(),
+                        out kind
+                    )
+                    || kind != c.Kind
+                )
+                {
+                    continue;
+                }
+
+                var key = new BuildingKey((ushort)i, buffer[i].m_buildIndex);
+                if (key.Equals(c.Home) || !Source.HomeStands(key))
+                {
+                    continue;
+                }
+
+                found.Add(
+                    new KeyValuePair<BuildingKey, long>(key, Source.AnnualEarningsCents(key))
+                );
+            }
+
+            lock (Sync)
+            {
+                return HeadquartersChoice.Rank(found, registry);
             }
         }
 
@@ -404,6 +539,18 @@ namespace FinanceOverhaul
                     break;
                 case IpoEventKind.HomeLost:
                 {
+                    if (e.Ask && c.AwaitingHome)
+                    {
+                        ModLog.Info(
+                            "ipo: "
+                                + c.Name
+                                + " lost its headquarters (building "
+                                + c.Home.Id
+                                + "); the player chooses where it goes"
+                        );
+                        break; // the chirp follows the answer
+                    }
+
                     int grace = Current.HomeGraceDays;
                     ModLog.Info(
                         "ipo: "
@@ -526,7 +673,8 @@ namespace FinanceOverhaul
             }
         }
 
-        private static readonly IBusinessSource Source = new GameBusinesses();
+        /// <summary>The game's businesses as the engine reads them (names, earnings, whether they stand).</summary>
+        public static readonly IBusinessSource Source = new GameBusinesses();
 
         /// <summary>What the engine asks the game about a business that is about to list.</summary>
         private sealed class GameBusinesses : IBusinessSource
@@ -1376,6 +1524,7 @@ namespace FinanceOverhaul
                 lastScanDay = -1;
                 Rules = null;
                 IpoDialog.Reset();
+                HeadquartersDialog.Reset();
             }
         }
 

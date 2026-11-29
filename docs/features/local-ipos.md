@@ -42,7 +42,7 @@ are asked; a lost headquarters brings up a dialog to choose the new one.
 | 1   | Build  | The [Stock Exchange gate](#the-stock-exchange-gate-built-2026-11-25): library rule with unit tests, the cards' "Needs the Stock Exchange at level 2.", game UI scenario                                                                                                                  | **Built 2026-11-25**                          |
 | 2   | Build  | Industry areas and unique factories, slices 2–4 of [the design](#industry-areas-and-unique-factories-design-2026-11-19-not-built): rule and earnings (`IpoIndustry`), the daily scan reads them, cards, symbols, dialog wording, icon. A factory outside any area qualifies the same way | Built 2026-11-25                              |
 | 3   | Build  | The extra swing of a new listing's first year ("New-listing volatility", 2×, settling over the year)                                                                                                                                                                                     | **Built 2026-11-29**                          |
-| 4   | Build  | [The player chooses the new headquarters](#losing-a-headquarters-the-player-chooses-decided-2026-11-25-not-built): a dialog when a headquarters burns, collapses, is abandoned or deleted                                                                                                | Not started                                   |
+| 4   | Build  | [The player chooses the new headquarters](#losing-a-headquarters-the-player-chooses-decided-2026-11-25-built-2026-11-29): a dialog when a headquarters burns, collapses, is abandoned or deleted                                                                                         | **Built 2026-11-29**                          |
 | 5   | Build  | The tuning values as [Options](#options-level-1-while-tuning-the-feel) for every player, in a "Local IPOs" group                                                                                                                                                                         | **Built 2026-11-25**                          |
 | 6   | Build  | [A dialog introducing Local IPOs](#switched-on-for-every-player-decided-2026-11-25-built-2026-11-29) to players updating from 0.1.0                                                                                                                                                      | **Built 2026-11-29**                          |
 | 7   | Decide | [Open decisions](#open-decisions) 3, 4, 6, 7 and 8: settle or park each (the dialog already plays the sale sound and draws the money banner, so 4 and 6 may be done)                                                                                                                     | **Decided 2026-11-29** (7 built the same day) |
@@ -314,7 +314,7 @@ different swing for each kind of business is not built (the first year's extra s
   price, and a chirp says what the city received. Unit tests in `IpoEngineTests`; game UI scenario
   74 (a 3-day grace period, buildings only treated as lost, nothing in the city touched).
 
-### Losing a headquarters: the player chooses (decided 2026-11-25, not built)
+### Losing a headquarters: the player chooses (decided 2026-11-25, built 2026-11-29)
 
 Replaces the automatic move above for every way a headquarters is lost: burned down, collapsed,
 abandoned, demolished or deleted by the player.
@@ -336,6 +336,15 @@ abandoned, demolished or deleted by the player.
   factory of the same type rebuilt takes it back), with "Close it" as the other choice.
 - **Dialog hidden** (the "don't show" preference shared with the IPO dialog, or several lost the
   same day): each company finds a home on its own, and the chirp says where it went.
+- **Built 2026-11-29** (Figma UI Map band 22 A, A2): the engine holds a zoned company whose
+  headquarters is lost while `CompanyRegistry.HoldLostHomes` (the dialog preference, not saved;
+  `LocalCompany.AwaitingHome`, not saved either: a city loaded mid-choice lets it find a home the
+  next day) and answers with `IpoEngine.MoveHome`, `FindHome` or `Close`, carried out on the
+  simulation thread (`CompanyDesk.AnswerMove`, `AnswerFindHome`, `AnswerClose`). The list is
+  `HeadquartersChoice.Rank` (5 at most) of the standing zoned businesses of the kind. The dialog is
+  `HeadquartersDialog` on the Kit's `FoBannerDialog` with the amber `FoTheme.BannerWarning`; the
+  wording `HeadquartersText`. The Options preference now reads "Show dialogs for local companies
+  (going public, a lost headquarters)". Scenario 85.
 
 ### Buy-outs (decided 2026-11-17; maths built)
 
@@ -420,11 +429,11 @@ Behaviour:
 
 - **On the dialog:** the checkbox "Don't show this for future IPOs". Ticking it takes effect from
   the next listing; the open dialog stays until closed.
-- **In Options:** a preference, "Show a dialog when a local company goes public", on by default. It
-  is a preference (how a shipped feature behaves), so it sits under **Finance Overhaul** in every
-  build once Local IPOs ships, and is shown only while Local IPOs is on (see
-  [UI catalog](./ui-catalog.md)). It is separate from the Local IPOs feature flag and the tuning
-  values under [Options](#options-level-1-while-tuning-the-feel).
+- **In Options:** a preference, "Show dialogs for local companies (going public, a lost
+  headquarters)", on by default. It is a preference (how a shipped feature behaves), so it sits
+  under **Finance Overhaul** in every build once Local IPOs ships, and is shown only while Local
+  IPOs is on (see [UI catalog](./ui-catalog.md)). It is separate from the Local IPOs feature flag
+  and the tuning values under [Options](#options-level-1-while-tuning-the-feel).
 - **One setting:** the checkbox and the preference are the same saved value, read in opposite
   senses. Changing either changes the other.
 - **With the dialog hidden:** the IPO still happens in full (listing, Historical flag, offering
