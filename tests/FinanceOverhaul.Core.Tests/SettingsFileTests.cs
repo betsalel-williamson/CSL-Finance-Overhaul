@@ -190,5 +190,23 @@ namespace FinanceOverhaul.Core.Tests
             Assert.False(SettingsFile.Parse(SettingsFile.Format(off)).ShareChartsEnabled);
             Assert.False(SettingsFile.Parse("shareChartsEnabled=false\n").ShareChartsEnabled);
         }
+
+        [Fact]
+        public void ASettingsFileFrom010MeetsLocalIposOnce_ANewPlayerNever()
+        {
+            // 0.1.0 wrote no localIposIntroduced line (nor localIposEnabled).
+            ModSettings old = SettingsFile.Parse("indexStockEnabled=true\ncityBondsEnabled=true\n");
+            Assert.False(old.LocalIposIntroduced);
+            Assert.True(old.LocalIposEnabled); // on, until the player says otherwise
+
+            Assert.True(SettingsFile.Parse(null).LocalIposIntroduced); // no file: a new player
+            Assert.True(SettingsFile.Parse("").LocalIposIntroduced);
+
+            old.LocalIposIntroduced = true;
+            old.LocalIposEnabled = false;
+            ModSettings again = SettingsFile.Parse(SettingsFile.Format(old));
+            Assert.True(again.LocalIposIntroduced);
+            Assert.False(again.LocalIposEnabled);
+        }
     }
 }

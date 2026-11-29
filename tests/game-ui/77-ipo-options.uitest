@@ -6,7 +6,7 @@ name local ipos: Options has a slider for every Local IPOs value, each label say
 local-ipos on
 ipo-options-keep
 options-preview on
-expect-ipo-options 39
+expect-ipo-options 40
 capture ipo-options
 # typing a number: kept in range, snapped to its step, nonsense ignored; put back at the end
 ipo-option-type ipo.exchangeLevel 4
@@ -55,7 +55,7 @@ ipo-options-put-back
 # dev builds show them with Local IPOs off too, so they can be set before switching it on
 local-ipos off
 options-preview on
-expect-ipo-options 39
+expect-ipo-options 40
 cleanup:
 ipo-options-put-back
 ipo-option-type ipo.exchangeLevel restore

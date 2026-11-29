@@ -47,6 +47,12 @@ namespace FinanceOverhaul
         /// <summary>The tint of a loan the game offers (Economy → Loans): its money green.</summary>
         public static readonly Color32 GameLoanOffer = new Color32(79, 219, 0, 255);
 
+        /// <summary>
+        /// The banner of a dialog that brings a problem rather than good news (a company that
+        /// lost its headquarters): the amber of the game's warnings, beside the loan green.
+        /// </summary>
+        public static readonly Color32 BannerWarning = new Color32(214, 120, 26, 255);
+
         /// <summary>The panel sprite of the game's loan cards (Economy → Loans).</summary>
         public const string GameLoanCardSprite = "UnlockingPanel2";
 

@@ -44,7 +44,7 @@ are asked; a lost headquarters brings up a dialog to choose the new one.
 | 3   | Build  | The extra swing of a new listing's first year ("New-listing volatility", 2×, settling over the year)                                                                                                                                                                                     | **Built 2026-11-29**                          |
 | 4   | Build  | [The player chooses the new headquarters](#losing-a-headquarters-the-player-chooses-decided-2026-11-25-not-built): a dialog when a headquarters burns, collapses, is abandoned or deleted                                                                                                | Not started                                   |
 | 5   | Build  | The tuning values as [Options](#options-level-1-while-tuning-the-feel) for every player, in a "Local IPOs" group                                                                                                                                                                         | **Built 2026-11-25**                          |
-| 6   | Build  | [A dialog introducing Local IPOs](#switched-on-for-every-player-decided-2026-11-25-not-built) to players updating from 0.1.0                                                                                                                                                             | Not started                                   |
+| 6   | Build  | [A dialog introducing Local IPOs](#switched-on-for-every-player-decided-2026-11-25-built-2026-11-29) to players updating from 0.1.0                                                                                                                                                      | **Built 2026-11-29**                          |
 | 7   | Decide | [Open decisions](#open-decisions) 3, 4, 6, 7 and 8: settle or park each (the dialog already plays the sale sound and draws the money banner, so 4 and 6 may be done)                                                                                                                     | **Decided 2026-11-29** (7 built the same day) |
 | 8   | Check  | Tuning in a city left alone: how many candidates hold under the steadiness rule, how often IPOs come, prices over years; then the industry level and profit rules                                                                                                                        | Not started                                   |
 | 9   | Check  | A real abandoned, burned-down and deleted headquarters, with the new dialog (scenario 74 only treats buildings as lost)                                                                                                                                                                  | Not started                                   |
@@ -912,13 +912,19 @@ one dwarfing the other. One city, two areas: a first look, not a sample.
   Until that is built, farming, forestry, oil and ore only list a zoned plot with at least 30 jobs,
   which most cities do not have.
 
-## Switched on for every player (decided 2026-11-25, not built)
+## Switched on for every player (decided 2026-11-25, built 2026-11-29)
 
 - **New players:** Local IPOs are on from the start.
 - **Players updating from 0.1.0** (settings saved by an earlier version): the first time a city
   loads, a dialog introduces the feature (what can go public, the Stock Exchange at level 2, where
   the cards are) with Local IPOs on by default; one choice leaves it off. Asked once; the answer is
   the "Local IPOs" option, which can be changed later.
+- **Built 2026-11-29** (Figma UI Map band 22 B): `IpoIntroDialog` on the Kit's `FoBannerDialog` (the
+  IPO dialog's frame): green banner "New in 0.2.0", three points, Keep Local IPOs on (also Esc and
+  ×) or Turn them off. A settings file without the `localIposIntroduced` line (written before 0.2.0)
+  shows it once; no file (a new player) never does. Local IPOs became a preference for every build
+  (Options: "Local IPOs: businesses from your city go public"); `PinReleaseFlags` no longer forces
+  it on. Scenario 84.
 
 ## Options (Level 1, while tuning the feel)
 
@@ -944,7 +950,8 @@ buttons are gone. After a new build is loaded in place the Options page is rebui
 when a mod is switched on or off; a change is used from the next game day, and a button in each
 audience puts its values back. Game UI scenario 77 builds the Options page as the game does and
 checks every slider and label; Figma UI Map band 02 has the capture. Local IPOs is on by default
-(see [Switched on for every player](#switched-on-for-every-player-decided-2026-11-25-not-built)).
+(see
+[Switched on for every player](#switched-on-for-every-player-decided-2026-11-25-built-2026-11-29)).
 
 **For every player** (four groups, shown while Local IPOs is on):
 

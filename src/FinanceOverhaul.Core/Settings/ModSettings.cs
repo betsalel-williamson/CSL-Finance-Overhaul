@@ -25,8 +25,9 @@ namespace FinanceOverhaul.Core
             IndexStockEnabled = true;
             CityBondsEnabled = true;
 
-            // Shipped in 0.2 (confirmed with the player-facing owner, 2026-11-27): on.
-            LocalIposEnabled = true;
+            // Shipped in 0.2 (confirmed with the player-facing owner, 2026-11-27): on. Local IPOs
+            // is a preference since 2026-11-29 (players updating from 0.1.0 are asked), so the
+            // player's choice stands.
             InvestmentListEnabled = true;
 
             // Dev only.
@@ -65,11 +66,16 @@ namespace FinanceOverhaul.Core
         public bool CityBondsEnabled { get; set; }
 
         /// <summary>
-        /// Feature flag, off by default and off in release builds while it is being built:
-        /// Local IPOs. For now it only counts how long each business has stayed healthy and adds
-        /// that count to the save's mod data.
+        /// Local IPOs (businesses from the city go public): on for every player; a preference in
+        /// Options, and the choice of the introduction shown once to players updating from 0.1.0.
         /// </summary>
-        public bool LocalIposEnabled { get; set; }
+        public bool LocalIposEnabled { get; set; } = true;
+
+        /// <summary>
+        /// The Local IPOs introduction was shown (or never needed: a new player). False only for
+        /// a settings file written before 0.2.0, which has no such line.
+        /// </summary>
+        public bool LocalIposIntroduced { get; set; } = true;
 
         /// <summary>
         /// Feature flag, off by default and off in release builds while it is being built: one

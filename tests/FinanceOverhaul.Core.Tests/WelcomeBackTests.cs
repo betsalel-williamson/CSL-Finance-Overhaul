@@ -270,6 +270,9 @@ namespace FinanceOverhaul.Core.Tests
             Assert.True(s.Monitor.Enabled && s.ShareChartsEnabled);
             Assert.True(s.IndexStockEnabled && s.CityBondsEnabled);
             Assert.True(s.LocalIposEnabled && s.InvestmentListEnabled); // shipped in 0.2
+            s.LocalIposEnabled = false; // a preference since 2026-11-29: the player's choice stands
+            s.PinReleaseFlags();
+            Assert.False(s.LocalIposEnabled);
             Assert.False(s.DevTestStockEnabled);
 
             Assert.False(s.LiveTickerEnabled);

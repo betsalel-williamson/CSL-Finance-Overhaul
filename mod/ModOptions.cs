@@ -124,8 +124,14 @@ namespace FinanceOverhaul
                 );
             }
 
-            // Local IPOs: shown while the feature is on, and always in dev builds (where the flag
-            // is switched on and off below) so its values can be set before switching it on.
+            // Local IPOs: a preference for every player since 2026-11-29 (the introduction shown
+            // to players updating from 0.1.0 sets it). Its values show while it is on, and
+            // always in dev builds so they can be set before switching it on.
+            group.AddCheckbox(
+                Strings.Get("options.ipo.enabled"),
+                Settings.LocalIposEnabled,
+                OnLocalIposChanged
+            );
             if (Settings.LocalIposEnabled || BuildInfo.ShowDevBuildIdentity)
             {
                 group.AddCheckbox(
@@ -174,11 +180,6 @@ namespace FinanceOverhaul
                     Strings.Get("options.flag.bonds"),
                     Settings.CityBondsEnabled,
                     OnCityBondsChanged
-                );
-                flags.AddCheckbox(
-                    Strings.Get("options.flag.localIpos"),
-                    Settings.LocalIposEnabled,
-                    OnLocalIposChanged
                 );
                 flags.AddCheckbox(
                     Strings.Get("options.flag.investmentList"),

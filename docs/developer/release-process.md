@@ -20,7 +20,9 @@ brightness, info views, order lifetime, Chirper notices) show in every build. **
 (whether a feature exists at all: each order type, the Stock Monitor, share charts, Index stock,
 city bonds, the test stock) show only in dev builds under "Feature flags (dev builds only)"; release
 builds use `ModSettings.PinReleaseFlags`: every shipped feature on (orders, Stock Monitor, share
-charts, Index stock, city bonds), the test stock off.
+charts, Index stock, city bonds, the Investments list), the test stock off. Local IPOs is a
+preference since 0.2.0 (on by default; players updating from 0.1.0 are asked once), so the pin
+leaves it alone.
 
 ## Pre-ship checklist
 

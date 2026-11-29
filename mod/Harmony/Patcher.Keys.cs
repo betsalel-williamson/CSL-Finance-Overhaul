@@ -26,6 +26,11 @@ namespace FinanceOverhaul
                     return false;
                 }
 
+                if (IpoIntroDialog.Current != null && IpoIntroDialog.Current.HandleEscape())
+                {
+                    return false;
+                }
+
                 StockMonitorHost monitor = StockMonitorHost.Current;
                 return monitor == null || !monitor.HandleEscape();
             }

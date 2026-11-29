@@ -585,6 +585,24 @@ namespace FinanceOverhaul.Core
             { "ipo.check.perTile.one", "{0} listing per map tile ({1} owned)" },
             { "ipo.check.perTile.other", "{0} listings per map tile ({1} owned)" },
             { "ipo.check.toggle", "Click to show or hide what a business needs" },
+            { "ipo.intro.headline", "New in 0.2.0" },
+            { "ipo.intro.subtitle", "Your city's businesses can now go public" },
+            {
+                "ipo.intro.point1",
+                "• A business that does well for a year can list on the Stock Exchange: shops, offices and industry at the top level of their kind, industry areas and unique factories."
+            },
+            {
+                "ipo.intro.point2",
+                "• IPOs start once your Stock Exchange reaches level {0}, and stay rare: at most {1} a year."
+            },
+            {
+                "ipo.intro.point3",
+                "• Buy in at the offering price, then follow the company from its building. The Investments tab's Going public cards show what each kind of business still needs."
+            },
+            { "ipo.intro.keep", "Keep Local IPOs on" },
+            { "ipo.intro.off", "Turn them off" },
+            { "ipo.intro.later", "You can change this any time in Options." },
+            { "options.ipo.enabled", "Local IPOs: businesses from your city go public" },
             { "ipo.dialog.congrats", "Congratulations!" },
             { "ipo.dialog.title", "{0} is going public" },
             { "ipo.dialog.where.crossDistrict", "{0} · on {1} at {2}, {3}" },
@@ -880,10 +898,6 @@ namespace FinanceOverhaul.Core
             { "options.flag.charts", "Share value charts in the Stock Monitor style" },
             { "options.flag.index", "Index stock (adds an investment to saves)" },
             { "options.flag.bonds", "City bonds (sell bonds to raise money; adds mod save data)" },
-            {
-                "options.flag.localIpos",
-                "Local IPOs (being built: counts healthy businesses; adds mod save data)"
-            },
             {
                 "options.flag.investmentList",
                 "Investments list and research (being built: one list in place of the two)"

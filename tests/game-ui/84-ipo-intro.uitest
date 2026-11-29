@@ -1,0 +1,26 @@
+# Local IPOs, introduced once to a player updating from 0.1.0 (Figma UI Map band 22 B): green
+# banner "New in 0.2.0", three points, Keep Local IPOs on or Turn them off. Either answer is the
+# Options preference; the player's own setting is put back at the end.
+name local ipos: the introduction for players updating from 0.1.0 sets the Local IPOs option
+local-ipos on
+ipo-intro show
+expect-visible FinanceOverhaulIpoIntro
+expect-text FinanceOverhaulIpoIntroHeadline New in 0.2.0
+expect-text FinanceOverhaulIpoIntroSubtitle Your city's businesses can now go public
+expect-text FinanceOverhaulIpoIntroPoint2 reaches level 2
+expect-text FinanceOverhaulIpoIntroKeep Keep Local IPOs on
+expect-text FinanceOverhaulIpoIntroOff Turn them off
+expect-no-overflow FinanceOverhaulIpoIntro
+capture ipo-intro
+ipo-intro off
+wait 0.5
+expect-hidden FinanceOverhaulIpoIntro
+expect-local-ipos off
+ipo-intro show
+expect-visible FinanceOverhaulIpoIntro
+ipo-intro keep
+wait 0.5
+expect-hidden FinanceOverhaulIpoIntro
+expect-local-ipos on
+cleanup:
+local-ipos restore

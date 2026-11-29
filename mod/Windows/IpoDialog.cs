@@ -289,7 +289,10 @@ namespace FinanceOverhaul
             }
 
             shownCompany = company.Id;
-            SimulationManager.instance.SimulationPaused = true;
+            if (!again)
+            {
+                SimulationManager.instance.SimulationPaused = true; // asked for again: no pause
+            }
 
             // The frame of the game's own celebration dialogs (a park levelling up, the end of
             // an academic year): its panel sprite, a banner across the top with a large

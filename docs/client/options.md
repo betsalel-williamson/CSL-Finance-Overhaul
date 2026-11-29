@@ -16,6 +16,9 @@ Open **Options → Finance Overhaul**.
 
 ## Local IPOs
 
+**Local IPOs: businesses from your city go public** turns the feature on or off (on unless you turn
+it off; players updating from 0.1.0 are asked once when a city loads).
+
 Every value [Local IPOs](./local-ipos.md) uses is an option, in four groups: **when companies list**
 (Stock Exchange level, squares of a kind, listings per map tile, the most at once and in a year),
 **which businesses can list** (healthy days, size, land value, industry area level, factory

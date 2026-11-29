@@ -64,6 +64,11 @@ namespace FinanceOverhaul
 
                     Mod.Settings.LocalIposEnabled =
                         a == "restore" ? ctx.LocalIposBefore.Value : a == "on";
+                    if (a == "restore")
+                    {
+                        Mod.SaveSettings(); // an introduction answered in the scenario saved its own
+                    }
+
                     break;
                 }
                 case "ipo-healthy-days":
@@ -533,6 +538,37 @@ namespace FinanceOverhaul
                     ModLog.Info(
                         "uitest: forgot " + CompanyDesk.TestForgetPacing() + " IPO day(s) of pacing"
                     );
+                    break;
+                case "ipo-intro":
+                {
+                    // ipo-intro show|keep|off — shows the Local IPOs introduction now, or answers
+                    // it as its buttons do (the answer is put back by local-ipos restore).
+                    if (a == "show")
+                    {
+                        // Already up (a settings file from before 0.2.0 shows it on its own).
+                        IpoIntroDialog.ShowForTest =
+                            IpoIntroDialog.Current == null || !IpoIntroDialog.Current.IsShown;
+                        yield return new WaitForSeconds(1.5f);
+                        break;
+                    }
+
+                    if (IpoIntroDialog.Current == null || !IpoIntroDialog.Current.IsShown)
+                    {
+                        r.Error = "the Local IPOs introduction is not shown";
+                        break;
+                    }
+
+                    IpoIntroDialog.Current.Answer(a == "keep");
+                    yield return null;
+                    break;
+                }
+                case "expect-local-ipos":
+                    // expect-local-ipos on|off — the Options preference as it stands.
+                    if (Mod.Settings == null || Mod.Settings.LocalIposEnabled != (a == "on"))
+                    {
+                        r.Error = "Local IPOs are not " + a;
+                    }
+
                     break;
                 case "feed-offering":
                 {

@@ -150,6 +150,7 @@ namespace FinanceOverhaul
             OrderDesk.Freeze(ctx.OrdersBefore);
             ChirpNotices.Muted = true; // tests never chirp in the player's city
             IpoDialog.Silenced = true; // nor open the IPO dialog, unless a scenario asks
+            IpoIntroDialog.Silenced = true;
             var steps = new List<string>();
             var cleanup = new List<string>();
             List<string> target = steps;
@@ -201,6 +202,7 @@ namespace FinanceOverhaul
             CityBondsSection.ForceShow = false;
             ChirpNotices.Muted = false;
             IpoDialog.Silenced = false;
+            IpoIntroDialog.Silenced = false;
             if (ctx.TickerBefore.HasValue && Mod.Settings != null)
             {
                 Mod.Settings.TickerShows = ctx.TickerBefore.Value; // the player's choice
