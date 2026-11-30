@@ -43,13 +43,20 @@ namespace FinanceOverhaul.Core
     public static class IpoCardText
     {
         /// <summary>What the city's board looks like today.</summary>
+        /// <param name="industriesOwned">
+        /// The player has the Industries DLC. Without it no unique factory can be built, so the
+        /// Unique factories card would only ever show what cannot happen: it is left out, even
+        /// while a factory company from an earlier session with the DLC is still listed (its
+        /// stock stays in the list like any other).
+        /// </param>
         public static BoardView View(
             IList<KindFacts> kinds,
             CompanyRegistry registry,
             int tilesOwned,
             int today,
             IpoRules rules,
-            int exchangeLevel = IpoEngine.MaxExchangeLevel
+            int exchangeLevel = IpoEngine.MaxExchangeLevel,
+            bool industriesOwned = true
         )
         {
             var view = new BoardView
@@ -70,6 +77,11 @@ namespace FinanceOverhaul.Core
                 if (seen.Squares <= 0 && seen.Listed == 0 && seen.ExtraSlots <= 0)
                 {
                     continue; // the city has none of this kind: no card
+                }
+
+                if (k.Kind == BusinessKind.UniqueFactory && !industriesOwned)
+                {
+                    continue; // no Industries DLC: no unique factories, so no card for them
                 }
 
                 view.Kinds.Add(IpoBoard.Status(seen, view.HasRoom, rules));

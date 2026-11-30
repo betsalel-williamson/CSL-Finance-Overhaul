@@ -12,7 +12,8 @@ using FinanceOverhaul.Core;
 
 // Game classes used without a using (global namespace, Assembly-CSharp): Building, BuildingInfo,
 //   BuildingManager, EconomyManager, GameAreaManager, ImmaterialResourceManager, InstanceID,
-//   ItemClass, LoadingManager, Notification, PrivateBuildingAI, SimulationManager, StockExchangeAI
+//   ItemClass, LoadingManager, Notification, PrivateBuildingAI, SimulationManager, SteamHelper,
+//   StockExchangeAI
 
 namespace FinanceOverhaul
 {
@@ -54,6 +55,30 @@ namespace FinanceOverhaul
 
                 ModSettings settings = Mod.Settings;
                 return settings != null && settings.Ipo != null ? settings.Ipo : DefaultRules;
+            }
+        }
+
+        /// <summary>Game UI tests: whether Industries counts as owned (-1: as the game says; 0 no; 1 yes).</summary>
+        public static int TestIndustriesOwned = -1;
+
+        /// <summary>
+        /// The player has the Industries DLC (unique factories and industry areas). True if the
+        /// game cannot say, so a card is never hidden by a failed question.
+        /// </summary>
+        public static bool IndustriesOwned()
+        {
+            if (TestIndustriesOwned >= 0)
+            {
+                return TestIndustriesOwned == 1;
+            }
+
+            try
+            {
+                return SteamHelper.IsDLCOwned(SteamHelper.DLC.IndustryDLC);
+            }
+            catch (Exception)
+            {
+                return true;
             }
         }
 
@@ -206,7 +231,8 @@ namespace FinanceOverhaul
                     GameAreaManager.instance.m_areaCount,
                     OrderDesk.Today,
                     Current,
-                    ExchangeLevel()
+                    ExchangeLevel(),
+                    IndustriesOwned()
                 );
             }
         }

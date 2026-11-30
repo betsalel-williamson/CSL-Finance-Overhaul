@@ -283,22 +283,23 @@ All log what they find; none fails unless the control is missing.
 
 Rules and scanning:
 
-| Step                               | What it does                                                                                               | Scenario                                                    |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `local-ipos on\|off\|restore`      | The Options preference (`keep`: on for good, for trying it in a test city).                                | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
-| `expect-local-ipos on\|off`        | The preference as it stands.                                                                               | [84](../../tests/game-ui/84-ipo-intro.uitest)               |
-| `ipo-intro show\|keep\|off`        | Shows the Local IPOs introduction, or answers it as its buttons do.                                        | [84](../../tests/game-ui/84-ipo-intro.uitest)               |
-| `ipo-healthy-days N`               | The healthy days a candidate needs, until the scenario ends (the rule is 365).                             | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
-| `ipo-grace N`                      | Days a company without headquarters stays listed, until the scenario ends (the rule is 90).                | [74](../../tests/game-ui/74-ipo-company-loses-home.uitest)  |
-| `ipo-exchange-level N\|real`       | The Stock Exchange level IPOs see, until the scenario ends (0 = none).                                     | [75](../../tests/game-ui/75-ipo-stock-exchange-gate.uitest) |
-| `ipo-scan`                         | Reads every zoned business now and logs each kind: squares, top level, candidates, slots, why others fail. | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
-| `ipo-workers`                      | Jobs and workers today, as the game's panels count them.                                                   |                                                             |
-| `ipo-income`                       | Per zone: the income the game reports and the offering prices its businesses would list at.                | [65](../../tests/game-ui/65-ipo-earnings.uitest)            |
-| `expect-ipo-candidates none\|some` | Candidates after the last scan.                                                                            | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
-| `expect-daily-scan MAX_MS`         | Waits for the next daily step; fails if the scan ran on the main thread or took over MAX_MS.               | [86](../../tests/game-ui/86-ipo-daily-scan-cost.uitest)     |
-| `ipo-forget`                       | Forgets the healthy-day counts in memory (the save is untouched).                                          |                                                             |
-| `ipo-look-behind`                  | _Dev:_ the next scan credits the full period again, as on a city's first scan.                             |                                                             |
-| `ipo-forget-pacing`                | _Dev:_ forgets the IPO days counted towards the year's limit.                                              |                                                             |
+| Step                                      | What it does                                                                                               | Scenario                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `local-ipos on\|off\|restore`             | The Options preference (`keep`: on for good, for trying it in a test city).                                | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)                    |
+| `expect-local-ipos on\|off`               | The preference as it stands.                                                                               | [84](../../tests/game-ui/84-ipo-intro.uitest)                         |
+| `ipo-intro show\|keep\|off`               | Shows the Local IPOs introduction, or answers it as its buttons do.                                        | [84](../../tests/game-ui/84-ipo-intro.uitest)                         |
+| `ipo-healthy-days N`                      | The healthy days a candidate needs, until the scenario ends (the rule is 365).                             | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)                    |
+| `ipo-grace N`                             | Days a company without headquarters stays listed, until the scenario ends (the rule is 90).                | [74](../../tests/game-ui/74-ipo-company-loses-home.uitest)            |
+| `ipo-exchange-level N\|real`              | The Stock Exchange level IPOs see, until the scenario ends (0 = none).                                     | [75](../../tests/game-ui/75-ipo-stock-exchange-gate.uitest)           |
+| `ipo-industries-dlc owned\|missing\|real` | Whether the Industries DLC counts as owned, until the scenario ends (real: as the game says).              | [88](../../tests/game-ui/88-ipo-no-industries-no-factory-card.uitest) |
+| `ipo-scan`                                | Reads every zoned business now and logs each kind: squares, top level, candidates, slots, why others fail. | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)                    |
+| `ipo-workers`                             | Jobs and workers today, as the game's panels count them.                                                   |                                                                       |
+| `ipo-income`                              | Per zone: the income the game reports and the offering prices its businesses would list at.                | [65](../../tests/game-ui/65-ipo-earnings.uitest)                      |
+| `expect-ipo-candidates none\|some`        | Candidates after the last scan.                                                                            | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)                    |
+| `expect-daily-scan MAX_MS`                | Waits for the next daily step; fails if the scan ran on the main thread or took over MAX_MS.               | [86](../../tests/game-ui/86-ipo-daily-scan-cost.uitest)               |
+| `ipo-forget`                              | Forgets the healthy-day counts in memory (the save is untouched).                                          |                                                                       |
+| `ipo-look-behind`                         | _Dev:_ the next scan credits the full period again, as on a city's first scan.                             |                                                                       |
+| `ipo-forget-pacing`                       | _Dev:_ forgets the IPO days counted towards the year's limit.                                              |                                                                       |
 
 Companies:
 

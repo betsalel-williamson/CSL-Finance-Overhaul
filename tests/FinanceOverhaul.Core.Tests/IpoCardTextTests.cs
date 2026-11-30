@@ -1,6 +1,6 @@
 using System.Collections.Generic; // List
-// FinanceOverhaul.Core: BoardView, BusinessKind, CompanyRegistry, IpoCardText, IpoRules, KindFacts,
-//   KindStatus, LocalCompany
+// FinanceOverhaul.Core: BoardView, BusinessKind, CompanyRegistry, IpoCardText, IpoEngine, IpoRules,
+//   KindFacts, KindStatus, LocalCompany
 using FinanceOverhaul.Core;
 using Xunit; // Assert, FactAttribute
 
@@ -213,6 +213,32 @@ namespace FinanceOverhaul.Core.Tests
             {
                 Assert.DoesNotContain("ipo.card", IpoCardText.Title(kind));
             }
+        }
+
+        [Fact]
+        public void WithoutIndustriesThereIsNoUniqueFactoriesCard()
+        {
+            var factory = Kind(BusinessKind.UniqueFactory, 0, 0, 1);
+            factory.ExtraSlots = 2; // two factories standing
+            var kinds = new List<KindFacts> { Kind(BusinessKind.Office, 900, 9, 2), factory };
+            var rules = new IpoRules();
+
+            BoardView owned = IpoCardText.View(kinds, new CompanyRegistry(), 3, 1000, rules);
+            Assert.Contains(owned.Kinds, k => k.Kind == BusinessKind.UniqueFactory);
+
+            // No DLC: the card is left out, and nothing else changes.
+            BoardView missing = IpoCardText.View(
+                kinds,
+                With(BusinessKind.UniqueFactory), // one still listed from a session with the DLC
+                3,
+                1000,
+                rules,
+                IpoEngine.MaxExchangeLevel,
+                false
+            );
+            Assert.DoesNotContain(missing.Kinds, k => k.Kind == BusinessKind.UniqueFactory);
+            Assert.Contains(missing.Kinds, k => k.Kind == BusinessKind.Office);
+            Assert.Equal(1, missing.Listed); // the company itself still counts as listed
         }
     }
 }

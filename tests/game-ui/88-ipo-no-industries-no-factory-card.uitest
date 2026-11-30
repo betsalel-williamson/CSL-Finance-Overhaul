@@ -1,0 +1,19 @@
+# Local IPOs: without the Industries DLC there is no Unique factories card. No unique factory can
+# be built without it, so the card could only show what cannot happen. The scenario treats the
+# DLC as missing whatever the player owns, and puts that back when it ends. Reads only.
+name local ipos: no Unique factories card without the Industries DLC
+# the game's own Investments lists, whatever the "Investments list and research" flag says
+investments-list off
+local-ipos on
+ipo-industries-dlc missing
+ipo-scan
+show-economy
+wait 1.5
+expect-visible FinanceOverhaulCompanyCardSection
+expect-company-cards
+expect-hidden FinanceOverhaulCompanyCard-UniqueFactory
+capture ipo-no-industries
+cleanup:
+investments-list restore
+close-economy
+local-ipos restore

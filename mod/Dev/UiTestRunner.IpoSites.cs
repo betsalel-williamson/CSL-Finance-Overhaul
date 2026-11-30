@@ -114,6 +114,25 @@ namespace FinanceOverhaul
 
                     break;
                 }
+                case "ipo-industries-dlc":
+                {
+                    // ipo-industries-dlc owned|missing|real — whether the Industries DLC counts
+                    // as owned until the scenario ends (real: as the game says). Logs both.
+                    CompanyDesk.TestIndustriesOwned = -1;
+                    bool own = CompanyDesk.IndustriesOwned();
+                    CompanyDesk.TestIndustriesOwned =
+                        a == "owned" ? 1
+                        : a == "missing" ? 0
+                        : -1;
+                    ModLog.Info(
+                        "uitest: Industries DLC counts as "
+                            + (CompanyDesk.IndustriesOwned() ? "owned" : "missing")
+                            + " (the game says: "
+                            + (own ? "owned" : "missing")
+                            + ")"
+                    );
+                    break;
+                }
                 case "ipo-industry":
                 {
                     // ipo-industry — logs every Industries DLC area (kind, name, level, workers,

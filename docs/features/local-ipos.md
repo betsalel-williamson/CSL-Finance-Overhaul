@@ -824,9 +824,12 @@ one dwarfing the other. One city, two areas: a first look, not a sample.
    offering price, first-day pop, daily movement and buy-outs are unchanged.
 4. **Unlocking and slots:** an area kind unlocks with its first area at level 3 or higher, and each
    such area is one slot; zoned plots of that kind keep their 30-job floor and share the kind.
-   Unique factories unlock with the first factory, one slot per factory. The two-a-year pacing, the
-   board cap and the [Stock Exchange gate](#the-stock-exchange-gate-built-2026-11-25) apply to
-   everything together.
+   Unique factories unlock with the first factory, one slot per factory. Without the Industries DLC
+   there is no Unique factories card at all (no factory can be built, so the card could only show
+   what cannot happen); a factory company listed in an earlier session with the DLC keeps its stock
+   in the list until it closes. Scenario 88; checked on 2026-11-30 with the DLC switched off in
+   Steam. The two-a-year pacing, the board cap and the
+   [Stock Exchange gate](#the-stock-exchange-gate-built-2026-11-25) apply to everything together.
 5. **Losing its headquarters:** an area company's headquarters is its main building, a factory's is
    the factory. Deleted, demolished, or **switched off by the player** counts as lost. No other
    building can take an area or a factory in (each is one of a kind), so it goes straight to the

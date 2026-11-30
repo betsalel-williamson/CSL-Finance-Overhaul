@@ -296,6 +296,7 @@ namespace FinanceOverhaul
 
             CompanyDesk.Rules = null; // back to the real rules
             CompanyDesk.TestExchangeLevel = -1; // the city's own Stock Exchange
+            CompanyDesk.TestIndustriesOwned = -1; // the player's own DLCs
             IndustrySites.TestWeeklyProfitCents = null; // the areas' and factories' own profit
             IndustrySites.TestWorkers = null; // and their own workers
             InvestmentsOverview.TestOrders = null; // the Portfolio view's own orders
