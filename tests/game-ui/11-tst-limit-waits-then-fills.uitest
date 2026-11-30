@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST) in a test save.
 name a limit buy waits while the price is above the limit, then fills
+set-flag all on
 set-price TST 100
 run-days 1
 remember TST

@@ -1,4 +1,5 @@
 name an empty limit price never buys and keeps the dialog open
+set-flag all on
 remember Oil
 show-buy Oil
 click FinanceOverhaulOrderTab-Limit

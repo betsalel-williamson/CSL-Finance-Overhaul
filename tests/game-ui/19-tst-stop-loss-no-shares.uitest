@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST) in a test save.
 name a stop-loss whose shares were already sold cancels instead of selling
+set-flag all on
 set-price TST 100
 run-days 1
 show-buy TST

@@ -1,6 +1,7 @@
 # Needs the dev test stock (TST). Proves the runner's safety rule: orders a scenario did not create
 # (the player's) are frozen while it runs, even across advanced days.
 name orders a scenario did not create are frozen while it runs: a limit buy below the price stays open through a day
+set-flag all on
 set-price TST 100
 run-days 1
 remember TST

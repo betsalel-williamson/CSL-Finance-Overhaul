@@ -1,4 +1,5 @@
 name limit ticket: tabs, price field, estimate and button text
+set-flag all on
 show-buy Oil
 expect-visible FinanceOverhaulOrderTab-Market
 expect-visible FinanceOverhaulOrderTab-Limit

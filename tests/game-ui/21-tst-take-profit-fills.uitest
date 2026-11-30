@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST) in a test save.
 name a take-profit waits below the target, then sells at the higher daily price after a gap up
+set-flag all on
 set-price TST 100
 run-days 1
 remember TST

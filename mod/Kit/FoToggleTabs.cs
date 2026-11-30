@@ -37,12 +37,6 @@ namespace FinanceOverhaul
         /// <summary>The group's frame (the strip, and a secondary group's line); place this.</summary>
         public UIPanel Panel { get; private set; }
 
-        /// <summary>The chosen tab's index (-1: none).</summary>
-        public int Chosen
-        {
-            get { return strip.selectedIndex; }
-        }
-
         public int Count
         {
             get { return tabs.Count; }
@@ -201,11 +195,6 @@ namespace FinanceOverhaul
                 tabs[index].isVisible = shown;
                 Layout();
             }
-        }
-
-        public void SetLabel(int index, string text)
-        {
-            tabs[index].text = text;
         }
 
         /// <summary>

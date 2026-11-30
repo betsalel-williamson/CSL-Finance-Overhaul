@@ -91,19 +91,19 @@ namespace FinanceOverhaul.Core
         }
 
         /// <summary>
-        /// The jobs a business needs to be among the larger employers of its kind: the job
-        /// count of the business that closes the top <paramref name="topPercent"/> percent
+        /// The workers a business needs to be among the larger employers of its kind: the
+        /// workers of the business that closes the top <paramref name="topPercent"/> percent
         /// (ties with it count too). 0 for an empty list.
         /// </summary>
-        /// <param name="jobsOfKind">The jobs of every business of the kind in the city.</param>
-        public static int WorkersFloor(IList<int> jobsOfKind, int topPercent)
+        /// <param name="workersOfKind">The workers of every business of the kind in the city.</param>
+        public static int WorkersFloor(IList<int> workersOfKind, int topPercent)
         {
-            if (jobsOfKind == null || jobsOfKind.Count == 0)
+            if (workersOfKind == null || workersOfKind.Count == 0)
             {
                 return 0;
             }
 
-            var sorted = new List<int>(jobsOfKind);
+            var sorted = new List<int>(workersOfKind);
             sorted.Sort();
             sorted.Reverse();
             int percent = Math.Max(1, Math.Min(100, topPercent));
@@ -127,14 +127,14 @@ namespace FinanceOverhaul.Core
         }
 
         /// <summary>
-        /// The jobs floor of a kind in this city: the larger employers of the kind, never fewer
+        /// The workers floor of a kind in this city: the larger employers of the kind, never fewer
         /// than <see cref="IpoRules.MinWorkers"/>, and for specialised industry never fewer than
         /// <see cref="IpoRules.SpecialisedMinWorkers"/>.
         /// </summary>
-        public static int WorkersFloor(BusinessKind kind, IList<int> jobsOfKind, IpoRules rules)
+        public static int WorkersFloor(BusinessKind kind, IList<int> workersOfKind, IpoRules rules)
         {
             int floor = Math.Max(
-                WorkersFloor(jobsOfKind, rules.TopEmployersPercent),
+                WorkersFloor(workersOfKind, rules.TopEmployersPercent),
                 rules.MinWorkers
             );
             return IsSpecialisedIndustry(kind)

@@ -1,14 +1,14 @@
 using System; // Convert, Exception, Math, StringComparison, StringSplitOptions
 using System.Collections; // IEnumerator
-using System.Collections.Generic; // Dictionary, HashSet, List
+using System.Collections.Generic; // Dictionary, HashSet, KeyValuePair, List
 using System.Globalization; // CultureInfo, NumberStyles
 // System.IO: File, FileAccess, FileInfo, FileMode, FileShare, FileStream, Path, SeekOrigin,
 //   StreamReader
 using System.IO;
 using System.Reflection; // FieldInfo
 using ColossalFramework.UI; // UIButton, UIComponent, UILabel, UITextField
-// FinanceOverhaul.Core: BuildingKey, IssuedBond, LedBrightness, MonitorSort, TickerDisplay,
-//   TradeOrder
+// FinanceOverhaul.Core: BuildingKey, IssuedBond, LedBrightness, MonitorSort, OrderKind,
+//   TickerDisplay, TradeOrder
 using FinanceOverhaul.Core;
 using UnityEngine; // Color32, MonoBehaviour, Time, Vector2, Vector3
 
@@ -117,6 +117,11 @@ namespace FinanceOverhaul
             /// <summary>The Investments list's sort settings before the scenario (sync, sort, ▲/▼, ₡).</summary>
             public object[] ListSortBefore;
             public bool? IpoShowAllBefore;
+
+            /// <summary>The player's order-type flags and share-charts flag, kept while a scenario switches them.</summary>
+            public readonly Dictionary<OrderKind, bool> OrderFlagsBefore =
+                new Dictionary<OrderKind, bool>();
+            public bool? ShareChartsBefore;
             public int Fireworks = IpoFireworks.Launched;
 
             /// <summary>Cents a scenario took out of the city's cash with cash-set, to put back.</summary>
@@ -256,6 +261,25 @@ namespace FinanceOverhaul
             {
                 Mod.Settings.IpoShowAllValues = ctx.IpoShowAllBefore.Value;
             }
+
+            foreach (KeyValuePair<OrderKind, bool> flag in ctx.OrderFlagsBefore)
+            {
+                if (Mod.Settings != null && Mod.Settings.IsEnabled(flag.Key) != flag.Value)
+                {
+                    ModOptions.OnOrderKindChanged(flag.Key, flag.Value);
+                }
+            }
+
+            if (ctx.ShareChartsBefore.HasValue && Mod.Settings != null)
+            {
+                Mod.Settings.ShareChartsEnabled = ctx.ShareChartsBefore.Value;
+                if (!ctx.ShareChartsBefore.Value)
+                {
+                    ShareChartOverlay.RemoveAll();
+                }
+            }
+
+            typedBefore.Clear(); // a scenario that failed before its restore line
 
             // The player's own values are back: written to the settings file too, or a step that
             // saved the settings mid-scenario would leave a test's value there for the next load.
@@ -540,19 +564,6 @@ namespace FinanceOverhaul
             return needed > size.x + 1f;
         }
 
-        private static bool IsAncestor(UIComponent maybeAncestor, UIComponent c)
-        {
-            for (UIComponent p = c.parent; p != null; p = p.parent)
-            {
-                if (p == maybeAncestor)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
         private static bool IsShown(UIComponent c)
         {
             for (UIComponent p = c; p != null; p = p.parent)
@@ -670,7 +681,6 @@ namespace FinanceOverhaul
             return buffer[id].Info.m_investmentAI.OwnedCount(ref buffer[id]);
         }
 
-        /// <summary>The city's cash field itself (LastCashAmount only updates on a sim step).</summary>
         /// <summary>Puts back what cash-set took (the scenario's own payments stay paid).</summary>
         private static void RestoreCash(Context ctx)
         {
@@ -715,6 +725,7 @@ namespace FinanceOverhaul
             return true;
         }
 
+        /// <summary>The city's cash field itself (LastCashAmount only updates on a sim step).</summary>
         private static long RawCash(EconomyManager em)
         {
             FieldInfo f = GameInternals.Manager.CashAmount;

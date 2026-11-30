@@ -1,4 +1,5 @@
 name Sell twice in a row keeps (and repairs) the Sell label
+set-flag all on
 show-sell IDX
 expect-text Button Sell
 # A label left on the shared button by an older build:

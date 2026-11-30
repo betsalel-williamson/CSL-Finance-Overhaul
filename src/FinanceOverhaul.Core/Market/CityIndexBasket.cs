@@ -81,8 +81,6 @@ namespace FinanceOverhaul.Core
         /// is applied to the log of the price ratio, so it is symmetric (a jump and its
         /// reversal cancel exactly).
         /// </summary>
-        public const float MinMemberReturn = -0.5f;
-        public const float MaxMemberReturn = 1.0f;
         private static readonly double MaxLogMove = Math.Log(2.0);
 
         /// <summary>

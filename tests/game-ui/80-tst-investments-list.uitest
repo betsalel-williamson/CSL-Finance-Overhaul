@@ -4,6 +4,7 @@
 # Sell, and with Group on it moves into Your portfolio; in the dialog Buy | Sell switches sides in
 # place. Selling the shares back in cleanup puts it back.
 name investments list: hover chart, outline, click a line, a purchase, grouping and the Buy | Sell switch
+set-flag all on
 monitor remember
 monitor-sort Change
 monitor-change percent

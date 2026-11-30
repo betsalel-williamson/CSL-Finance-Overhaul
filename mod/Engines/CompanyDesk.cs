@@ -646,9 +646,7 @@ namespace FinanceOverhaul
         {
             Building[] buffer = BuildingManager.instance.m_buildings.m_buffer;
             if (
-                home.Id < buffer.Length
-                && (buffer[home.Id].m_flags & Building.Flags.Created) != 0
-                && buffer[home.Id].m_buildIndex == home.BuildIndex
+                SameBuilding(home)
                 && buffer[home.Id].Info != null
                 && buffer[home.Id].Info.m_buildingAI is PrivateBuildingAI
             )
@@ -1009,15 +1007,16 @@ namespace FinanceOverhaul
                 CandidateBook b = Book();
                 IpoRules rules = Current;
                 var totals = new Dictionary<BusinessKind, KindFacts>();
+                var failed = new Dictionary<BusinessKind, int[]>();
+                var jobsOfKind = new Dictionary<BusinessKind, List<int>>();
+                // The people working in each business today: the rules judge size by them.
+                var workersOfKind = new Dictionary<BusinessKind, List<int>>();
                 foreach (BusinessKind kind in Enum.GetValues(typeof(BusinessKind)))
                 {
                     totals[kind] = new KindFacts { Kind = kind };
-                }
-
-                var failed = new Dictionary<BusinessKind, int[]>();
-                foreach (BusinessKind kind in Enum.GetValues(typeof(BusinessKind)))
-                {
                     failed[kind] = new int[6];
+                    jobsOfKind[kind] = new List<int>();
+                    workersOfKind[kind] = new List<int>();
                 }
 
                 // First pass: read every business. The jobs floor of a kind (its larger
@@ -1025,18 +1024,6 @@ namespace FinanceOverhaul
                 Building[] buffer = BuildingManager.instance.m_buildings.m_buffer;
                 ImmaterialResourceManager land = ImmaterialResourceManager.instance;
                 var seen = new List<KeyValuePair<BuildingKey, BusinessFacts>>();
-                var jobsOfKind = new Dictionary<BusinessKind, List<int>>();
-                foreach (BusinessKind kind in Enum.GetValues(typeof(BusinessKind)))
-                {
-                    jobsOfKind[kind] = new List<int>();
-                }
-
-                // The people working in each business today: the rules judge size by them.
-                var workersOfKind = new Dictionary<BusinessKind, List<int>>();
-                foreach (BusinessKind kind in Enum.GetValues(typeof(BusinessKind)))
-                {
-                    workersOfKind[kind] = new List<int>();
-                }
 
                 const Building.Flags Gone =
                     Building.Flags.Abandoned
@@ -1124,11 +1111,12 @@ namespace FinanceOverhaul
                 var sizes = new StringBuilder();
                 foreach (BusinessKind kind in Enum.GetValues(typeof(BusinessKind)))
                 {
-                    var jobs = new List<int>(jobsOfKind[kind]);
-                    if (!MeasureJobSizes || jobs.Count == 0)
+                    if (!MeasureJobSizes || jobsOfKind[kind].Count == 0)
                     {
                         continue;
                     }
+
+                    var jobs = new List<int>(jobsOfKind[kind]);
 
                     jobs.Sort();
                     int single = 0;
@@ -1372,7 +1360,7 @@ namespace FinanceOverhaul
         /// steps at full production (the figure the game taxes): 0 for anything that is not a
         /// zoned business. An estimate: it does not see how busy the building is today.
         /// </summary>
-        public static int IncomePerStep(ushort building)
+        private static int IncomePerStep(ushort building)
         {
             Building[] buffer = BuildingManager.instance.m_buildings.m_buffer;
             BuildingInfo info = buffer[building].Info;

@@ -4,6 +4,7 @@
 # All is one list sorted as a whole; only the Group button splits it into sections. Assumes
 # nothing about what the city holds. Flag off gives the game's tab back.
 name investments list: one list in place of the two, tabs, group, sort, and back
+set-flag all on
 # the list keeps its own sort and pills' unit, separate from the Stock Monitor unless Options
 # says to follow it: set here, both put back after
 monitor remember

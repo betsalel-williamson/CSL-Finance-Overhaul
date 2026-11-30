@@ -2,6 +2,7 @@
 # Brokerage. Notices are muted in tests; this scenario switches them on to check one chirp. The
 # shares bought are sold back in cleanup.
 name notices: a filled limit buy is chirped in Chirper by City Brokerage
+set-flag all on
 set-price TST 100
 run-days 1
 remember TST

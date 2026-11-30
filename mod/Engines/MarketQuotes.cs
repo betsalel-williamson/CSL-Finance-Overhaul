@@ -14,6 +14,9 @@ namespace FinanceOverhaul
     /// </summary>
     internal static class MarketQuotes
     {
+        /// <summary>Window the Economy panel passes to CalculateChangeRate.</summary>
+        public const int PanelChangeRateWindow = 5;
+
         /// <param name="withLocked">Also list stocks whose requirement is not met yet.</param>
         public static List<MonitorQuote> Read(bool withLocked)
         {
@@ -63,7 +66,7 @@ namespace FinanceOverhaul
                     ChangeRate = ai.CalculateChangeRate(
                         (byte)i,
                         ref buffer[i],
-                        TickerFeed.PanelChangeRateWindow
+                        PanelChangeRateWindow
                     ),
                     History = history,
                     Owned = ai.OwnedCount(ref buffer[i]),

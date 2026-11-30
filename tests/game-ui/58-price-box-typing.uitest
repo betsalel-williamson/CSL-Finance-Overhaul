@@ -1,6 +1,7 @@
 # Real key presses in the order ticket's price box: the same regrouping, caret and delete rules
 # as the bond amount box. Places nothing.
 name limit price box: typing regroups, the caret keeps its digit, deleting skips separators
+set-flag all on
 show-buy Oil
 click FinanceOverhaulOrderTab-Limit
 keys FinanceOverhaulLimitPriceField end backspace backspace backspace backspace backspace backspace backspace

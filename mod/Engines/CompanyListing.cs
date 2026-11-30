@@ -84,13 +84,6 @@ namespace FinanceOverhaul
             }
         }
 
-        /// <summary>The stock type of a listed company, or null.</summary>
-        public static InvestmentInfo InfoOf(int companyId)
-        {
-            InvestmentInfo info;
-            return Infos.TryGetValue(companyId, out info) ? info : null;
-        }
-
         /// <summary>
         /// Main thread: registers the company's stock type, then (simulation thread) gives it a
         /// slot and puts back the holding and history the registry kept.

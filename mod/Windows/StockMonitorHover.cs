@@ -5,7 +5,7 @@ using UnityEngine; // Mathf, RectOffset, Vector2, Vector3
 namespace FinanceOverhaul
 {
     /// <summary>
-    /// Hover (Figma band 10, pin 7): over any row sparkline or the detail chart, a crosshair,
+    /// Hover (Figma band 10, pin 7): over any row sparkline, a crosshair,
     /// a dot on the line and a bubble with that day's price ("Oil · 8 days ago · ₡925"), like
     /// City Vitals' value bubble. Hit-testing runs only while the mouse is over the window.
     /// </summary>

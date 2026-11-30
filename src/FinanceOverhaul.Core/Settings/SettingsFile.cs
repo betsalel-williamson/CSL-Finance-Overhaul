@@ -290,23 +290,19 @@ namespace FinanceOverhaul.Core
             return settings;
         }
 
+        private static void AppendFlag(StringBuilder sb, string key, bool on)
+        {
+            sb.Append(key).Append('=').Append(on ? "true" : "false").Append('\n');
+        }
+
         public static string Format(ModSettings settings)
         {
             settings = settings ?? new ModSettings();
             var sb = new StringBuilder();
             sb.Append("# Finance Overhaul settings (written by the mod)\n");
-            sb.Append(IndexStockKey)
-                .Append('=')
-                .Append(settings.IndexStockEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(LiveTickerKey)
-                .Append('=')
-                .Append(settings.LiveTickerEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(DevTestStockKey)
-                .Append('=')
-                .Append(settings.DevTestStockEnabled ? "true" : "false")
-                .Append('\n');
+            AppendFlag(sb, IndexStockKey, settings.IndexStockEnabled);
+            AppendFlag(sb, LiveTickerKey, settings.LiveTickerEnabled);
+            AppendFlag(sb, DevTestStockKey, settings.DevTestStockEnabled);
             sb.Append(OrderLifetimeKey)
                 .Append('=')
                 .Append(
@@ -315,22 +311,10 @@ namespace FinanceOverhaul.Core
                     )
                 )
                 .Append('\n');
-            sb.Append(ShareChartsKey)
-                .Append('=')
-                .Append(settings.ShareChartsEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(NoticesKey)
-                .Append('=')
-                .Append(settings.NoticesEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(NoticesCouponsKey)
-                .Append('=')
-                .Append(settings.NoticesBondCoupons ? "true" : "false")
-                .Append('\n');
-            sb.Append(TickerInInfoViewsKey)
-                .Append('=')
-                .Append(settings.TickerInInfoViews ? "true" : "false")
-                .Append('\n');
+            AppendFlag(sb, ShareChartsKey, settings.ShareChartsEnabled);
+            AppendFlag(sb, NoticesKey, settings.NoticesEnabled);
+            AppendFlag(sb, NoticesCouponsKey, settings.NoticesBondCoupons);
+            AppendFlag(sb, TickerInInfoViewsKey, settings.TickerInInfoViews);
             sb.Append(TickerBrightnessKey)
                 .Append('=')
                 .Append(settings.TickerBrightness.ToString().ToLowerInvariant())
@@ -343,47 +327,17 @@ namespace FinanceOverhaul.Core
                     : TickerPills
                 )
                 .Append('\n');
-            sb.Append(CityBondsKey)
-                .Append('=')
-                .Append(settings.CityBondsEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(LocalIposKey)
-                .Append('=')
-                .Append(settings.LocalIposEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(LocalIposIntroducedKey)
-                .Append('=')
-                .Append(settings.LocalIposIntroduced ? "true" : "false")
-                .Append('\n');
-            sb.Append(DetailedLogKey)
-                .Append('=')
-                .Append(settings.DetailedLog ? "true" : "false")
-                .Append('\n');
-            sb.Append(IpoShowAllKey)
-                .Append('=')
-                .Append(settings.IpoShowAllValues ? "true" : "false")
-                .Append('\n');
-            sb.Append(InvestmentListKey)
-                .Append('=')
-                .Append(settings.InvestmentListEnabled ? "true" : "false")
-                .Append('\n');
-            sb.Append(ListSortSyncedKey)
-                .Append('=')
-                .Append(settings.InvestmentListSortSynced ? "true" : "false")
-                .Append('\n');
+            AppendFlag(sb, CityBondsKey, settings.CityBondsEnabled);
+            AppendFlag(sb, LocalIposKey, settings.LocalIposEnabled);
+            AppendFlag(sb, LocalIposIntroducedKey, settings.LocalIposIntroduced);
+            AppendFlag(sb, DetailedLogKey, settings.DetailedLog);
+            AppendFlag(sb, IpoShowAllKey, settings.IpoShowAllValues);
+            AppendFlag(sb, InvestmentListKey, settings.InvestmentListEnabled);
+            AppendFlag(sb, ListSortSyncedKey, settings.InvestmentListSortSynced);
             sb.Append(ListSortKey).Append('=').Append(settings.InvestmentListSort).Append('\n');
-            sb.Append(ListSortReversedKey)
-                .Append('=')
-                .Append(settings.InvestmentListSortReversed ? "true" : "false")
-                .Append('\n');
-            sb.Append(ListCurrencyKey)
-                .Append('=')
-                .Append(settings.InvestmentListChangeAsCurrency ? "true" : "false")
-                .Append('\n');
-            sb.Append(IpoDialogKey)
-                .Append('=')
-                .Append(settings.IpoDialogEnabled ? "true" : "false")
-                .Append('\n');
+            AppendFlag(sb, ListSortReversedKey, settings.InvestmentListSortReversed);
+            AppendFlag(sb, ListCurrencyKey, settings.InvestmentListChangeAsCurrency);
+            AppendFlag(sb, IpoDialogKey, settings.IpoDialogEnabled);
             foreach (OrderKind kind in ModSettings.OrderKinds)
             {
                 sb.Append(OrderKey(kind))

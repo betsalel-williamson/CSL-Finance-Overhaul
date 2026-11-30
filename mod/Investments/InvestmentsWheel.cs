@@ -30,6 +30,7 @@ namespace FinanceOverhaul
 
         private void Update()
         {
+            ShareChartOverlay.UpdateHover(); // every frame: the Invest dialog / tooltip charts
             if (Time.unscaledTime < nextCheck)
             {
                 return;

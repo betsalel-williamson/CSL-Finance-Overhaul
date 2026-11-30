@@ -12,7 +12,7 @@ namespace FinanceOverhaul.Core
         /// <summary>Stocks the city holds.</summary>
         Owned,
 
-        /// <summary>Stocks with an open order (buy limit, sell limit, stop-loss).</summary>
+        /// <summary>Stocks with an open order (limit buy, stop-loss, take-profit, trailing stop).</summary>
         Orders,
 
         /// <summary>Local companies (Local IPOs), held or not.</summary>
@@ -87,11 +87,6 @@ namespace FinanceOverhaul.Core
         /// gap between them.
         /// </summary>
         public bool JoinsNext;
-
-        public bool IsHeading
-        {
-            get { return Kind == InvestmentRowKind.Heading; }
-        }
 
         /// <summary>Stable key: the section, the stock's symbol, or the order's id.</summary>
         public string Key
@@ -495,7 +490,7 @@ namespace FinanceOverhaul.Core
             );
         }
 
-        /// <summary>"Your portfolio", "Local companies", "All stocks".</summary>
+        /// <summary>"Your portfolio", "Local companies", "Other stocks".</summary>
         public static string Heading(InvestmentSection section)
         {
             return Strings.Get("investments.section." + section);

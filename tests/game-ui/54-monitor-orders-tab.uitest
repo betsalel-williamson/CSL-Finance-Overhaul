@@ -3,6 +3,7 @@
 # buys far below the price (they never fill) and cancels them; the player's monitor settings are
 # remembered and put back.
 name Stock Monitor Orders tab: a line per order under its stock, and its own sort
+set-flag all on
 monitor remember
 show-buy Oil
 click FinanceOverhaulOrderTab-Limit

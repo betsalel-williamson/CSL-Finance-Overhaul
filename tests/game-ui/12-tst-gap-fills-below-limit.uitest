@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST) in a test save.
 name after a gap down the order fills at the lower daily price, not the limit
+set-flag all on
 set-price TST 100
 run-days 1
 remember TST

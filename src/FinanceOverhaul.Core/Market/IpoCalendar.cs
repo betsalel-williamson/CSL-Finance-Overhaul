@@ -649,8 +649,7 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public double LogNormal(double mean, double deviation)
         {
-            double u1 = 1d - Next(); // (0, 1]: the logarithm below is finite
-            double u2 = Next();
+            double normal = Normal(); // drawn even for 0: the dice move the same either way
             if (mean <= 0d)
             {
                 return 0d;
@@ -658,7 +657,6 @@ namespace FinanceOverhaul.Core
 
             double sigma2 = Math.Log(1d + deviation * deviation / (mean * mean));
             double mu = Math.Log(mean) - sigma2 / 2d;
-            double normal = Math.Sqrt(-2d * Math.Log(u1)) * Math.Cos(2d * Math.PI * u2);
             return Math.Exp(mu + Math.Sqrt(sigma2) * normal);
         }
 

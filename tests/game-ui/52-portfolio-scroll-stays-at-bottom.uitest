@@ -1,4 +1,5 @@
 name Your Portfolio stays at the end of its list when the day changes and the order cards are redrawn
+set-flag all on
 # the game's own Investments lists, whatever the "Investments list and research" flag says
 investments-list off
 show-buy Oil

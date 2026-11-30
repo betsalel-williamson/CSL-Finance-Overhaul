@@ -8,18 +8,14 @@ using FinanceOverhaul.Core; // TickerLine, TickerSnapshot
 namespace FinanceOverhaul
 {
     /// <summary>
-    /// Live Stock Exchange ticker data (step 1 of the live ticker): once per in-game
-    /// day, builds <c>SYM ( +2.67 )</c> entries for every unlocked investment from the
+    /// Live Stock Exchange ticker data: once per in-game day, builds <c>SYM ( +2.67 )</c> entries for every unlocked investment from the
     /// same vanilla calls the Economy panel uses — GetLocalizedName and
     /// CalculateChangeRate(id, ref data, 5), rounded to two decimals — so the ticker
-    /// always matches the panel. Read-only and save-neutral. Rendering on the building
-    /// is a later step; for now the line is logged and kept in <see cref="CurrentLine"/>.
+    /// always matches the panel. Read-only and save-neutral. The LED boards
+    /// (<see cref="TickerOverlay"/>) draw from <see cref="Current"/>.
     /// </summary>
     public static class TickerFeed
     {
-        /// <summary>Window the Economy panel passes to CalculateChangeRate.</summary>
-        public const int PanelChangeRateWindow = 5;
-
         private static int lastDay = -1;
         private static int daysLogged;
         private static bool failureLogged;
@@ -30,8 +26,6 @@ namespace FinanceOverhaul
             string,
             float
         >(20);
-
-        public static string CurrentLine { get; private set; }
 
         /// <summary>Today's sorted entries for the facade boards (one object, swapped atomically).</summary>
         public static TickerSnapshot Current { get; private set; }
@@ -54,10 +48,9 @@ namespace FinanceOverhaul
 
             try
             {
-                string line = Build();
+                Build();
                 if (Current != null && Current.Count > 0)
                 {
-                    CurrentLine = line;
                     ModLog.Info("ticker: primed " + Current.Count + " entries at start");
                 }
             }
@@ -79,11 +72,11 @@ namespace FinanceOverhaul
                 }
 
                 lastDay = day;
-                CurrentLine = Build();
+                string line = Build();
                 daysLogged++;
                 if (ModLog.Detailed && (daysLogged <= 10 || daysLogged % 10 == 0))
                 {
-                    ModLog.Info("ticker: " + CurrentLine);
+                    ModLog.Info("ticker: " + line);
                 }
             }
             catch (Exception ex)
@@ -127,7 +120,13 @@ namespace FinanceOverhaul
                 string symbol = StockSymbols.For(info);
                 Symbols.Add(symbol);
                 PriceBySymbol[symbol] = buffer[i].value; // the game's "Value", whole ₡
-                Rates.Add(ai.CalculateChangeRate((byte)i, ref buffer[i], PanelChangeRateWindow));
+                Rates.Add(
+                    ai.CalculateChangeRate(
+                        (byte)i,
+                        ref buffer[i],
+                        MarketQuotes.PanelChangeRateWindow
+                    )
+                );
             }
 
             TickerLine.SortBySymbol(Symbols, Rates);
@@ -147,7 +146,6 @@ namespace FinanceOverhaul
         {
             lastDay = -1;
             daysLogged = 0;
-            CurrentLine = null;
             Current = null;
         }
     }

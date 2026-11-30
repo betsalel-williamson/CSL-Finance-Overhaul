@@ -30,11 +30,6 @@ namespace FinanceOverhaul
 
         private static bool markFailureLogged;
 
-        public static bool IsRegistered
-        {
-            get { return indexInfo != null; }
-        }
-
         /// <summary>Postfix target: InvestmentCollection.Awake (city loading).</summary>
         public static void Register(InvestmentCollection collection)
         {

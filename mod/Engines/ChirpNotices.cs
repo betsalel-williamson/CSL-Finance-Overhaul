@@ -10,7 +10,7 @@ using UnityEngine; // MonoBehaviour
 namespace FinanceOverhaul
 {
     /// <summary>
-    /// Order and bond notices in the game's Chirper (priority 1, Figma band 13). Daily steps on
+    /// The mod's notices in the game's Chirper (orders, bonds, local IPOs, Index shares restored) (priority 1, Figma band 13). Daily steps on
     /// the simulation thread hand over each day's notices (collapsed by <see cref="NoticeBatch"/>);
     /// <see cref="ChirpNoticePoster"/> posts them on the main thread through
     /// <c>ChirpPanel.AddMessage</c> with a plain <see cref="IChirperMessage"/>: the panel only, never
@@ -32,7 +32,7 @@ namespace FinanceOverhaul
             get { return Mod.Settings == null || Mod.Settings.NoticesEnabled; }
         }
 
-        /// <summary>One game day's notices from one source (orders or bonds).</summary>
+        /// <summary>One game day's notices from one source (orders, bonds, local IPOs, the Index).</summary>
         public static void PostDay(List<Notice> day)
         {
             if (day == null || day.Count == 0)

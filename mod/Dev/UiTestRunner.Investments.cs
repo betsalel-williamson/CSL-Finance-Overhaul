@@ -233,11 +233,16 @@ namespace FinanceOverhaul
                 }
                 case "share-charts":
                 {
-                    // share-charts on|off — the Options flag, for before/after captures.
+                    // share-charts on|off — the Options flag (the player's is put back after the scenario).
                     if (Mod.Settings == null || (a != "on" && a != "off"))
                     {
                         r.Error = "share-charts needs on or off";
                         break;
+                    }
+
+                    if (!ctx.ShareChartsBefore.HasValue)
+                    {
+                        ctx.ShareChartsBefore = Mod.Settings.ShareChartsEnabled; // put back after
                     }
 
                     Mod.Settings.ShareChartsEnabled = a == "on";

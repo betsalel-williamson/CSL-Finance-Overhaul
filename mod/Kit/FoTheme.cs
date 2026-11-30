@@ -166,9 +166,6 @@ namespace FinanceOverhaul
         /// <summary>A line between rows in the Stock Monitor.</summary>
         public static readonly Color32 Divider = new Color32(255, 255, 255, 26);
 
-        /// <summary>The panel behind the Stock Monitor's detail chart (drawn at 35% opacity).</summary>
-        public static readonly Color32 ChartBack = new Color32(0, 0, 0, 255);
-
         /// <summary>The shadow under every label the mod draws.</summary>
         public static readonly Color32 TextShadow = new Color32(0, 0, 0, 220);
 

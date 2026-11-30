@@ -27,7 +27,7 @@ namespace FinanceOverhaul.Core
             { "join.list", "{0}, {1}" },
             // The thousands separator put into a number while the player types it.
             { "number.group", "," },
-            // Price charts (Stock Monitor detail, the Invest dialog, the portfolio tooltip): the
+            // Price charts (the Invest dialog, the portfolio tooltip): the
             // right-hand end of the time axis. The left-hand end is "daysAgo".
             { "chart.today", "today" },
             // Stock Monitor: window
@@ -71,10 +71,6 @@ namespace FinanceOverhaul.Core
             { "overview.portfolio.value", "Value held" },
             { "overview.portfolio.today", "Today" },
             { "overview.portfolio.gain", "Gain since bought" },
-            {
-                "overview.portfolio.chartTip",
-                "What the shares the city holds now were worth at each day's price."
-            },
             { "overview.portfolio.holdings", "Holdings" },
             { "overview.portfolio.orders", "Open orders" },
             { "overview.portfolio.noOrders", "No open orders" },
@@ -217,20 +213,8 @@ namespace FinanceOverhaul.Core
             { "monitor.filter.portfolio", "Portfolio" },
             { "monitor.filter.orders", "Orders" },
             { "monitor.filter.ordersCount", "Orders ({0})" },
-            { "investments.section.held", "Your portfolio · {0}" },
-            { "investments.section.local", "Local companies" },
-            { "investments.section.all", "All stocks" },
-            { "investments.holding.one", "{0} share · avg {1}" },
-            { "investments.holding.other", "{0} shares · avg {1}" },
-            { "investments.gain", "{0} ({1}%)" },
-            { "investments.state.locked", "Locked" },
-            { "investments.state.soldOut", "Sold out" },
-            { "investments.closing.one", "Closes in {0} day: your shares are sold then" },
-            { "investments.closing.other", "Closes in {0} days: your shares are sold then" },
             { "investments.buy", "Buy" },
             { "investments.sell", "Sell" },
-            { "investments.cancel.tip", "Cancel this order" },
-            { "investments.local", "LOCAL" },
             { "monitor.empty.all", "No stocks are listed yet." },
             { "monitor.empty.portfolio", "The city holds no shares yet." },
             { "monitor.empty.orders", "No open orders." },
@@ -822,10 +806,6 @@ namespace FinanceOverhaul.Core
             { "options.ipo.popMaxPercent", "Highest first-day jump: {0}%" },
             { "options.ipo.buyoutPremiumMinPercent", "Lowest buy-out premium: {0}%" },
             { "options.ipo.buyoutPremiumMaxPercent", "Highest buy-out premium: {0}%" },
-            { "options.investments.layout", "Investments tab layout" },
-            { "options.investments.layout.vanilla", "The game's cards" },
-            { "options.investments.layout.compact", "Compact: one line a stock" },
-            { "options.investments.layout.sections", "One list with sections" },
             {
                 "company.description",
                 "{0} is a company from your own city. It went public on the Stock Exchange, and the city can hold up to {1}% of it."

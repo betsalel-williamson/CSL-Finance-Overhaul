@@ -1,3 +1,4 @@
+using System; // Exception
 using HarmonyLib; // AccessTools, Harmony
 
 // Game classes used without a using (global namespace, Assembly-CSharp): BuySellInvestmentPanel,
@@ -40,12 +41,38 @@ namespace FinanceOverhaul
 
         private static void ShareChartDialogPostfix(BuySellInvestmentPanel __instance)
         {
-            ShareChartOverlay.OnDialogBindings(__instance);
+            try
+            {
+                ShareChartOverlay.OnDialogBindings(__instance);
+            }
+            catch (Exception ex)
+            {
+                ChartFailed(ex);
+            }
         }
 
         private static void ShareChartTooltipPostfix(InvestmentTooltip __instance)
         {
-            ShareChartOverlay.OnTooltipUpdate(__instance);
+            try
+            {
+                ShareChartOverlay.OnTooltipUpdate(__instance);
+            }
+            catch (Exception ex)
+            {
+                ChartFailed(ex);
+            }
+        }
+
+        private static bool chartFailureLogged;
+
+        // Runs every frame the dialog or tooltip shows: log the first failure only.
+        private static void ChartFailed(Exception ex)
+        {
+            if (!chartFailureLogged)
+            {
+                chartFailureLogged = true;
+                ModLog.Warn("charts: share chart drawing failed: " + ex.Message);
+            }
         }
 
         private static void GraphEndsAtTodayPostfix(ref Investment __instance, float[] graphValues)

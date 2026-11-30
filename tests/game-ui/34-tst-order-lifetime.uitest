@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST). Places one limit buy (no days advanced) and cancels it.
 name new orders stay open for the Options lifetime (90 days by default): the ticket says so and the Your Portfolio card counts down from it
+set-flag all on
 # the game's own Investments lists, whatever the "Investments list and research" flag says
 investments-list off
 set-price TST 100

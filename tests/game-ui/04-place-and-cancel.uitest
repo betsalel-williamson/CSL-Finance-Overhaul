@@ -1,4 +1,5 @@
 name placing a limit order from the ticket, then cancelling it
+set-flag all on
 show-buy Oil
 click FinanceOverhaulOrderTab-Limit
 type FinanceOverhaulShareAmountField 3

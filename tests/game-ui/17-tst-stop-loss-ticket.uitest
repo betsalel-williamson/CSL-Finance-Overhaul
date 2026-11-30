@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST) in a test save.
 name the Sell dialog places a stop-loss: suggested stop, refused at or above today's price, shown in Your Portfolio
+set-flag all on
 # the game's own Investments lists, whatever the "Investments list and research" flag says
 investments-list off
 set-price TST 100

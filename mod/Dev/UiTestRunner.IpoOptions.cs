@@ -10,7 +10,7 @@ using UnityEngine; // Color32, Mathf, Resources, Screen, Vector2, Vector3, WaitF
 
 namespace FinanceOverhaul
 {
-    /// <summary>Game UI test commands: the Local IPOs options (types, presets, the preview) and putting them back.</summary>
+    /// <summary>Game UI test commands: the Local IPOs options (types, presets, the Options window) and putting them back.</summary>
     public partial class UiTestRunner
     {
         private float rememberedScroll;
@@ -44,7 +44,8 @@ namespace FinanceOverhaul
             {
                 case "options-window":
                 {
-                    // options-window open [release]|top|bottom|measure|expect-clear|remember|expect-moved|expect-still|focus NAME|close —
+                    // options-window open [release]|top|bottom|measure|expect-clear|remember|expect-moved|expect-still|close,
+                    // or focus|unfocus|reveal|press-on|expect-selected|expect-unselected NAME —
                     // the game's real Options window on
                     // this mod's page: opens it, logs the page's layout and its scroll bar
                     // (to compare with what the page holds), or closes it.
@@ -555,7 +556,7 @@ namespace FinanceOverhaul
                 case "ipo-option-type":
                 {
                     // ipo-option-type KEY TEXT|restore — types TEXT into that option's number
-                    // field in the Options preview and submits it (restore: the value it had
+                    // field in the Options window and submits it (restore: the value it had
                     // before this scenario first typed into it). Logs the field afterwards.
                     string[] parts = line.Substring(cmd.Length).Trim().Split(new[] { ' ' }, 2);
                     IpoTuning t = IpoTuning.Find(parts[0]);

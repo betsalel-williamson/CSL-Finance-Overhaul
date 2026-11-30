@@ -1,7 +1,8 @@
 using System; // StringComparison, StringSplitOptions
 using System.Collections; // IEnumerator
 using System.Collections.Generic; // List
-using ColossalFramework.UI; // UIButton, UIComponent, UIKeyEventParameter, UILabel, UITextField
+// ColossalFramework.UI: UIButton, UIComponent, UIKeyEventParameter, UILabel, UITextField, UIView
+using ColossalFramework.UI;
 using FinanceOverhaul.Core; // ModSettings, OrderKind, TradeOrder
 using UnityEngine; // KeyCode, Mathf, Time, WaitForSeconds
 
@@ -328,6 +329,11 @@ namespace FinanceOverhaul
                     {
                         if (a == "all" || kind.ToString() == a)
                         {
+                            if (Mod.Settings != null && !ctx.OrderFlagsBefore.ContainsKey(kind))
+                            {
+                                ctx.OrderFlagsBefore[kind] = Mod.Settings.IsEnabled(kind); // put back after
+                            }
+
                             ModOptions.OnOrderKindChanged(kind, on);
                             found = true;
                         }
@@ -359,7 +365,15 @@ namespace FinanceOverhaul
                     sim.SimulationPaused = paused;
                     if (OrderDesk.Today < start + days)
                     {
-                        r.Error = "game time did not advance " + days + " day(s)";
+                        r.Error =
+                            "game time did not advance "
+                            + days
+                            + " day(s)"
+                            + (
+                                UIView.HasModalInput()
+                                    ? " (a modal window is open: the pause menu?)"
+                                    : ""
+                            );
                     }
 
                     break;

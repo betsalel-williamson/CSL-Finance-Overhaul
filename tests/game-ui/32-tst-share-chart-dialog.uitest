@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST). UI only: opens the Invest dialog, no trade.
 name the Invest dialog's Share value chart is drawn in the Stock Monitor style over the vanilla graph
+share-charts on
 show-buy TST
 wait 1
 expect-visible FinanceOverhaulShareChart

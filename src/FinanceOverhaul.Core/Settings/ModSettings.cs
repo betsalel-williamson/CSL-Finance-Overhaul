@@ -35,8 +35,8 @@ namespace FinanceOverhaul.Core
         }
 
         /// <summary>
-        /// Experimental Index stock. Off by default because it adds a mod-only
-        /// investment to the save; see docs/features/save-compatibility.md.
+        /// The Index stock. Off by default in dev builds because it adds a mod-only investment to
+        /// the save (docs/features/save-compatibility.md); release builds pin it on.
         /// Read when the investment collection loads, so toggle before loading a city.
         /// </summary>
         public bool IndexStockEnabled { get; set; }
@@ -59,8 +59,8 @@ namespace FinanceOverhaul.Core
         public bool ShareChartsEnabled { get; set; } = true;
 
         /// <summary>
-        /// Temporary feature flag: the city may sell bonds (Economy → Loans). Off by default
-        /// while unproven. It gates new issues only — bonds already sold keep paying, so turning
+        /// Feature flag: the city may sell bonds (Economy → Loans). Off by default in dev builds;
+        /// release builds pin it on. It gates new issues only — bonds already sold keep paying, so turning
         /// it off never strands a debt.
         /// </summary>
         public bool CityBondsEnabled { get; set; }
@@ -90,8 +90,7 @@ namespace FinanceOverhaul.Core
         public bool IpoShowAllValues { get; set; }
 
         /// <summary>
-        /// Feature flag, off by default and off in release builds while it is being built: one
-        /// sectioned list in place of Economy → Investments' two (design:
+        /// Feature flag, off by default in dev builds (release builds pin it on): one sectioned list in place of Economy → Investments' two (design:
         /// investments-and-research.md). UI only and save-neutral; off gives the game's tab back.
         /// </summary>
         public bool InvestmentListEnabled { get; set; }

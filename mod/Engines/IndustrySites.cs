@@ -31,9 +31,6 @@ namespace FinanceOverhaul
         public bool Healthy;
         public long AnnualCents;
 
-        /// <summary>Its average weekly profit over the recent weeks it was read, in cents.</summary>
-        public long WeeklyProfitCents;
-
         /// <summary>
         /// The people working there today: in every building of an area but its unique
         /// factories (companies of their own), or in the factory.
@@ -312,7 +309,6 @@ namespace FinanceOverhaul
                         Level = facts.Level,
                         Healthy = IpoIndustry.AreaHealthy(facts, average, rules),
                         AnnualCents = IpoIndustry.AnnualCents(average),
-                        WeeklyProfitCents = average,
                         Workers = facts.Workers,
                     }
                 );
@@ -391,7 +387,6 @@ namespace FinanceOverhaul
                         ),
                         Healthy = IpoIndustry.FactoryHealthy(facts, average, rules),
                         AnnualCents = IpoIndustry.AnnualCents(average),
-                        WeeklyProfitCents = average,
                         Workers = facts.Workers,
                     }
                 );

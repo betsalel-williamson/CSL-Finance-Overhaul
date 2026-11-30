@@ -1,4 +1,5 @@
 name an open order is an entry of Your Portfolio, under its holding, and can be cancelled there
+set-flag all on
 # the game's own Investments lists, whatever the "Investments list and research" flag says
 investments-list off
 # The card goes under its holding, so hold one share whatever the city owned before.

@@ -132,7 +132,7 @@ namespace FinanceOverhaul
             header.color = Header;
             header.size = new Vector2(Width, 36f);
             header.relativePosition = Vector3.zero;
-            UILabel title = Label(header, WelcomeText.Title, 1.1f, White, Width - 60f);
+            UILabel title = FoText.Wrapped(header, WelcomeText.Title, 1.1f, White, Width - 60f);
             title.relativePosition = new Vector3(12f, 8f);
 
             // × does the default: start fresh from today.
@@ -148,8 +148,12 @@ namespace FinanceOverhaul
 
             float y = 48f;
             float inner = Width - 2 * Pad;
-            y = Place(Label(panel, WelcomeText.Lead(m.DaysAway), 0.875f, White, inner), y, 8f);
-            y = Place(Label(panel, WelcomeText.Ask, 0.8125f, Body, inner), y, 12f);
+            y = Place(
+                FoText.Wrapped(panel, WelcomeText.Lead(m.DaysAway), 0.875f, White, inner),
+                y,
+                8f
+            );
+            y = Place(FoText.Wrapped(panel, WelcomeText.Ask, 0.8125f, Body, inner), y, 12f);
 
             y = Choice(
                 y,
@@ -162,7 +166,7 @@ namespace FinanceOverhaul
             if (m.MaturedCents > 0)
             {
                 y = Place(
-                    Label(panel, WelcomeText.Matured(m.MaturedCents), 0.75f, Body, inner),
+                    FoText.Wrapped(panel, WelcomeText.Matured(m.MaturedCents), 0.75f, Body, inner),
                     y,
                     8f
                 );
@@ -171,7 +175,7 @@ namespace FinanceOverhaul
             if (IndexListing.RestoredShares > 0)
             {
                 y = Place(
-                    Label(
+                    FoText.Wrapped(
                         panel,
                         WelcomeText.IndexBack(IndexListing.RestoredShares),
                         0.75f,
@@ -183,7 +187,7 @@ namespace FinanceOverhaul
                 );
             }
 
-            y = Place(Label(panel, WelcomeText.Footer, 0.6875f, Muted, inner), y, 0f);
+            y = Place(FoText.Wrapped(panel, WelcomeText.Footer, 0.6875f, Muted, inner), y, 0f);
             panel.height = y + 16f;
             FoWindow.CenterOnScreen(panel);
             panel.BringToFront();
@@ -213,7 +217,7 @@ namespace FinanceOverhaul
             b.relativePosition = new Vector3(12f, 10f);
             b.eventClick += (c, p) => Choose(main);
 
-            UILabel h = Label(card, help, 0.75f, Muted, inner - 24f);
+            UILabel h = FoText.Wrapped(card, help, 0.75f, Muted, inner - 24f);
             h.relativePosition = new Vector3(12f, 10f + buttonHeight + 6f);
             card.height = h.relativePosition.y + h.height + 10f;
             return y + card.height + 10f;
@@ -223,25 +227,6 @@ namespace FinanceOverhaul
         {
             l.relativePosition = new Vector3(Pad, y);
             return y + l.height + gapAfter;
-        }
-
-        private static UILabel Label(
-            UIComponent parent,
-            string text,
-            float scale,
-            Color32 colour,
-            float width
-        )
-        {
-            UILabel l = parent.AddUIComponent<UILabel>();
-            l.textScale = scale;
-            l.textColor = colour;
-            l.wordWrap = true;
-            l.autoSize = false;
-            l.autoHeight = true;
-            l.width = width;
-            l.text = text;
-            return l;
         }
     }
 }

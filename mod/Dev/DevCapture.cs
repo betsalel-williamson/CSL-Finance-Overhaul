@@ -230,7 +230,6 @@ namespace FinanceOverhaul
             return -1;
         }
 
-        /// <summary>Dev: logs a UI subtree (name, type, position, size, visibility).</summary>
         /// <summary>How a control is drawn: tint, sprites, text colour and size.</summary>
         private static string Look(ColossalFramework.UI.UIComponent c)
         {
@@ -341,6 +340,7 @@ namespace FinanceOverhaul
             return s;
         }
 
+        /// <summary>Dev: logs a UI subtree (name, type, position, size, visibility).</summary>
         internal static void DumpTree(ColossalFramework.UI.UIComponent c, int depth)
         {
             if (c == null || depth > 9)

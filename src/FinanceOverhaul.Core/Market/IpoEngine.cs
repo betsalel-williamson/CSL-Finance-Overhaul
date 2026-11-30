@@ -298,9 +298,6 @@ namespace FinanceOverhaul.Core
     /// </summary>
     public static class IpoEngine
     {
-        /// <summary>Days the city can buy at the offering price by default (<see cref="IpoRules.OfferDays"/>).</summary>
-        public const int OfferDays = 7;
-
         /// <summary>The game's highest Stock Exchange level (callers that do not read it pass this).</summary>
         public const int MaxExchangeLevel = 5;
 

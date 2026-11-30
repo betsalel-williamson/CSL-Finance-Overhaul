@@ -6,11 +6,11 @@ using UnityEngine; // GameObject
 namespace FinanceOverhaul
 {
     /// <summary>
-    /// Live ticker: scrolling LED boards (three dot-matrix rows fed from
-    /// <see cref="TickerFeed.Current"/>) on the front facade of every Stock
-    /// Exchange, in place of the hidden vanilla boards. Visual only, save-neutral,
-    /// hot-reload safe (single root found by name and replaced; destroyed with its
-    /// textures and materials on unload / disable).
+    /// The mod's one root object: it holds every surface's per-frame component (the LED boards
+    /// on each Stock Exchange, fed from <see cref="TickerFeed.Current"/>, the Investments list
+    /// and cards, the dialogs, the Stock Monitor). Hot-reload safe: a single root found by name
+    /// and replaced, destroyed with its textures and materials on unload or disable. Named for
+    /// the boards it began with.
     /// </summary>
     public static class TickerBoards
     {

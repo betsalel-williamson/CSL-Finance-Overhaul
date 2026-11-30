@@ -5,6 +5,7 @@
 name options window: the wheel over a slider scrolls the page until the slider is clicked
 local-ipos on
 ipo-options-keep
+ipo-option-type ipo.dailySwingPercent 2
 options-window open
 options-window top
 options-window remember

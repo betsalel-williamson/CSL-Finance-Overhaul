@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST) in a test save.
 name a trailing stop follows a new high, never moves down, then sells once the price falls to the raised stop
+set-flag all on
 set-price TST 100
 run-days 1
 remember TST

@@ -421,7 +421,7 @@ namespace FinanceOverhaul
                             .Info.m_investmentAI.CalculateChangeRate(
                                 (byte)id,
                                 ref buffer[id],
-                                TickerFeed.PanelChangeRateWindow
+                                MarketQuotes.PanelChangeRateWindow
                             )
                     )
                 );
@@ -444,7 +444,7 @@ namespace FinanceOverhaul
             }
         }
 
-        /// <summary>Per frame (Stock Monitor host): hover on whichever share chart is under the mouse.</summary>
+        /// <summary>Per frame (from InvestmentsWheel): hover on whichever share chart is under the mouse.</summary>
         public static void UpdateHover()
         {
             if (Views.Count == 0)

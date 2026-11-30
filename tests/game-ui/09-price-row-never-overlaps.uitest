@@ -1,4 +1,5 @@
 name the Price label and value never overlap, whatever the path
+set-flag all on
 show-sell IDX
 close-dialog
 show-buy HS

@@ -1,4 +1,5 @@
 name the Sell dialog offers Sell now / Stop-loss and stays vanilla until Stop-loss is picked
+set-flag all on
 show-buy Oil
 click FinanceOverhaulOrderTab-Limit
 close-dialog

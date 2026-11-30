@@ -180,7 +180,7 @@ namespace FinanceOverhaul
                 float rate = ai.CalculateChangeRate(
                     id,
                     ref buffer[id],
-                    TickerFeed.PanelChangeRateWindow
+                    MarketQuotes.PanelChangeRateWindow
                 );
                 changeLabel.text = StockDetail.ChangeHeader(price, rate);
                 changeLabel.textColor = FoTheme.Change(StockMonitor.ChangeColour(rate));

@@ -92,11 +92,11 @@ namespace FinanceOverhaul
             }
 
             float textWidth = width - 6f - 2f * textLeft;
-            UILabel head = Wrapped(top, headline, 2f, FoTheme.TextPrimary, textWidth);
+            UILabel head = FoText.Wrapped(top, headline, 2f, FoTheme.TextPrimary, textWidth);
             head.name = name + "Headline";
             head.textAlignment = UIHorizontalAlignment.Center;
             head.relativePosition = new Vector3(textLeft, 12f);
-            UILabel sub = Wrapped(top, subtitle, 1.125f, FoTheme.TextPrimary, textWidth);
+            UILabel sub = FoText.Wrapped(top, subtitle, 1.125f, FoTheme.TextPrimary, textWidth);
             sub.name = name + "Subtitle";
             sub.textAlignment = UIHorizontalAlignment.Center;
             sub.relativePosition = new Vector3(textLeft, 12f + head.height + 2f);
@@ -141,7 +141,7 @@ namespace FinanceOverhaul
             float gapAfter
         )
         {
-            UILabel l = Wrapped(Panel, text, scale, colour, w);
+            UILabel l = FoText.Wrapped(Panel, text, scale, colour, w);
             l.name = name;
             l.relativePosition = new Vector3(x, Y);
             Y += l.height + gapAfter;
@@ -157,7 +157,7 @@ namespace FinanceOverhaul
             card.color = FoTheme.PanelAlt;
             card.width = Inner;
             card.relativePosition = new Vector3(Pad, Y);
-            UILabel l = Wrapped(card, text, 0.875f, colour, Inner - 24f);
+            UILabel l = FoText.Wrapped(card, text, 0.875f, colour, Inner - 24f);
             l.name = name + "Text";
             l.relativePosition = new Vector3(12f, 10f);
             card.height = l.relativePosition.y + l.height + 10f;
@@ -219,25 +219,6 @@ namespace FinanceOverhaul
             body.size = new Vector2(width - 6f, Panel.height - bannerHeight - 6f);
             FoWindow.CenterOnScreen(Panel);
             Panel.BringToFront();
-        }
-
-        private static UILabel Wrapped(
-            UIComponent parent,
-            string text,
-            float scale,
-            Color32 colour,
-            float w
-        )
-        {
-            UILabel l = parent.AddUIComponent<UILabel>();
-            l.textScale = scale;
-            l.textColor = colour;
-            l.wordWrap = true;
-            l.autoSize = false;
-            l.autoHeight = true;
-            l.width = w;
-            l.text = text;
-            return l;
         }
     }
 }

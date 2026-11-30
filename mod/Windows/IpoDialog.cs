@@ -321,12 +321,24 @@ namespace FinanceOverhaul
             // banner grows with it.
             float textLeft = 22f + 64f + 10f;
             float textWidth = Width - 6f - 2f * textLeft;
-            UILabel congrats = Label(banner, IpoDialogText.Congratulations, 2f, White, textWidth);
+            UILabel congrats = FoText.Wrapped(
+                banner,
+                IpoDialogText.Congratulations,
+                2f,
+                White,
+                textWidth
+            );
             congrats.name = PanelName + "Congrats";
             congrats.textAlignment = UIHorizontalAlignment.Center;
             congrats.relativePosition = new Vector3(textLeft, 12f);
             // The company's name, once: here.
-            UILabel title = Label(banner, IpoDialogText.Title(company), 1.125f, White, textWidth);
+            UILabel title = FoText.Wrapped(
+                banner,
+                IpoDialogText.Title(company),
+                1.125f,
+                White,
+                textWidth
+            );
             title.name = PanelName + "Title";
             title.textAlignment = UIHorizontalAlignment.Center;
             title.relativePosition = new Vector3(textLeft, 12f + congrats.height + 2f);
@@ -371,7 +383,7 @@ namespace FinanceOverhaul
                 cross,
                 district;
             CompanyHome.Address(company.Home, out street, out cross, out district);
-            UILabel where = Label(
+            UILabel where = FoText.Wrapped(
                 card,
                 IpoDialogText.Where(company, street, cross, district),
                 0.875f,
@@ -383,7 +395,13 @@ namespace FinanceOverhaul
             card.height = where.relativePosition.y + where.height + 10f;
             y += card.height + 12f;
 
-            UILabel lead = Label(panel, IpoDialogText.LeadFor(company), 0.875f, White, inner);
+            UILabel lead = FoText.Wrapped(
+                panel,
+                IpoDialogText.LeadFor(company),
+                0.875f,
+                White,
+                inner
+            );
             lead.name = PanelName + NameLead;
             y = Place(lead, y, 8f);
             DateTime now = SimulationManager.instance.m_currentGameTime;
@@ -412,7 +430,7 @@ namespace FinanceOverhaul
             );
             y += 4f;
             y = Place(
-                Label(panel, IpoDialogText.SmallPrintFor(company), 0.6875f, Muted, inner),
+                FoText.Wrapped(panel, IpoDialogText.SmallPrintFor(company), 0.6875f, Muted, inner),
                 y,
                 12f
             );
@@ -472,9 +490,9 @@ namespace FinanceOverhaul
 
         private float Row(float y, string label, string value, Color32 colour, string name)
         {
-            UILabel l = Label(panel, label, 0.8125f, Body, 150f);
+            UILabel l = FoText.Wrapped(panel, label, 0.8125f, Body, 150f);
             l.relativePosition = new Vector3(Pad, y);
-            UILabel v = Label(panel, value, 0.8125f, colour, Width - 2 * Pad - 160f);
+            UILabel v = FoText.Wrapped(panel, value, 0.8125f, colour, Width - 2 * Pad - 160f);
             v.name = PanelName + name;
             v.relativePosition = new Vector3(Pad + 160f, y);
             return y + Mathf.Max(l.height, v.height) + 6f;
@@ -506,25 +524,6 @@ namespace FinanceOverhaul
         private static string Date(DateTime day)
         {
             return day.ToString("dd/MM/yyyy");
-        }
-
-        private static UILabel Label(
-            UIComponent parent,
-            string text,
-            float scale,
-            Color32 colour,
-            float width
-        )
-        {
-            UILabel l = parent.AddUIComponent<UILabel>();
-            l.textScale = scale;
-            l.textColor = colour;
-            l.wordWrap = true;
-            l.autoSize = false;
-            l.autoHeight = true;
-            l.width = width;
-            l.text = text;
-            return l;
         }
     }
 }

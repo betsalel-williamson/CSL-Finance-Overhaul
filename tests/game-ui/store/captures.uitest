@@ -2,6 +2,7 @@
 # 30 days, the heatmap, and Oil's Chirps tab with two order-fill chirps in the notices' own wording
 # (taken out at the end). Uses Oil, so it sits outside the regular run: pass it by path.
 name store captures: the Investments tab, the heatmap, and an Invest dialog's Chirps tab (uses Oil)
+set-flag all on
 monitor remember
 monitor close
 close-economy

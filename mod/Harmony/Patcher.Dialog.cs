@@ -39,7 +39,7 @@ namespace FinanceOverhaul
             );
             applied += TryPatch(
                 harmony,
-                AccessTools.Method(typeof(BuySellInvestmentPanel), "SetSliderValue"),
+                GameInternals.BuySell.SetSliderValue,
                 null,
                 nameof(ShareFieldSetSliderValuePostfix)
             );
@@ -69,7 +69,7 @@ namespace FinanceOverhaul
             );
             applied += TryPatch(
                 harmony,
-                AccessTools.Method(typeof(BuySellInvestmentPanel), "UpdatePriceNumbers"),
+                GameInternals.BuySell.UpdatePriceNumbers,
                 null,
                 nameof(OrderTicketPricePostfix)
             );

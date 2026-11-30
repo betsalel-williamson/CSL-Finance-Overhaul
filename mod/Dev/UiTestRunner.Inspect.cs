@@ -7,7 +7,7 @@ using System.IO; // Path
 //   UIView
 using ColossalFramework.UI;
 using FinanceOverhaul.Core; // DuplicateCopies
-using UnityEngine; // Application, GameObject, Resources, Vector2, Vector3, WaitForSeconds
+using UnityEngine; // Application, GameObject, Resources, WaitForSeconds
 
 // Game classes used without a using (global namespace, Assembly-CSharp): BuySellInvestmentPanel,
 //   ConfirmPanel, EconomyManager, EconomyPanel, EffectInfo, Investment, InvestmentInfo
@@ -355,102 +355,6 @@ namespace FinanceOverhaul
                             + Rgba(FoTheme.GameValue);
                     }
 
-                    break;
-                }
-                case "who-covers":
-                {
-                    // Lists visible, mouse-interactive components whose box covers the
-                    // control's centre (excluding the control's own ancestors).
-                    UIComponent target = FindControl(a);
-                    if (target == null)
-                    {
-                        r.Error = "no visible control " + a;
-                        break;
-                    }
-
-                    Vector3 tp = target.absolutePosition;
-                    Vector2 centre = new Vector2(
-                        tp.x + target.width / 2f,
-                        tp.y + target.height / 2f
-                    );
-                    var hits = new System.Text.StringBuilder();
-                    foreach (UIComponent c in UnityEngine.Object.FindObjectsOfType<UIComponent>())
-                    {
-                        if (c == target || !IsShown(c) || !c.isInteractive || IsAncestor(c, target))
-                        {
-                            continue;
-                        }
-
-                        Vector3 p = c.absolutePosition;
-                        if (
-                            centre.x >= p.x
-                            && centre.x <= p.x + c.width
-                            && centre.y >= p.y
-                            && centre.y <= p.y + c.height
-                        )
-                        {
-                            hits.Append(c.name)
-                                .Append(" <")
-                                .Append(c.GetType().Name)
-                                .Append("> parent=")
-                                .Append(c.parent == null ? "-" : c.parent.name)
-                                .Append(" z=")
-                                .Append(c.zOrder)
-                                .Append(" depth=")
-                                .Append(c.renderOrder)
-                                .Append(" box=")
-                                .Append(p)
-                                .Append(" ")
-                                .Append(c.size)
-                                .Append("; ");
-                        }
-                    }
-
-                    ModLog.Info(
-                        "uitest: who-covers "
-                            + a
-                            + " (renderOrder "
-                            + target.renderOrder
-                            + " at "
-                            + centre
-                            + "): "
-                            + (hits.Length == 0 ? "nothing" : hits.ToString())
-                    );
-                    break;
-                }
-                case "log-history":
-                {
-                    int id = Find(a);
-                    if (id < 0)
-                    {
-                        r.Error = "no investment " + a;
-                        break;
-                    }
-
-                    Investment inv = EconomyManager.instance.m_investments.m_buffer[id];
-                    var q = inv.allValues;
-                    var sb = new System.Text.StringBuilder();
-                    for (int k = 0; q != null && k < q.Count && k < 10; k++)
-                    {
-                        sb.Append(q.GetFromTop(k).ToString("0.##")).Append(' ');
-                    }
-
-                    var graph = new float[Investment.kPastValueCount];
-                    inv.FillGraphValues(graph);
-                    ModLog.Info(
-                        "uitest: "
-                            + a
-                            + " value="
-                            + inv.value
-                            + " newest-first: "
-                            + sb
-                            + "| graph last 3: "
-                            + graph[graph.Length - 3].ToString("0.##")
-                            + " "
-                            + graph[graph.Length - 2].ToString("0.##")
-                            + " "
-                            + graph[graph.Length - 1].ToString("0.##")
-                    );
                     break;
                 }
                 case "dump-library":

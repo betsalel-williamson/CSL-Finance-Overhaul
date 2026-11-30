@@ -4,7 +4,10 @@ using HarmonyLib; // Harmony
 
 namespace FinanceOverhaul
 {
-    /// <summary>Hooks on the game's keyboard shortcuts: Esc closes the Stock Monitor.</summary>
+    /// <summary>
+    /// Hooks on the game's input: Esc closes the mod's open window or dialog (the Stock Monitor, the
+    /// IPO and Headquarters dialogs), and the wheel over an unclicked Options slider scrolls the page.
+    /// </summary>
     public static partial class Patcher
     {
         private static int ApplyKeyPatches(Harmony harmony)

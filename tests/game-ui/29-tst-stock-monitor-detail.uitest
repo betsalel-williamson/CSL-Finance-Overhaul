@@ -1,5 +1,6 @@
 # Needs the dev test stock (TST). UI only: no days advanced, no trades.
 name clicking a Stock Monitor row opens the Invest dialog with the stock's chart, 7D/30D tabs and stats
+share-charts on
 monitor remember
 monitor close
 click FinanceOverhaulStockMonitorButton

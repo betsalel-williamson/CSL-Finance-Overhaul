@@ -1,4 +1,5 @@
 name a limit at or above the price fills on the next daily price
+set-flag all on
 remember Oil
 show-buy Oil
 click FinanceOverhaulOrderTab-Limit

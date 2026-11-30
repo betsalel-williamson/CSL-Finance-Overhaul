@@ -7,6 +7,26 @@ namespace FinanceOverhaul
     /// <summary>Labels as the mod's windows draw them, and the text treatments they share.</summary>
     internal static class FoText
     {
+        /// <summary>A label that wraps its text to a width and grows to fit it (dialog text).</summary>
+        public static UILabel Wrapped(
+            UIComponent parent,
+            string text,
+            float scale,
+            Color32 colour,
+            float width
+        )
+        {
+            UILabel l = parent.AddUIComponent<UILabel>();
+            l.textScale = scale;
+            l.textColor = colour;
+            l.wordWrap = true;
+            l.autoSize = false;
+            l.autoHeight = true;
+            l.width = width;
+            l.text = text;
+            return l;
+        }
+
         /// <summary>A label with the soft drop shadow that keeps text readable over the city.</summary>
         public static UILabel Label(
             UIComponent parent,

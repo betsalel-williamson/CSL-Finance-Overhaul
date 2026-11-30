@@ -170,18 +170,12 @@ namespace FinanceOverhaul
                 "m_cashAmount"
             );
 
-            /// <summary>The factor the game applies to a business's income when it books the city's tax.</summary>
-            public static readonly FieldInfo TaxMultiplier = AccessTools.Field(
-                typeof(EconomyManager),
-                "m_taxMultiplier"
-            );
             public static readonly MethodInfo InvestmentsUpdated = AccessTools.Method(
                 typeof(EconomyManager),
                 "InvestmentsUpdated"
             );
         }
 
-        /// <summary>The game's UI toolkit (ColossalFramework.UI).</summary>
         /// <summary>The Chirper (ChirpPanel).</summary>
         internal static class Chirper
         {
@@ -198,6 +192,7 @@ namespace FinanceOverhaul
             );
         }
 
+        /// <summary>The game's UI toolkit (ColossalFramework.UI).</summary>
         internal static class Ui
         {
             /// <summary>A slider's own wheel handling (it moves the value and keeps the event).</summary>

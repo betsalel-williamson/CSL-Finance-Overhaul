@@ -112,7 +112,6 @@ namespace FinanceOverhaul
         public static void Reapply()
         {
             UnpatchAll();
-            patched = false;
             PatchAll();
         }
 
@@ -148,7 +147,7 @@ namespace FinanceOverhaul
         {
             if (target == null)
             {
-                ModLog.Warn("index: patch target missing for " + (prefixName ?? postfixName));
+                ModLog.Warn("harmony: patch target missing for " + (prefixName ?? postfixName));
                 return 0;
             }
 
@@ -175,7 +174,7 @@ namespace FinanceOverhaul
             }
             catch (Exception ex)
             {
-                ModLog.Warn("index: skip patch " + target.Name + ": " + ex.Message);
+                ModLog.Warn("harmony: skip patch " + target.Name + ": " + ex.Message);
                 return 0;
             }
         }

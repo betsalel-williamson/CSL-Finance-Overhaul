@@ -4,6 +4,7 @@
 # Sell). The game's rows stay; with the company gone the panel is the game's own again.
 # Everything listed is removed in cleanup; the 250 shares cost the test company's offering price.
 name local ipos: the headquarters' building panel shows the listing, offering then trading
+set-flag all on
 local-ipos on
 ipo-healthy-days 1
 ipo-scan
@@ -64,7 +65,7 @@ click FinanceOverhaulOrderViewHome
 wait 1.5
 expect-hidden FinanceOverhaulOrderViewHome
 expect-hidden EconomyPanel
-expect-log company home: showing headquarters building
+expect-log company home: showing building
 expect-building-panel
 # all the city may hold: Buy is greyed out, and a dialog opened on Buy turns to Sell (an empty
 # share range would leave the game's slider thumb taking every click in the dialog)
