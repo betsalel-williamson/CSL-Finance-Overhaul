@@ -20,6 +20,9 @@ npm run test:game              # game UI scenarios (running game, --dev build)
 
 ### Game UI scenarios
 
+How the framework works, and how to use it in another mod:
+[Game UI test framework](./game-ui-test-framework.md).
+
 Most scenarios are built from a few core steps: `name` (the scenario's title), `wait SECONDS`,
 `capture NAME`, `click CONTROL`, `remember`, `expect-hidden CONTROL`, `expect-text-is CONTROL TEXT`,
 `expect-no-overlap`, `expect-in-view`, `scroll-into-view`, `scroll-bottom`, `show-economy [loans]` /

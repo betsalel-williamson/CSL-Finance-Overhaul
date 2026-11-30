@@ -6,6 +6,7 @@ Contributor contracts — layout, local install, live reload, and validation.
 - [Repository layout](./repository-layout.md)
 - [Trunk-based development](./trunk-based.md)
 - [Testing](./testing.md)
+- [Game UI test framework](./game-ui-test-framework.md)
 - [Local game loop](./local-game-loop.md)
 - [Game code notes](./game-code-notes.md)
 - [Release process](./release-process.md)

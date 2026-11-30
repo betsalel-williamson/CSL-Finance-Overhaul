@@ -42,6 +42,10 @@ game requires a local clone** on a machine with the game installed — see
 Live reload: rebuild with `--dev` so `AssemblyVersion` changes — see
 [Live reload](docs/developer/live-reload.md).
 
+Automated UI tests: scenarios that click, type and check the mod's real UI inside the running game
+(no OS permissions needed). How it works, and how to add it to your own mod:
+[Game UI test framework](docs/developer/game-ui-test-framework.md).
+
 ## Docs
 
 Sharded docs via [Merlon Docs](https://github.com/Merlon-Docs/merlon):
