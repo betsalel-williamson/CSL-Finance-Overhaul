@@ -17,6 +17,12 @@ export default defineConfig({
           href: "https://github.com/betsalel-williamson/CSL-Finance-Overhaul",
         },
       ],
+      // The install button in the header: beside the social icons on wide screens, beside search
+      // on narrow ones (src/components/InstallButton.astro).
+      components: {
+        Header: "./src/components/Header.astro",
+        SocialIcons: "./src/components/SocialIcons.astro",
+      },
       sidebar: [
         { label: "Welcome", link: "/" },
         {
