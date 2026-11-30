@@ -53,6 +53,12 @@ namespace FinanceOverhaul
             );
             applied += TryPatch(
                 harmony,
+                AccessTools.Method(typeof(InvestmentAI), "GetLocalizedRequirementText"),
+                nameof(CompanyRequirementTextPrefix),
+                null
+            );
+            applied += TryPatch(
+                harmony,
                 AccessTools.Method(typeof(InvestmentAI), "SetSpriteName"),
                 nameof(CoinIconPrefix),
                 nameof(CoinIconPostfix)
@@ -204,6 +210,38 @@ namespace FinanceOverhaul
 
             __result = CityIndexBasket.IndexName;
             return false;
+        }
+
+        /// <summary>
+        /// The mod's own stocks (local companies, the Index, the dev test and stress stocks)
+        /// have no unlock requirement, so no text for one. The game would look one up under
+        /// the stock type's name, find none, and write an error to its log for each of them.
+        /// </summary>
+        private static bool CompanyRequirementTextPrefix(
+            InvestmentAI __instance,
+            ref string __result
+        )
+        {
+            try
+            {
+                int companyId;
+                if (
+                    CompanyListing.IsCompany(__instance, out companyId)
+                    || IndexListing.IsIndex(__instance)
+                    || TestStockListing.IsTest(__instance)
+                    || StressStocks.IsStress(__instance)
+                )
+                {
+                    __result = string.Empty;
+                    return false;
+                }
+            }
+            catch
+            {
+                // fail soft: the game's own lookup runs
+            }
+
+            return true;
         }
 
         private static bool IndexLocalizedDescriptionPrefix(
