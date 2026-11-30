@@ -2,7 +2,7 @@
 
 ## Value
 
-Mayors set a buy price once and keep building, like a limit order at Schwab or E*Trade, instead of
+Players set a buy price once and keep building, like a limit order at Schwab or E*Trade, instead of
 watching the Investments panel for a dip. Step 1 is the **limit buy**; step 2 the **stop-loss**;
 step 3 the **take-profit**; step 4 the **trailing stop**.
 

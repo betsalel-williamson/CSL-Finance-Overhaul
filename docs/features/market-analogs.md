@@ -62,7 +62,7 @@ to simulation signals, not RNG-only casinos.
 Later expansion (noted 2026-11-14, not scheduled):
 
 - **Local IPOs** — make it more likely that a company grown in the city (a large office, industry or
-  commercial employer) lists on the exchange, so the board reflects what the mayor built.
+  commercial employer) lists on the exchange, so the board reflects what the player built.
 - **Dividend shares** — listings that pay a periodic dividend (vanilla shares only pay on sale),
   which also makes dividend reinvestment a real automated order type.
 - **Other exchanges** — neighbor-city or regional boards alongside the local Stock Exchange.
@@ -71,7 +71,7 @@ Later expansion (noted 2026-11-14, not scheduled):
 
 ## Automated order types
 
-Limit, stop-loss, trailing stop, dollar-cost averaging, and dividend reinvestment so mayors set
+Limit, stop-loss, trailing stop, dollar-cost averaging, and dividend reinvestment so players set
 rules once and keep building. Notifications fire when an order fills.
 
 ## Performance note

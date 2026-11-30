@@ -50,6 +50,9 @@ the mod call it.
 
 ## Wording
 
+Whoever plays is a **player** ("players"), never a mayor, in every text: the game, the guide, the
+Workshop page, docs and comments.
+
 Text the player reads comes from the string table, never a literal in UI code: add an id and its
 English text to `src/FinanceOverhaul.Core/Text/EnglishStrings.cs` and read it with `Strings.Get`,
 `Strings.Format` (placeholders) or `Strings.Plural` (counts). One entry per whole sentence, with

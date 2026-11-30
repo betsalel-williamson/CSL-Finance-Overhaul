@@ -2,8 +2,8 @@
 
 ## Value
 
-A floating, see-through window that watches every listed stock while the mayor keeps building — like
-a phone stocks app, styled like the City Vitals window players already know.
+A floating, see-through window that watches every listed stock while the player keeps building —
+like a phone stocks app, styled like the City Vitals window players already know.
 
 ## List window (shipped)
 

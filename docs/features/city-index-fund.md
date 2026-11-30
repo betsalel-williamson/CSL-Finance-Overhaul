@@ -6,7 +6,7 @@
 
 ## Value
 
-Mayors can buy and hold a single **Index** stock that tracks all listed Financial Districts sector
+Players can buy and hold a single **Index** stock that tracks all listed Financial Districts sector
 stocks together — like a Vanguard-style total-market fund — instead of micromanaging thirteen
 volatile names.
 

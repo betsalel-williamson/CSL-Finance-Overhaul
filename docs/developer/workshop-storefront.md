@@ -114,7 +114,7 @@ Player guide (everything, with pictures): https://betsalel-williamson.github.io/
 Community discussion (Discord): https://discord.com/channels/1024242828114673724/1571077936797192243
 Source and issues: https://github.com/betsalel-williamson/CSL-Finance-Overhaul
 
-Enjoying Finance Overhaul? Please rate it, add it to your favorites and leave a comment: it helps other mayors find it, and every comment is read.
+Enjoying Finance Overhaul? Please rate it, add it to your favorites and leave a comment: it helps other players find it, and every comment is read.
 ```
 
 ## Images (0.2.0)

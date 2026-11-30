@@ -48,5 +48,5 @@ The full list is in the
 
 Please **rate it**, **add it to your favorites** and **leave a comment** on the
 [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3840721874): it helps other
-mayors find it, and every comment is read. Ideas and problems are welcome on
+players find it, and every comment is read. Ideas and problems are welcome on
 [Discord](https://discord.com/channels/1024242828114673724/1571077936797192243).
