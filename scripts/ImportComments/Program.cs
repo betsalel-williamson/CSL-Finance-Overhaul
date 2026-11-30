@@ -131,7 +131,16 @@ internal static class Program
             return false;
         }
 
-        foreach (SyntaxTree tree in trees.Where(t => !IsUnder(t.FilePath, objDir) && !t.FilePath.Contains("/obj/")))
+        // Only the project's own sources: a package can add a file of its own to the compile
+        // (the test SDK's Program.cs, from the NuGet cache), and that is not ours to judge or
+        // rewrite.
+        foreach (
+            SyntaxTree tree in trees.Where(t =>
+                !IsUnder(t.FilePath, objDir)
+                && !t.FilePath.Contains("/obj/")
+                && !t.FilePath.Contains("/.nuget/")
+            )
+        )
         {
             string before = File.ReadAllText(tree.FilePath);
             int dropped;
