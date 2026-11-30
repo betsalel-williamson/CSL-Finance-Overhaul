@@ -25,9 +25,13 @@ more. Tick **Show every Local IPOs value** to see and change each value:
 
 Every value [Local IPOs](./local-ipos.md) uses is an option, in four groups: **when companies list**
 (Stock Exchange level, squares of a kind, listings per map tile, the most at once and in a year),
-**which businesses can list** (healthy days, size, land value, industry area level, factory
-production), **prices** (offering window, price from earnings, first-day jump) and **buy-outs and
+**which businesses can list** (healthy days, size, land value, industry area level\*, factory
+production\*), **prices** (offering window, price from earnings, first-day jump) and **buy-outs and
 closing**. Each row has a slider and a box to type the value.
+
+\* Industry areas and unique factories come with the Industries DLC, which is optional: the mod
+works with and without it, and these two values do nothing in a city that has neither. See
+[Local IPOs](./local-ipos.md#with-and-without-the-industries-dlc).
 
 Each group also has its own Less likely, Defaults and More likely buttons. A change applies from the
 next game day.

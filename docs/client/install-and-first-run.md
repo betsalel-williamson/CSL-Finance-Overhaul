@@ -9,6 +9,10 @@
 3. [Finance Overhaul on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3840721874):
    subscribe, then enable it in Content Manager → Mods.
 
+No other DLC is needed. Industries is optional: with it, industry areas and unique factories can go
+public too; without it everything else works the same
+([Local IPOs](./local-ipos.md#with-and-without-the-industries-dlc)).
+
 ## First run
 
 1. Load a city. You need a Stock Exchange to trade, as in the base game.
