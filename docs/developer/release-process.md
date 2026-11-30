@@ -48,11 +48,21 @@ downloadable build.
 scripts/package-release.sh            # release build, zipped to dist/FinanceOverhaul-<version>.zip
 git tag -a v<version> -m "Finance Overhaul <version>" && git push origin v<version>
 gh release create v<version> dist/FinanceOverhaul-<version>.zip \
-  --title "Finance Overhaul <version>" --notes-file <notes from CHANGELOG.md>
+  --title "Finance Overhaul <version>" --notes-file <RELEASE-NOTES.md from the zip>
 ```
 
-The zip holds one `FinanceOverhaul/` folder: `FinanceOverhaul.dll`, `FinanceOverhaul.Core.dll`,
-`CitiesHarmony.API.dll` and `PreviewImage.png`. 0.1.0:
+The zip holds everything the Workshop update needs:
+
+| Path               | Contents                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FinanceOverhaul/` | The mod: `FinanceOverhaul.dll`, `FinanceOverhaul.Core.dll`, `CitiesHarmony.API.dll`, `PreviewImage.png` (what goes into the staging `Content/`) |
+| `Steam/`           | `PreviewImage.png`, the six [Workshop images](./workshop-storefront.md#images-020) in upload order, and the storefront text as `.txt` files     |
+| `Guide/`           | The player guide (`docs/client`) as Markdown with its pictures                                                                                  |
+| `RELEASE-NOTES.md` | This version's `CHANGELOG.md` section, also the GitHub release notes                                                                            |
+
+`scripts/release-texts.mjs` writes the `.txt` files from
+[Workshop storefront](./workshop-storefront.md) and fails if the version's change note, announcement
+or long description is missing. 0.1.0 shipped the mod folder only:
 [v0.1.0](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/releases/tag/v0.1.0).
 
 ## 2. Install the release build locally

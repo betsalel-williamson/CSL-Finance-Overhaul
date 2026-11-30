@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
-# Build the release (non-dev) mod and zip it for a GitHub Release.
+# Build the release (non-dev) mod and zip it for a GitHub Release, with everything the Steam
+# Workshop update needs:
+#   FinanceOverhaul/   the mod (what goes into the Workshop item's Content/ folder)
+#   Steam/             preview, the six Workshop images in upload order, and the paste-ready text
+#                      (title, descriptions, change note, announcement, tags)
+#   Guide/             the player guide (docs/client) as Markdown, with its pictures
+#   RELEASE-NOTES.md   this version's CHANGELOG.md section (also the GitHub release notes)
 # Usage: scripts/package-release.sh            -> dist/FinanceOverhaul-<package.json version>.zip
 # Then:  gh release create v<version> dist/FinanceOverhaul-<version>.zip --notes-file <notes>
 set -euo pipefail
@@ -19,8 +25,15 @@ for f in FinanceOverhaul.dll FinanceOverhaul.Core.dll CitiesHarmony.API.dll; do
 done
 cp "$ROOT/mod/PreviewImage.png" "$STAGE/FinanceOverhaul/"
 
+node "$ROOT/scripts/release-texts.mjs" "$VERSION" "$STAGE"
+mkdir -p "$STAGE/Steam/images" "$STAGE/Guide"
+cp "$ROOT/mod/PreviewImage.png" "$STAGE/Steam/"
+cp "$ROOT"/docs/developer/img/workshop/*.jpg "$STAGE/Steam/images/"
+cp "$ROOT"/docs/client/*.md "$STAGE/Guide/"
+cp -R "$ROOT/docs/client/img" "$STAGE/Guide/img"
+
 ZIP="$OUT/FinanceOverhaul-$VERSION.zip"
 rm -f "$ZIP"
-(cd "$STAGE" && zip -qr "$ZIP" FinanceOverhaul)
+(cd "$STAGE" && zip -qr "$ZIP" FinanceOverhaul Steam Guide RELEASE-NOTES.md)
 echo "Packaged $ZIP"
 unzip -l "$ZIP"
