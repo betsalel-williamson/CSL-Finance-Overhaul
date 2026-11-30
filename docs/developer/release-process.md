@@ -94,16 +94,26 @@ The first upload creates the Workshop item. After that, always **Update** the sa
 
 ## 4. Later releases: Update the same item
 
-Do **not** Share again: that creates a second item.
+Do **not** Share again: that creates a second item. **Share** shows only on a _local_ mod (a folder
+in `Addons/Mods`); **Update** shows only on the row of the Workshop item you are subscribed to. If
+the Finance Overhaul row offers Share, it is the local copy: stop, and move
+`Addons/Mods/FinanceOverhaul` out first. `scripts/package-release.sh` never installs into
+`Addons/Mods`, so after it the only copy is the one you put there. (0.2.0 was first Shared by
+mistake as a second item, 3848645191, then deleted.)
 
-1. Quit Cities. If the Workshop row has no **Update** button, add the Steam launch option
-   `--refreshWorkshop` (exact spelling) and relaunch.
-2. Keep `Addons/Mods/FinanceOverhaul` absent while updating; stay subscribed to the item.
-3. Steps 1 and 2 for the new version, then copy the four files into the staging folder that
-   **Update** opens (`WorkshopStagingArea/<id>/Content/`, with `PreviewImage.png` beside `Content/`,
-   not inside it), then move the local Mods folder aside again.
-4. Click **Update**, wait for "Committing changes", confirm the change note on Steam, remove
-   `--refreshWorkshop`.
+1. Step 1 (GitHub Release) for the new version. Skip step 2: it puts a local copy in `Addons/Mods`.
+2. Quit Cities. Move `Addons/Mods/FinanceOverhaul` out of the Mods folder (to
+   `FinanceOverhaul-backups/`) and stay subscribed to the item, so its Workshop copy is the only
+   one.
+3. Add the Steam launch option `--refreshWorkshop` (exact spelling) and start Cities. Content
+   Manager → Mods: the Finance Overhaul row must offer **Update** (the Workshop copy, item
+   `3840721874`). Click it; it creates `WorkshopStagingArea/3840721874/`.
+4. Replace everything in `WorkshopStagingArea/3840721874/Content/` with the zip's `FinanceOverhaul/`
+   folder (delete files the new version no longer ships, such as `FinanceOverhaul.Market.dll`), with
+   `PreviewImage.png` also beside `Content/`, not only inside it.
+5. In the dialog, paste `Steam/change-note.txt` and click **Update**; wait for "Committing changes".
+   On the Steam page (same ID, "Updated" today): paste `Steam/workshop-page-description.txt`, upload
+   `Steam/images/` in order, check Harmony is still a required item. Remove `--refreshWorkshop`.
 
 Patching `steamapps/workshop/content/…` only changes what this Mac loads; it never uploads.
 

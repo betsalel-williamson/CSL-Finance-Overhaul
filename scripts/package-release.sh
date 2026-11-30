@@ -16,7 +16,9 @@ OUT="$ROOT/dist"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-bash "$ROOT/scripts/install-mod-local.sh" >/dev/null # release build (no --dev), also installs locally
+# Release build (no --dev), deployed into a scratch Mods folder: a copy in the game's own Mods folder
+# shows as a local mod with Share, and Share publishes a second Workshop item instead of updating.
+CITIES_MODS="$STAGE/mods" bash "$ROOT/scripts/install-mod-local.sh" >/dev/null
 
 mkdir -p "$STAGE/FinanceOverhaul" "$OUT"
 for f in FinanceOverhaul.dll FinanceOverhaul.Core.dll CitiesHarmony.API.dll; do
