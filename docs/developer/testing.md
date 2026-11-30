@@ -107,275 +107,276 @@ scenario ends. Steps marked _dev_ are for investigating, not for scenarios that 
 
 #### Scenario and time
 
-| Step                              | What it does                                                                         | Scenario |
-| --------------------------------- | ------------------------------------------------------------------------------------ | -------- |
-| `name TEXT`                       | The scenario's title.                                                                | all      |
-| `wait SECONDS`                    | Waits real time (works while paused).                                                |          |
-| `run-days N`                      | Runs the simulation until the date moves N days, then pauses again if it was paused. | 05       |
-| `pause on\|off`                   | Pauses or resumes the simulation (a later scenario must resume).                     |          |
-| `expect-paused on\|off`           | The simulation is paused, or runs.                                                   |          |
-| `notices on\|off`                 | Lets this scenario's notices reach Chirper (muted by default).                       | 46       |
-| `set-flag ORDERKIND\|all on\|off` | An order type's Options flag, as its checkbox does. Put back.                        | 26       |
-| `share-charts on\|off`            | The share charts flag. Put back.                                                     | 29, 32   |
+| Step                              | What it does                                                                         | Scenario                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `name TEXT`                       | The scenario's title.                                                                | all                                                                                                                      |
+| `wait SECONDS`                    | Waits real time (works while paused).                                                |                                                                                                                          |
+| `run-days N`                      | Runs the simulation until the date moves N days, then pauses again if it was paused. | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)                                                                 |
+| `pause on\|off`                   | Pauses or resumes the simulation (a later scenario must resume).                     |                                                                                                                          |
+| `expect-paused on\|off`           | The simulation is paused, or runs.                                                   |                                                                                                                          |
+| `notices on\|off`                 | Lets this scenario's notices reach Chirper (muted by default).                       | [46](../../tests/game-ui/46-tst-fill-notice.uitest)                                                                      |
+| `set-flag ORDERKIND\|all on\|off` | An order type's Options flag, as its checkbox does. Put back.                        | [26](../../tests/game-ui/26-tst-order-flags.uitest)                                                                      |
+| `share-charts on\|off`            | The share charts flag. Put back.                                                     | [29](../../tests/game-ui/29-tst-stock-monitor-detail.uitest), [32](../../tests/game-ui/32-tst-share-chart-dialog.uitest) |
 
 #### Controls
 
-| Step                      | What it does                                                                                                                                       | Scenario |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `click CONTROL`           | `SimulateClick()` on the shown control.                                                                                                            | 01       |
-| `type CONTROL TEXT`       | Focuses the field, sets the text, unfocuses it (what typing and Tab leave).                                                                        | 05       |
-| `keys CONTROL TOKEN…`     | Real key presses through the field's own key handling, one a frame: a character, or `home` `end` `left` `right` `backspace` `delete`. Keeps focus. | 57, 58   |
-| `blur CONTROL`            | The field gives up focus (applies what was typed).                                                                                                 | 57       |
-| `expect-caret CONTROL N`  | The caret stands after N characters.                                                                                                               | 58       |
-| `set-text CONTROL TEXT`   | Sets a label's or button's text, as a stale label left by an older build would.                                                                    | 07, 08   |
-| `wheel CONTROL NOTCHES`   | The mouse wheel over a control as the game delivers it (to it, then up its parents); negative is down.                                             | 79, 89   |
-| `hover CONTROL FX FY`     | A simulated mouse at that fraction of the control; `hover off` returns to the real mouse.                                                          | 30       |
-| `game-escape`             | The game's own Esc handling, as the key runs it (also closes the Pause Menu).                                                                      | 60       |
-| `button-state NAME STATE` | _Dev:_ puts a button in `Normal`, `Hovered`, `Pressed`, `Focused` or `Disabled`, to capture its art.                                               |          |
+| Step                      | What it does                                                                                                                                       | Scenario                                                                                                            |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `click CONTROL`           | `SimulateClick()` on the shown control.                                                                                                            | [01](../../tests/game-ui/01-limit-ticket-ui.uitest)                                                                 |
+| `type CONTROL TEXT`       | Focuses the field, sets the text, unfocuses it (what typing and Tab leave).                                                                        | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)                                                            |
+| `keys CONTROL TOKEN…`     | Real key presses through the field's own key handling, one a frame: a character, or `home` `end` `left` `right` `backspace` `delete`. Keeps focus. | [57](../../tests/game-ui/57-bond-amount-typing.uitest), [58](../../tests/game-ui/58-price-box-typing.uitest)        |
+| `blur CONTROL`            | The field gives up focus (applies what was typed).                                                                                                 | [57](../../tests/game-ui/57-bond-amount-typing.uitest)                                                              |
+| `expect-caret CONTROL N`  | The caret stands after N characters.                                                                                                               | [58](../../tests/game-ui/58-price-box-typing.uitest)                                                                |
+| `set-text CONTROL TEXT`   | Sets a label's or button's text, as a stale label left by an older build would.                                                                    | [07](../../tests/game-ui/07-sell-label-repairs.uitest), [08](../../tests/game-ui/08-price-label-repairs.uitest)     |
+| `wheel CONTROL NOTCHES`   | The mouse wheel over a control as the game delivers it (to it, then up its parents); negative is down.                                             | [79](../../tests/game-ui/79-investments-list.uitest), [89](../../tests/game-ui/89-options-wheel-over-slider.uitest) |
+| `hover CONTROL FX FY`     | A simulated mouse at that fraction of the control; `hover off` returns to the real mouse.                                                          | [30](../../tests/game-ui/30-tst-stock-monitor-hover.uitest)                                                         |
+| `game-escape`             | The game's own Esc handling, as the key runs it (also closes the Pause Menu).                                                                      | [60](../../tests/game-ui/60-monitor-esc-closes.uitest)                                                              |
+| `button-state NAME STATE` | _Dev:_ puts a button in `Normal`, `Hovered`, `Pressed`, `Focused` or `Disabled`, to capture its art.                                               |                                                                                                                     |
 
 #### Checks
 
-| Step                               | Passes when                                                                                                                                                                    | Scenario |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| `expect-visible CONTROL`           | The control and every parent are shown.                                                                                                                                        |          |
-| `expect-hidden CONTROL`            | It is not shown.                                                                                                                                                               |          |
-| `expect-text CONTROL TEXT`         | Its text contains TEXT.                                                                                                                                                        |          |
-| `expect-text-is CONTROL TEXT`      | Its text is exactly TEXT.                                                                                                                                                      |          |
-| `expect-text-fits CONTROL`         | A label's text is no wider than the label, measured with the game's font.                                                                                                      |          |
-| `expect-opacity CONTROL on\|off`   | A fade or overlay is fully shown or hidden.                                                                                                                                    |          |
-| `expect-no-overflow [CONTROL]`     | Every visible part is inside the control (default: the Invest dialog) and none of our fixed-width labels cuts its text off. Inside a scrolling list only the width is checked. | 01       |
-| `expect-no-overlap A B`            | The two controls' boxes do not overlap.                                                                                                                                        | 09       |
-| `expect-in-view CONTROL CONTAINER` | CONTROL's box overlaps CONTAINER's (not scrolled out of a list).                                                                                                               |          |
-| `expect-prev-has CONTROL TEXT`     | The entry before CONTROL in its list has a label with TEXT.                                                                                                                    |          |
-| `expect-slider CONTROL [max]`      | The slider's thumb is drawn at its value (with `max`: the value is the maximum).                                                                                               | 38       |
-| `expect-log TEXT`                  | The mod log has TEXT since the scenario started.                                                                                                                               | 05       |
+| Step                               | Passes when                                                                                                                                                                    | Scenario                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| `expect-visible CONTROL`           | The control and every parent are shown.                                                                                                                                        |                                                              |
+| `expect-hidden CONTROL`            | It is not shown.                                                                                                                                                               |                                                              |
+| `expect-text CONTROL TEXT`         | Its text contains TEXT.                                                                                                                                                        |                                                              |
+| `expect-text-is CONTROL TEXT`      | Its text is exactly TEXT.                                                                                                                                                      |                                                              |
+| `expect-text-fits CONTROL`         | A label's text is no wider than the label, measured with the game's font.                                                                                                      |                                                              |
+| `expect-opacity CONTROL on\|off`   | A fade or overlay is fully shown or hidden.                                                                                                                                    |                                                              |
+| `expect-no-overflow [CONTROL]`     | Every visible part is inside the control (default: the Invest dialog) and none of our fixed-width labels cuts its text off. Inside a scrolling list only the width is checked. | [01](../../tests/game-ui/01-limit-ticket-ui.uitest)          |
+| `expect-no-overlap A B`            | The two controls' boxes do not overlap.                                                                                                                                        | [09](../../tests/game-ui/09-price-row-never-overlaps.uitest) |
+| `expect-in-view CONTROL CONTAINER` | CONTROL's box overlaps CONTAINER's (not scrolled out of a list).                                                                                                               |                                                              |
+| `expect-prev-has CONTROL TEXT`     | The entry before CONTROL in its list has a label with TEXT.                                                                                                                    |                                                              |
+| `expect-slider CONTROL [max]`      | The slider's thumb is drawn at its value (with `max`: the value is the maximum).                                                                                               | [38](../../tests/game-ui/38-sell-slider-thumb-at-max.uitest) |
+| `expect-log TEXT`                  | The mod log has TEXT since the scenario started.                                                                                                                               | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)     |
 
 #### Scrolling lists
 
-| Step                            | What it does                                                                        | Scenario |
-| ------------------------------- | ----------------------------------------------------------------------------------- | -------- |
-| `scroll-bottom LIST`            | Scrolls the list to its end.                                                        | 52       |
-| `scroll-into-view CONTROL`      | Scrolls the list above CONTROL until it shows, as a player would.                   |          |
-| `expect-at-bottom LIST`         | The list is long enough to scroll and sits at its end.                              | 52       |
-| `expect-scroll LIST top\|moved` | The list (or `FinanceOverhaulInvestmentsView`) is at its top, or has moved from it. | 79       |
-| `expect-fade LIST`              | A row at an edge fades only when there are more rows past that edge.                |          |
-| `expect-scroll-consistent LIST` | The rows sit where the list's scroll says, after a redraw.                          |          |
-| `expect-wheel-step LIST MIN`    | One wheel notch moves the list at least MIN pixels.                                 | 69       |
+| Step                            | What it does                                                                        | Scenario                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `scroll-bottom LIST`            | Scrolls the list to its end.                                                        | [52](../../tests/game-ui/52-portfolio-scroll-stays-at-bottom.uitest) |
+| `scroll-into-view CONTROL`      | Scrolls the list above CONTROL until it shows, as a player would.                   |                                                                      |
+| `expect-at-bottom LIST`         | The list is long enough to scroll and sits at its end.                              | [52](../../tests/game-ui/52-portfolio-scroll-stays-at-bottom.uitest) |
+| `expect-scroll LIST top\|moved` | The list (or `FinanceOverhaulInvestmentsView`) is at its top, or has moved from it. | [79](../../tests/game-ui/79-investments-list.uitest)                 |
+| `expect-fade LIST`              | A row at an edge fades only when there are more rows past that edge.                |                                                                      |
+| `expect-scroll-consistent LIST` | The rows sit where the list's scroll says, after a redraw.                          |                                                                      |
+| `expect-wheel-step LIST MIN`    | One wheel notch moves the list at least MIN pixels.                                 | [69](../../tests/game-ui/69-investments-wheel.uitest)                |
 
 #### Captures and recording
 
-| Step                                      | What it does                                                                                          | Scenario |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- |
-| `capture LABEL`                           | Saves the frame as `FinanceOverhaul-uitest-LABEL.png`.                                                |          |
-| `record NAME [CONTROL]`                   | Saves every shown frame (whole screen or one control) to `FinanceOverhaul-video-NAME/`.               | 81       |
-| `record-stop`                             | Ends the recording.                                                                                   | 81       |
-| `record-format video\|jpeg\|count\|probe` | How the next recording is saved; see [Live reload](./live-reload.md#video-capture-every-shown-frame). |          |
-| `focus-exchange`                          | Frames the first Stock Exchange (the LED boards only redraw near the camera).                         |          |
+| Step                                      | What it does                                                                                          | Scenario                                                  |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `capture LABEL`                           | Saves the frame as `FinanceOverhaul-uitest-LABEL.png`.                                                |                                                           |
+| `record NAME [CONTROL]`                   | Saves every shown frame (whole screen or one control) to `FinanceOverhaul-video-NAME/`.               | [81](../../tests/game-ui/81-investments-recording.uitest) |
+| `record-stop`                             | Ends the recording.                                                                                   | [81](../../tests/game-ui/81-investments-recording.uitest) |
+| `record-format video\|jpeg\|count\|probe` | How the next recording is saved; see [Live reload](./live-reload.md#video-capture-every-shown-frame). |                                                           |
+| `focus-exchange`                          | Frames the first Stock Exchange (the LED boards only redraw near the camera).                         |                                                           |
 
 #### Inspecting
 
 All log what they find; none fails unless the control is missing.
 
-| Step                      | Logs                                                                                                           |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `inspect CONTROL`         | One control: box, text, colours, font and scale, and the opacity it is drawn with.                             |
-| `inspect-parents CONTROL` | The control and every parent: absolute box, background, clipping (for measuring the game's own UI).            |
-| `dump NAME`               | A control's tree; `building-panel` and `invest-dialog` name the game's panels; any name with a space works.    |
-| `dump-all NAME`           | Every control with that name, shown or not, with its parents: finds copies a hot reload or a second copy left. |
-| `dump-library NAME`       | The tree of one of the game's own dialogs (such as `ParkAreaUnlockingPanel`); `peek-library` shows it for 2 s. |
-| `log-modal`               | _Dev:_ which control holds the game's modal, and what the mouse input thinks is pressed.                       |
-| `log-fonts`               | Every UI font the game has loaded.                                                                             |
-| `game-colors [expect]`    | The game's gain, loss and value colours; with `expect`, fails unless the theme's copies match (scenario 53).   |
-| `sprites PATTERN`         | The game's sprite names that contain PATTERN.                                                                  |
-| `log-effects PATTERN`     | The game's loaded effects whose name contains PATTERN.                                                         |
+| Step                      | Logs                                                                                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inspect CONTROL`         | One control: box, text, colours, font and scale, and the opacity it is drawn with.                                                                              |
+| `inspect-parents CONTROL` | The control and every parent: absolute box, background, clipping (for measuring the game's own UI).                                                             |
+| `dump NAME`               | A control's tree; `building-panel` and `invest-dialog` name the game's panels; any name with a space works.                                                     |
+| `dump-all NAME`           | Every control with that name, shown or not, with its parents: finds copies a hot reload or a second copy left.                                                  |
+| `dump-library NAME`       | The tree of one of the game's own dialogs (such as `ParkAreaUnlockingPanel`); `peek-library` shows it for 2 s.                                                  |
+| `log-modal`               | _Dev:_ which control holds the game's modal, and what the mouse input thinks is pressed.                                                                        |
+| `log-fonts`               | Every UI font the game has loaded.                                                                                                                              |
+| `game-colors [expect]`    | The game's gain, loss and value colours; with `expect`, fails unless the theme's copies match ([53](../../tests/game-ui/53-theme-matches-game-colours.uitest)). |
+| `sprites PATTERN`         | The game's sprite names that contain PATTERN.                                                                                                                   |
+| `log-effects PATTERN`     | The game's loaded effects whose name contains PATTERN.                                                                                                          |
 
 #### Trading and orders
 
-| Step                             | What it does                                                                       | Scenario |
-| -------------------------------- | ---------------------------------------------------------------------------------- | -------- |
-| `show-buy SYMBOL\|any`           | Opens the Invest dialog on Buy (`any`: the first stock on sale with shares left).  | 01       |
-| `show-sell SYMBOL`               | Opens it on Sell.                                                                  | 06       |
-| `close-dialog`                   | Closes the Invest dialog.                                                          |          |
-| `remember SYMBOL`                | Notes the shares owned now, for `expect-owned-delta`.                              | 05       |
-| `expect-owned-delta SYMBOL N`    | The shares owned changed by N since `remember`.                                    | 05       |
-| `expect-orders-delta N`          | This scenario has N open orders (only orders it created).                          | 05       |
-| `freeze-new-orders`              | Freezes this scenario's orders too, as the player's are.                           | 35       |
-| `cancel-new-orders`              | Cancels every order this scenario created (cleanup).                               | 05       |
-| `sell-back SYMBOL N`             | Sells N shares back, as the panel's Sell does (cleanup).                           | 05       |
-| `set-price TST PRICE`            | The test stock's price from the next daily update.                                 | 10       |
-| `expect-price SYMBOL PRICE`      | The stock's price now.                                                             | 10       |
-| `expect-graph-last SYMBOL PRICE` | The game's chart for the stock ends at PRICE.                                      | 13       |
-| `log-prices`                     | Every stock's kept daily prices (up to 30, newest first) and its price rule.       |          |
-| `log-basket`                     | _Dev:_ every investment's daily history, for checking the Index math offline.      |          |
-| `log-symbols`                    | Every stock with its ticker symbol, and any clash.                                 | 28       |
-| `index-members`                  | Every investment, its unit, whether it is on sale and whether the Index counts it. |          |
+| Step                             | What it does                                                                       | Scenario                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `show-buy SYMBOL\|any`           | Opens the Invest dialog on Buy (`any`: the first stock on sale with shares left).  | [01](../../tests/game-ui/01-limit-ticket-ui.uitest)           |
+| `show-sell SYMBOL`               | Opens it on Sell.                                                                  | [06](../../tests/game-ui/06-sell-tabs-default-vanilla.uitest) |
+| `close-dialog`                   | Closes the Invest dialog.                                                          |                                                               |
+| `remember SYMBOL`                | Notes the shares owned now, for `expect-owned-delta`.                              | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)      |
+| `expect-owned-delta SYMBOL N`    | The shares owned changed by N since `remember`.                                    | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)      |
+| `expect-orders-delta N`          | This scenario has N open orders (only orders it created).                          | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)      |
+| `freeze-new-orders`              | Freezes this scenario's orders too, as the player's are.                           | [35](../../tests/game-ui/35-tst-player-orders-frozen.uitest)  |
+| `cancel-new-orders`              | Cancels every order this scenario created (cleanup).                               | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)      |
+| `sell-back SYMBOL N`             | Sells N shares back, as the panel's Sell does (cleanup).                           | [05](../../tests/game-ui/05-limit-fills-next-day.uitest)      |
+| `set-price TST PRICE`            | The test stock's price from the next daily update.                                 | [10](../../tests/game-ui/10-tst-price-driver.uitest)          |
+| `expect-price SYMBOL PRICE`      | The stock's price now.                                                             | [10](../../tests/game-ui/10-tst-price-driver.uitest)          |
+| `expect-graph-last SYMBOL PRICE` | The game's chart for the stock ends at PRICE.                                      | [13](../../tests/game-ui/13-tst-chart-ends-at-price.uitest)   |
+| `log-prices`                     | Every stock's kept daily prices (up to 30, newest first) and its price rule.       |                                                               |
+| `log-basket`                     | _Dev:_ every investment's daily history, for checking the Index math offline.      |                                                               |
+| `log-symbols`                    | Every stock with its ticker symbol, and any clash.                                 | [28](../../tests/game-ui/28-symbols-unique.uitest)            |
+| `index-members`                  | Every investment, its unit, whether it is on sale and whether the Index counts it. |                                                               |
 
 #### Economy and the Investments tab
 
-| Step                                                          | What it does                                                                                                                | Scenario |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `show-economy [loans]`                                        | Opens Economy on Investments (or Loans), as the toolbar button does.                                                        |          |
-| `close-economy`                                               | Closes it, as its close button does.                                                                                        |          |
-| `investments-list on\|off\|restore`                           | The "Investments list and research" flag.                                                                                   | 79       |
-| `investments-sort sync on\|off`, `keep`, or `SORT [currency]` | The list's own sort settings (`Change`, `Symbol`, `Price`, `ValueHeld`). Put back.                                          | 79       |
-| `investments-group on\|off`                                   | The list's Group button.                                                                                                    | 79       |
-| `investments-scroll PIXELS`                                   | Moves the list as the wheel would.                                                                                          |          |
-| `investments-scroll-smooth PIXELS SECONDS`                    | A little every frame, as a wheel does (for recordings).                                                                     | 81       |
-| `investments-scroll-to KEY`                                   | That line at the top: a symbol, a heading (`#Portfolio` `#Local` `#Other` `#Locked` `#Coming`), `ipo:KIND` or `ipo:footer`. | 82       |
-| `expect-investments SECTION SYMBOL`                           | The stock is listed in `Portfolio`, `Local` or `All` (`none`: not listed); logs the list.                                   | 80       |
-| `expect-sparks-in-rows`                                       | Every 30-day line in the list lies inside its own stock's row.                                                              |          |
-| `overview-orders longest\|off`                                | The Portfolio view shows one order of each kind with the longest numbers.                                                   |          |
-| `feed-notice SYMBOL TEXT`                                     | A notice in the Feed as if the Brokerage chirped it today (taken out after).                                                |          |
-| `feed-click TEXT`                                             | Clicks the Feed item that reads TEXT.                                                                                       |          |
-| `expect-chirper TEXT`                                         | The Chirper is open and holds a chirp that reads TEXT.                                                                      |          |
-| `chirper close`                                               | Folds the Chirper away.                                                                                                     |          |
+| Step                                                          | What it does                                                                                                                | Scenario                                                  |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `show-economy [loans]`                                        | Opens Economy on Investments (or Loans), as the toolbar button does.                                                        |                                                           |
+| `close-economy`                                               | Closes it, as its close button does.                                                                                        |                                                           |
+| `investments-list on\|off\|restore`                           | The "Investments list and research" flag.                                                                                   | [79](../../tests/game-ui/79-investments-list.uitest)      |
+| `investments-sort sync on\|off`, `keep`, or `SORT [currency]` | The list's own sort settings (`Change`, `Symbol`, `Price`, `ValueHeld`). Put back.                                          | [79](../../tests/game-ui/79-investments-list.uitest)      |
+| `investments-group on\|off`                                   | The list's Group button.                                                                                                    | [79](../../tests/game-ui/79-investments-list.uitest)      |
+| `investments-scroll PIXELS`                                   | Moves the list as the wheel would.                                                                                          |                                                           |
+| `investments-scroll-smooth PIXELS SECONDS`                    | A little every frame, as a wheel does (for recordings).                                                                     | [81](../../tests/game-ui/81-investments-recording.uitest) |
+| `investments-scroll-to KEY`                                   | That line at the top: a symbol, a heading (`#Portfolio` `#Local` `#Other` `#Locked` `#Coming`), `ipo:KIND` or `ipo:footer`. | [82](../../tests/game-ui/82-ipo-cards-in-list.uitest)     |
+| `expect-investments SECTION SYMBOL`                           | The stock is listed in `Portfolio`, `Local` or `All` (`none`: not listed); logs the list.                                   | [80](../../tests/game-ui/80-tst-investments-list.uitest)  |
+| `expect-sparks-in-rows`                                       | Every 30-day line in the list lies inside its own stock's row.                                                              |                                                           |
+| `overview-orders longest\|off`                                | The Portfolio view shows one order of each kind with the longest numbers.                                                   |                                                           |
+| `feed-notice SYMBOL TEXT`                                     | A notice in the Feed as if the Brokerage chirped it today (taken out after).                                                |                                                           |
+| `feed-click TEXT`                                             | Clicks the Feed item that reads TEXT.                                                                                       |                                                           |
+| `expect-chirper TEXT`                                         | The Chirper is open and holds a chirp that reads TEXT.                                                                      |                                                           |
+| `chirper close`                                               | Folds the Chirper away.                                                                                                     |                                                           |
 
 #### Stock Monitor
 
-| Step                                            | What it does                                                          | Scenario |
-| ----------------------------------------------- | --------------------------------------------------------------------- | -------- |
-| `monitor open\|close`                           | Sets the window open or closed outright (never toggles the player's). | 27       |
-| `monitor remember\|restore`                     | Snapshots the player's monitor settings and puts them back exactly.   | 27       |
-| `monitor-sort Change\|Symbol\|Price\|ValueHeld` | The sort, in its natural direction.                                   | 45       |
-| `monitor-change percent\|currency`              | What the pills show.                                                  | 45       |
-| `monitor-compact on\|off`                       | The Compact rows setting.                                             | 54       |
-| `expect-monitor-order az\|za`                   | The shown rows' symbols run that way, top to bottom.                  | 45       |
-| `expect-monitor-pills-desc`                     | The shown ₡ pills never increase, top to bottom.                      | 45       |
+| Step                                            | What it does                                                          | Scenario                                                   |
+| ----------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `monitor open\|close`                           | Sets the window open or closed outright (never toggles the player's). | [27](../../tests/game-ui/27-stock-monitor-list.uitest)     |
+| `monitor remember\|restore`                     | Snapshots the player's monitor settings and puts them back exactly.   | [27](../../tests/game-ui/27-stock-monitor-list.uitest)     |
+| `monitor-sort Change\|Symbol\|Price\|ValueHeld` | The sort, in its natural direction.                                   | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| `monitor-change percent\|currency`              | What the pills show.                                                  | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| `monitor-compact on\|off`                       | The Compact rows setting.                                             | [54](../../tests/game-ui/54-monitor-orders-tab.uitest)     |
+| `expect-monitor-order az\|za`                   | The shown rows' symbols run that way, top to bottom.                  | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| `expect-monitor-pills-desc`                     | The shown ₡ pills never increase, top to bottom.                      | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
 
 #### LED ticker
 
-| Step                                                    | What it does                                                                                     | Scenario |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------- |
-| `live-ticker on\|off`                                   | The Options ticker toggle. Put back.                                                             | 43       |
-| `ticker-shows percent\|price\|restore`                  | Options → "Stock Exchange ticker shows"; logs today's entries as drawn. Put back.                | 40       |
-| `ticker-brightness classic\|bright\|brightest\|restore` | The boards' brightness. Put back.                                                                | 42       |
-| `ticker-in-info-views on\|off`                          | The "in info views" checkbox. Put back.                                                          | 43       |
-| `info-view traffic\|population\|none`                   | Opens or closes an info view. Put back.                                                          | 43       |
-| `info-view-swap MODE shown\|hidden`                     | Switches the info view and checks, inside the game's own event, that the boards already swapped. | 43       |
-| `expect-ticker shown\|hidden`                           | The live boards right now.                                                                       | 43       |
-| `expect-ticker-full`                                    | The boards have today's entries (no "Waiting for market data").                                  |          |
-| `expect-ticker-style`                                   | The boards are drawn in the style Options gives now.                                             | 40       |
-| `turn-exchange DEGREES\|restore`                        | Turns the first Stock Exchange where it stands, and puts it back.                                | 55       |
-| `expect-ticker-on-building`                             | Every set of live boards stands where its Stock Exchange stands.                                 | 55       |
+| Step                                                    | What it does                                                                                     | Scenario                                                           |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `live-ticker on\|off`                                   | The Options ticker toggle. Put back.                                                             | [43](../../tests/game-ui/43-ticker-info-views.uitest)              |
+| `ticker-shows percent\|price\|restore`                  | Options → "Stock Exchange ticker shows"; logs today's entries as drawn. Put back.                | [40](../../tests/game-ui/40-ticker-shows.uitest)                   |
+| `ticker-brightness classic\|bright\|brightest\|restore` | The boards' brightness. Put back.                                                                | [42](../../tests/game-ui/42-ticker-brightness.uitest)              |
+| `ticker-in-info-views on\|off`                          | The "in info views" checkbox. Put back.                                                          | [43](../../tests/game-ui/43-ticker-info-views.uitest)              |
+| `info-view traffic\|population\|none`                   | Opens or closes an info view. Put back.                                                          | [43](../../tests/game-ui/43-ticker-info-views.uitest)              |
+| `info-view-swap MODE shown\|hidden`                     | Switches the info view and checks, inside the game's own event, that the boards already swapped. | [43](../../tests/game-ui/43-ticker-info-views.uitest)              |
+| `expect-ticker shown\|hidden`                           | The live boards right now.                                                                       | [43](../../tests/game-ui/43-ticker-info-views.uitest)              |
+| `expect-ticker-full`                                    | The boards have today's entries (no "Waiting for market data").                                  |                                                                    |
+| `expect-ticker-style`                                   | The boards are drawn in the style Options gives now.                                             | [40](../../tests/game-ui/40-ticker-shows.uitest)                   |
+| `turn-exchange DEGREES\|restore`                        | Turns the first Stock Exchange where it stands, and puts it back.                                | [55](../../tests/game-ui/55-ticker-follows-turned-building.uitest) |
+| `expect-ticker-on-building`                             | Every set of live boards stands where its Stock Exchange stands.                                 | [55](../../tests/game-ui/55-ticker-follows-turned-building.uitest) |
 
 #### City bonds and cash
 
-| Step                                     | What it does                                                                                                  | Scenario |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------- |
-| `bonds-section show\|auto`               | Shows the Loans tab's City bonds section even with the flag off (`auto`: back to the flag).                   | 39       |
-| `bonds-amount TEXT` · `bonds-term YEARS` | Fills the section's amount or term.                                                                           | 39, 57   |
-| `bond-finances [DEBT INCOME\|real]`      | Fixes the debt and annual income (whole ₡) that pricing sees, until the scenario ends; no argument logs them. | 37       |
-| `issue-bond YEARS FACE`                  | Sells a bond at the offered rate, simulation paused; cash must rise by exactly the face.                      | 37       |
-| `bond-backdate DAYS`                     | Moves this scenario's newest bond's schedule earlier, so a coupon falls due now.                              | 63       |
-| `bond-pay-due`                           | Runs the daily bond step now (simulation paused).                                                             | 61       |
-| `expect-bond-coupons N`                  | Coupons paid on this scenario's newest bond.                                                                  | 37, 48   |
-| `redeem-new-bonds`                       | Repays every bond this scenario sold, never the player's (cleanup).                                           | 37       |
-| `away DAYS`                              | Pretends the mod was off: this scenario's bonds missed DAYS of payments.                                      | 48–50    |
-| `welcome-back pay\|skip\|close`          | Answers the Welcome back dialog (`close` clicks ×).                                                           | 48–50    |
-| `expect-welcome-back shown\|hidden`      | The Welcome back dialog.                                                                                      | 48–50    |
-| `cash-set ₡` · `cash-restore`            | Sets the city's cash outright (after `pause on`); what it took comes back with `cash-restore` or at the end.  | 61       |
-| `expect-cash ₡`                          | The city's cash, to the cent.                                                                                 | 61       |
-| `money-probe AMOUNT`                     | Adds AMOUNT through the loan-taken budget line and takes it back; fails unless cash ends where it began.      | 36       |
-| `log-loan-expenses`                      | What Economy shows as the weekly loans expense.                                                               |          |
-| `expect-loan-expenses ₡MIN`              | That expense is at least ₡MIN.                                                                                | 63       |
+| Step                                     | What it does                                                                                                  | Scenario                                                                                                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bonds-section show\|auto`               | Shows the Loans tab's City bonds section even with the flag off (`auto`: back to the flag).                   | [39](../../tests/game-ui/39-city-bonds-section.uitest)                                                                                                              |
+| `bonds-amount TEXT` · `bonds-term YEARS` | Fills the section's amount or term.                                                                           | [39](../../tests/game-ui/39-city-bonds-section.uitest), [57](../../tests/game-ui/57-bond-amount-typing.uitest)                                                      |
+| `bond-finances [DEBT INCOME\|real]`      | Fixes the debt and annual income (whole ₡) that pricing sees, until the scenario ends; no argument logs them. | [37](../../tests/game-ui/37-city-bond-cash.uitest)                                                                                                                  |
+| `issue-bond YEARS FACE`                  | Sells a bond at the offered rate, simulation paused; cash must rise by exactly the face.                      | [37](../../tests/game-ui/37-city-bond-cash.uitest)                                                                                                                  |
+| `bond-backdate DAYS`                     | Moves this scenario's newest bond's schedule earlier, so a coupon falls due now.                              | [63](../../tests/game-ui/63-bond-coupons-in-expenses.uitest)                                                                                                        |
+| `bond-pay-due`                           | Runs the daily bond step now (simulation paused).                                                             | [61](../../tests/game-ui/61-bond-pays-below-zero.uitest)                                                                                                            |
+| `expect-bond-coupons N`                  | Coupons paid on this scenario's newest bond.                                                                  | [37](../../tests/game-ui/37-city-bond-cash.uitest), [48](../../tests/game-ui/48-welcome-back-skip.uitest)                                                           |
+| `redeem-new-bonds`                       | Repays every bond this scenario sold, never the player's (cleanup).                                           | [37](../../tests/game-ui/37-city-bond-cash.uitest)                                                                                                                  |
+| `away DAYS`                              | Pretends the mod was off: this scenario's bonds missed DAYS of payments.                                      | [48](../../tests/game-ui/48-welcome-back-skip.uitest), [49](../../tests/game-ui/49-welcome-back-pay.uitest), [50](../../tests/game-ui/50-welcome-back-close.uitest) |
+| `welcome-back pay\|skip\|close`          | Answers the Welcome back dialog (`close` clicks ×).                                                           | [48](../../tests/game-ui/48-welcome-back-skip.uitest), [49](../../tests/game-ui/49-welcome-back-pay.uitest), [50](../../tests/game-ui/50-welcome-back-close.uitest) |
+| `expect-welcome-back shown\|hidden`      | The Welcome back dialog.                                                                                      | [48](../../tests/game-ui/48-welcome-back-skip.uitest), [49](../../tests/game-ui/49-welcome-back-pay.uitest), [50](../../tests/game-ui/50-welcome-back-close.uitest) |
+| `cash-set ₡` · `cash-restore`            | Sets the city's cash outright (after `pause on`); what it took comes back with `cash-restore` or at the end.  | [61](../../tests/game-ui/61-bond-pays-below-zero.uitest)                                                                                                            |
+| `expect-cash ₡`                          | The city's cash, to the cent.                                                                                 | [61](../../tests/game-ui/61-bond-pays-below-zero.uitest)                                                                                                            |
+| `money-probe AMOUNT`                     | Adds AMOUNT through the loan-taken budget line and takes it back; fails unless cash ends where it began.      | [36](../../tests/game-ui/36-money-units.uitest)                                                                                                                     |
+| `log-loan-expenses`                      | What Economy shows as the weekly loans expense.                                                               |                                                                                                                                                                     |
+| `expect-loan-expenses ₡MIN`              | That expense is at least ₡MIN.                                                                                | [63](../../tests/game-ui/63-bond-coupons-in-expenses.uitest)                                                                                                        |
 
 #### Local IPOs
 
 Rules and scanning:
 
-| Step                               | What it does                                                                                               | Scenario |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------- |
-| `local-ipos on\|off\|restore`      | The Options preference (`keep`: on for good, for trying it in a test city).                                | 64       |
-| `expect-local-ipos on\|off`        | The preference as it stands.                                                                               | 84       |
-| `ipo-intro show\|keep\|off`        | Shows the Local IPOs introduction, or answers it as its buttons do.                                        | 84       |
-| `ipo-healthy-days N`               | The healthy days a candidate needs, until the scenario ends (the rule is 365).                             | 64       |
-| `ipo-grace N`                      | Days a company without headquarters stays listed, until the scenario ends (the rule is 90).                | 74       |
-| `ipo-exchange-level N\|real`       | The Stock Exchange level IPOs see, until the scenario ends (0 = none).                                     | 75       |
-| `ipo-scan`                         | Reads every zoned business now and logs each kind: squares, top level, candidates, slots, why others fail. | 64       |
-| `ipo-workers`                      | Jobs and workers today, as the game's panels count them.                                                   |          |
-| `ipo-income`                       | Per zone: the income the game reports and the offering prices its businesses would list at.                | 65       |
-| `expect-ipo-candidates none\|some` | Candidates after the last scan.                                                                            | 64       |
-| `expect-daily-scan MAX_MS`         | Waits for the next daily step; fails if the scan ran on the main thread or took over MAX_MS.               | 86       |
-| `ipo-forget`                       | Forgets the healthy-day counts in memory (the save is untouched).                                          |          |
-| `ipo-look-behind`                  | _Dev:_ the next scan credits the full period again, as on a city's first scan.                             |          |
-| `ipo-forget-pacing`                | _Dev:_ forgets the IPO days counted towards the year's limit.                                              |          |
+| Step                               | What it does                                                                                               | Scenario                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `local-ipos on\|off\|restore`      | The Options preference (`keep`: on for good, for trying it in a test city).                                | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
+| `expect-local-ipos on\|off`        | The preference as it stands.                                                                               | [84](../../tests/game-ui/84-ipo-intro.uitest)               |
+| `ipo-intro show\|keep\|off`        | Shows the Local IPOs introduction, or answers it as its buttons do.                                        | [84](../../tests/game-ui/84-ipo-intro.uitest)               |
+| `ipo-healthy-days N`               | The healthy days a candidate needs, until the scenario ends (the rule is 365).                             | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
+| `ipo-grace N`                      | Days a company without headquarters stays listed, until the scenario ends (the rule is 90).                | [74](../../tests/game-ui/74-ipo-company-loses-home.uitest)  |
+| `ipo-exchange-level N\|real`       | The Stock Exchange level IPOs see, until the scenario ends (0 = none).                                     | [75](../../tests/game-ui/75-ipo-stock-exchange-gate.uitest) |
+| `ipo-scan`                         | Reads every zoned business now and logs each kind: squares, top level, candidates, slots, why others fail. | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
+| `ipo-workers`                      | Jobs and workers today, as the game's panels count them.                                                   |                                                             |
+| `ipo-income`                       | Per zone: the income the game reports and the offering prices its businesses would list at.                | [65](../../tests/game-ui/65-ipo-earnings.uitest)            |
+| `expect-ipo-candidates none\|some` | Candidates after the last scan.                                                                            | [64](../../tests/game-ui/64-ipo-daily-scan.uitest)          |
+| `expect-daily-scan MAX_MS`         | Waits for the next daily step; fails if the scan ran on the main thread or took over MAX_MS.               | [86](../../tests/game-ui/86-ipo-daily-scan-cost.uitest)     |
+| `ipo-forget`                       | Forgets the healthy-day counts in memory (the save is untouched).                                          |                                                             |
+| `ipo-look-behind`                  | _Dev:_ the next scan credits the full period again, as on a city's first scan.                             |                                                             |
+| `ipo-forget-pacing`                | _Dev:_ forgets the IPO days counted towards the year's limit.                                              |                                                             |
 
 Companies:
 
-| Step                                                        | What it does                                                                                            | Scenario |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------- |
-| `ipo-list-now [area\|factory\|keep]`                        | Lists the first candidate (after `ipo-scan`); `keep` leaves it listed after the scenario.               | 66       |
-| `ipo-first-day` · `ipo-buyout`                              | Closes its offering window today · it is bought out today.                                              | 66       |
-| `ipo-remove-test`                                           | Removes what this scenario listed (also done at the end).                                               | 66       |
-| `expect-company offering\|trading\|gone [listed\|unlisted]` | The newest company's state, and whether the game has a stock for it.                                    | 66       |
-| `expect-company-first`                                      | The newest company is the first card of Purchasable Investments.                                        | 70       |
-| `expect-company-moving DAYS`                                | Its stock closed at a different price on each of its last DAYS days.                                    | 72       |
-| `expect-company-cards`                                      | Economy → Investments shows one card per kind of business, each with its text.                          | 68       |
-| `expect-exchange-note on\|off`                              | Every open card says the Stock Exchange must grow, or none does.                                        | 75       |
-| `expect-headquarters historical\|as-before\|locked`         | The headquarters is Historical, is as before (after a buy-out), or its tick cannot change.              | 71       |
-| `ipo-lose-home [nowhere]`                                   | The newest company loses its headquarters today (`nowhere`: every business of its kind counts as lost). | 74       |
-| `ipo-home-back`                                             | Buildings the scenario treated as lost stand again; today's step runs.                                  | 76       |
-| `expect-company-home moved\|same\|lost\|gone`               | Where the newest company has its headquarters now.                                                      | 74       |
-| `ipo-dialog on\|off\|close`                                 | Lets the listing open the IPO dialog (off in tests), or closes it.                                      | 67       |
-| `ipo-buy SHARES`                                            | The city buys shares of the newest company through the game's own purchase.                             | 67       |
-| `ipo-open-buy`                                              | Opens the game's dialog on Buy for the newest company.                                                  |          |
-| `ipo-view`                                                  | Presses the dialog's View headquarters.                                                                 | 70       |
-| `feed-offering`                                             | Clicks the Feed's Coming up item of the newest company (reopens the IPO dialog).                        | 83       |
-| `company-home SYMBOL`                                       | Opens a listed company's headquarters panel, as View headquarters does.                                 |          |
-| `expect-building-panel`                                     | A building's info panel is open and the camera is framed on it.                                         | 70       |
-| `expect-fireworks`                                          | Fireworks were launched since the last check.                                                           | 70       |
-| `historical-off NAME…`                                      | Takes the Historical flag off every zoned business with exactly that name.                              |          |
-| `ipo-remove-all`                                            | _Dev:_ every local company removed as if none had listed; the mod data is rewritten.                    |          |
+| Step                                                        | What it does                                                                                            | Scenario                                                          |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ipo-list-now [area\|factory\|keep]`                        | Lists the first candidate (after `ipo-scan`); `keep` leaves it listed after the scenario.               | [66](../../tests/game-ui/66-ipo-listing.uitest)                   |
+| `ipo-first-day` · `ipo-buyout`                              | Closes its offering window today · it is bought out today.                                              | [66](../../tests/game-ui/66-ipo-listing.uitest)                   |
+| `ipo-remove-test`                                           | Removes what this scenario listed (also done at the end).                                               | [66](../../tests/game-ui/66-ipo-listing.uitest)                   |
+| `expect-company offering\|trading\|gone [listed\|unlisted]` | The newest company's state, and whether the game has a stock for it.                                    | [66](../../tests/game-ui/66-ipo-listing.uitest)                   |
+| `expect-company-first`                                      | The newest company is the first card of Purchasable Investments.                                        | [70](../../tests/game-ui/70-ipo-find-the-company.uitest)          |
+| `expect-company-moving DAYS`                                | Its stock closed at a different price on each of its last DAYS days.                                    | [72](../../tests/game-ui/72-ipo-price-moves.uitest)               |
+| `expect-company-cards`                                      | Economy → Investments shows one card per kind of business, each with its text.                          | [68](../../tests/game-ui/68-ipo-cards.uitest)                     |
+| `expect-exchange-note on\|off`                              | Every open card says the Stock Exchange must grow, or none does.                                        | [75](../../tests/game-ui/75-ipo-stock-exchange-gate.uitest)       |
+| `expect-headquarters historical\|as-before\|locked`         | The headquarters is Historical, is as before (after a buy-out), or its tick cannot change.              | [71](../../tests/game-ui/71-ipo-building-panel.uitest)            |
+| `ipo-lose-home [nowhere]`                                   | The newest company loses its headquarters today (`nowhere`: every business of its kind counts as lost). | [74](../../tests/game-ui/74-ipo-company-loses-home.uitest)        |
+| `ipo-home-back`                                             | Buildings the scenario treated as lost stand again; today's step runs.                                  | [76](../../tests/game-ui/76-ipo-industry-area-and-factory.uitest) |
+| `expect-company-home moved\|same\|lost\|gone`               | Where the newest company has its headquarters now.                                                      | [74](../../tests/game-ui/74-ipo-company-loses-home.uitest)        |
+| `ipo-dialog on\|off\|close`                                 | Lets the listing open the IPO dialog (off in tests), or closes it.                                      | [67](../../tests/game-ui/67-ipo-dialog-and-chirps.uitest)         |
+| `ipo-buy SHARES`                                            | The city buys shares of the newest company through the game's own purchase.                             | [67](../../tests/game-ui/67-ipo-dialog-and-chirps.uitest)         |
+| `ipo-open-buy`                                              | Opens the game's dialog on Buy for the newest company.                                                  |                                                                   |
+| `ipo-view`                                                  | Presses the dialog's View headquarters.                                                                 | [70](../../tests/game-ui/70-ipo-find-the-company.uitest)          |
+| `feed-offering`                                             | Clicks the Feed's Coming up item of the newest company (reopens the IPO dialog).                        | [83](../../tests/game-ui/83-ipo-reopen-offering.uitest)           |
+| `company-home SYMBOL`                                       | Opens a listed company's headquarters panel, as View headquarters does.                                 |                                                                   |
+| `expect-building-panel`                                     | A building's info panel is open and the camera is framed on it.                                         | [70](../../tests/game-ui/70-ipo-find-the-company.uitest)          |
+| `expect-fireworks`                                          | Fireworks were launched since the last check.                                                           | [70](../../tests/game-ui/70-ipo-find-the-company.uitest)          |
+| `historical-off NAME…`                                      | Takes the Historical flag off every zoned business with exactly that name.                              |                                                                   |
+| `ipo-remove-all`                                            | _Dev:_ every local company removed as if none had listed; the mod data is rewritten.                    |                                                                   |
 
 Industry areas and unique factories:
 
-| Step                                       | What it does                                                                                   | Scenario |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------- | -------- |
-| `ipo-industry`                             | Logs every area and factory: level, workers, a week's money, as the game's panels work it out. |          |
-| `ipo-site-profit CENTS\|real`              | The weekly profit every area and factory reports, until the scenario ends.                     | 76       |
-| `ipo-site-workers N\|real`                 | The workers every area and factory reports, until the scenario ends.                           | 76       |
-| `expect-company-site area\|factory\|zoned` | What the newest company is.                                                                    | 76       |
-| `ipo-area-panel`                           | Opens the industry area's own panel for the newest company (an area).                          | 78       |
-| `ipo-credit-sites-again`                   | _Dev:_ the areas' one-time credit starts again, as for a city updating to 0.2.0.               |          |
+| Step                                       | What it does                                                                                   | Scenario                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ipo-industry`                             | Logs every area and factory: level, workers, a week's money, as the game's panels work it out. |                                                                   |
+| `ipo-site-profit CENTS\|real`              | The weekly profit every area and factory reports, until the scenario ends.                     | [76](../../tests/game-ui/76-ipo-industry-area-and-factory.uitest) |
+| `ipo-site-workers N\|real`                 | The workers every area and factory reports, until the scenario ends.                           | [76](../../tests/game-ui/76-ipo-industry-area-and-factory.uitest) |
+| `expect-company-site area\|factory\|zoned` | What the newest company is.                                                                    | [76](../../tests/game-ui/76-ipo-industry-area-and-factory.uitest) |
+| `ipo-area-panel`                           | Opens the industry area's own panel for the newest company (an area).                          | [78](../../tests/game-ui/78-ipo-area-and-factory-panels.uitest)   |
+| `ipo-credit-sites-again`                   | _Dev:_ the areas' one-time credit starts again, as for a city updating to 0.2.0.               |                                                                   |
 
 #### Options window
 
-| Step                                                        | What it does                                                                                                     | Scenario |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------- |
-| `options-window open [release]`                             | Opens the game's real Options window on this mod's page (`release`: as a release build shows it, until `close`). | 77, 87   |
-| `options-window top\|bottom`                                | Scrolls the page to its top or bottom.                                                                           | 88       |
-| `options-window measure`                                    | Logs the page's layout and scroll bar.                                                                           | 88       |
-| `options-window expect-clear`                               | A click down the scroll bar reaches only the bar, and the bar fits the page.                                     | 88       |
-| `options-window remember` · `expect-moved` · `expect-still` | Notes the page's scroll · it has moved since · it has not.                                                       | 89       |
-| `options-window focus\|unfocus NAME`                        | The control takes or lets go of focus.                                                                           | 89       |
-| `options-window reveal NAME`                                | Scrolls the page until the control shows.                                                                        | 89       |
-| `options-window press-on NAME`                              | A mouse press lands on the control, as a selected slider's watcher sees it.                                      | 89       |
-| `options-window expect-selected\|expect-unselected NAME`    | The slider looks selected, or not.                                                                               | 89       |
-| `options-window close`                                      | Closes the window.                                                                                               | 77       |
-| `ipo-show-all on\|off`                                      | Options → "Show every Local IPOs value". Put back.                                                               | 77       |
-| `ipo-options-keep` · `ipo-options-put-back`                 | Remembers and puts back the player's Local IPOs values and presets.                                              | 77       |
-| `ipo-option-type KEY TEXT\|restore`                         | Types into an option's number field and submits it (`restore`: its value from before).                           | 77       |
-| `expect-ipo-option KEY VALUE`                               | The option's value in the settings, its label and its field.                                                     | 77       |
-| `expect-ipo-options N`                                      | The page shows N Local IPOs sliders, each label saying its value.                                                | 77       |
-| `ipo-section GROUP LessLikely\|Default\|MoreLikely`         | Clicks that section's preset button.                                                                             | 77       |
-| `ipo-preset-save NAME` · `ipo-preset-delete`                | Save as…, the name, OK · Delete.                                                                                 | 77       |
-| `expect-ipo-preset NAME`                                    | The presets dropdown shows NAME.                                                                                 | 77       |
+| Step                                                        | What it does                                                                                                     | Scenario                                                                                                  |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `options-window open [release]`                             | Opens the game's real Options window on this mod's page (`release`: as a release build shows it, until `close`). | [77](../../tests/game-ui/77-ipo-options.uitest), [87](../../tests/game-ui/87-options-release-page.uitest) |
+| `options-window top\|bottom`                                | Scrolls the page to its top or bottom.                                                                           | [88](../../tests/game-ui/88-options-window-scrollbar.uitest)                                              |
+| `options-window measure`                                    | Logs the page's layout and scroll bar.                                                                           | [88](../../tests/game-ui/88-options-window-scrollbar.uitest)                                              |
+| `options-window expect-clear`                               | A click down the scroll bar reaches only the bar, and the bar fits the page.                                     | [88](../../tests/game-ui/88-options-window-scrollbar.uitest)                                              |
+| `options-window remember` · `expect-moved` · `expect-still` | Notes the page's scroll · it has moved since · it has not.                                                       | [89](../../tests/game-ui/89-options-wheel-over-slider.uitest)                                             |
+| `options-window focus\|unfocus NAME`                        | The control takes or lets go of focus.                                                                           | [89](../../tests/game-ui/89-options-wheel-over-slider.uitest)                                             |
+| `options-window reveal NAME`                                | Scrolls the page until the control shows.                                                                        | [89](../../tests/game-ui/89-options-wheel-over-slider.uitest)                                             |
+| `options-window press-on NAME`                              | A mouse press lands on the control, as a selected slider's watcher sees it.                                      | [89](../../tests/game-ui/89-options-wheel-over-slider.uitest)                                             |
+| `options-window expect-selected\|expect-unselected NAME`    | The slider looks selected, or not.                                                                               | [89](../../tests/game-ui/89-options-wheel-over-slider.uitest)                                             |
+| `options-window close`                                      | Closes the window.                                                                                               | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `ipo-show-all on\|off`                                      | Options → "Show every Local IPOs value". Put back.                                                               | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `ipo-options-keep` · `ipo-options-put-back`                 | Remembers and puts back the player's Local IPOs values and presets.                                              | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `ipo-option-type KEY TEXT\|restore`                         | Types into an option's number field and submits it (`restore`: its value from before).                           | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `expect-ipo-option KEY VALUE`                               | The option's value in the settings, its label and its field.                                                     | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `expect-ipo-options N`                                      | The page shows N Local IPOs sliders, each label saying its value.                                                | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `ipo-section GROUP LessLikely\|Default\|MoreLikely`         | Clicks that section's preset button.                                                                             | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `ipo-preset-save NAME` · `ipo-preset-delete`                | Save as…, the name, OK · Delete.                                                                                 | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
+| `expect-ipo-preset NAME`                                    | The presets dropdown shows NAME.                                                                                 | [77](../../tests/game-ui/77-ipo-options.uitest)                                                           |
 
 #### Saves and copies
 
-| Step                                           | What it does                                                                                           | Scenario |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------- |
-| `save-snapshot NAME`                           | Writes what the mod keeps in the save to a file.                                                       | save/1   |
-| `expect-snapshot NAME`                         | What the mod keeps now matches that snapshot.                                                          | save/2   |
-| `save-game NAME`                               | Saves the city under a name of its own (the game adds the time) and waits for the file.                | save/1   |
-| `quick-load`                                   | Loads that save back; the scenario ends with the load.                                                 | save/1   |
-| `duplicate-alert preview\|close`               | Shows the "switched on twice" dialog for every installed copy (changes nothing), or closes it with No. | 73       |
-| `duplicate-alert live\|end\|busy\|escape`      | The real check as a rehearsal (nothing switched off) · stop it · another question on the dialog · Esc. | 73       |
-| `duplicate-alert expect-ours\|expect-not-ours` | What the dialog asks now.                                                                              | 73       |
+| Step                                           | What it does                                                                                           | Scenario                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| `save-snapshot NAME`                           | Writes what the mod keeps in the save to a file.                                                       | [save/1](../../tests/game-ui/save/1-save-and-reload.uitest) |
+| `expect-snapshot NAME`                         | What the mod keeps now matches that snapshot.                                                          | [save/2](../../tests/game-ui/save/2-after-reload.uitest)    |
+| `save-game NAME`                               | Saves the city under a name of its own (the game adds the time) and waits for the file.                | [save/1](../../tests/game-ui/save/1-save-and-reload.uitest) |
+| `quick-load`                                   | Loads that save back; the scenario ends with the load.                                                 | [save/1](../../tests/game-ui/save/1-save-and-reload.uitest) |
+| `duplicate-alert preview\|close`               | Shows the "switched on twice" dialog for every installed copy (changes nothing), or closes it with No. | [73](../../tests/game-ui/73-duplicate-alert-waits.uitest)   |
+| `duplicate-alert live\|end\|busy\|escape`      | The real check as a rehearsal (nothing switched off) · stop it · another question on the dialog · Esc. | [73](../../tests/game-ui/73-duplicate-alert-waits.uitest)   |
+| `duplicate-alert expect-ours\|expect-not-ours` | What the dialog asks now.                                                                              | [73](../../tests/game-ui/73-duplicate-alert-waits.uitest)   |
 
 #### Many stocks
 
-Scenario 51: a test save with the dev test stock option. It never overwrites a held investment.
+[Scenario 51](../../tests/game-ui/51-many-stocks-limit.uitest): a test save with the dev test stock
+option. It never overwrites a held investment.
 
 | Step                                            | What it does                                                                            |
 | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -407,9 +408,11 @@ eight minutes, so it is not part of `hooks:agent-validate`; run it whenever the 
 
 ## Save round trip (in game)
 
-`tests/game-ui/save/1-save-and-reload.uitest` pauses the city, writes a snapshot of what the mod
-keeps in the save (holdings and their cost, open orders, bonds, local companies and the city's
-shares in them), saves the city as `FO roundtrip<time>` and loads it back; then
-`tests/game-ui/save/2-after-reload.uitest` compares. Run them by path, one after the other (the load
-ends the first). They are outside the default run because they reload the city. Loading a city
-without the mod still needs the player (Content Manager).
+[`tests/game-ui/save/1-save-and-reload.uitest`](../../tests/game-ui/save/1-save-and-reload.uitest)
+pauses the city, writes a snapshot of what the mod keeps in the save (holdings and their cost, open
+orders, bonds, local companies and the city's shares in them), saves the city as
+`FO roundtrip<time>` and loads it back; then
+[`tests/game-ui/save/2-after-reload.uitest`](../../tests/game-ui/save/2-after-reload.uitest)
+compares. Run them by path, one after the other (the load ends the first). They are outside the
+default run because they reload the city. Loading a city without the mod still needs the player
+(Content Manager).
