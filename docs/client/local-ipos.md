@@ -93,11 +93,12 @@ has.
 | Shops, offices and generic industry  | Can go public                                             | Can go public, the same way                                       |
 | Zoned farming, forestry, oil and ore | Can go public with 50 workers                             | Can go public with 50 workers (a zoned plot rarely has that many) |
 | Industry areas                       | Can go public at level 3 or above                         | None in the city, so none list                                    |
-| Unique factories                     | Can go public, with their own card under **Going public** | None in the city, so none list and there is no card for them      |
+| Unique factories                     | Can go public, with their own card under **Going public** | None in the city, so none list                                    |
 
 Without Industries the farming, forestry, oil and ore cards still show when your city has zoned
 plots of those kinds. They are waiting for a plot large enough to list, which is rare: those kinds
-mostly go public through industry areas.
+mostly go public through industry areas. There is no Unique factories card, unless a factory company
+is still listed from a time the city had Industries: then the card stays until that company closes.
 
 **Turning Industries off in a city that has it:** the game removes the DLC's buildings when the city
 loads, industry areas' main buildings and unique factories among them. A company that was listed on

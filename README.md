@@ -1,18 +1,19 @@
 # Finance Overhaul
 
 **Cities: Skylines I** mod that turns the Financial Districts Stock Exchange into city treasury
-management — index funds, sector ETFs, dividend funds, municipal bonds, commodities, automated
-orders, and IPOs.
+management: a city index fund, city bonds, automated orders, a stock monitor and local companies
+that go public.
 
-> **0.1.0 is out.**
+[![Latest release](https://img.shields.io/github/v/release/betsalel-williamson/CSL-Finance-Overhaul?label=latest%20release)](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/releases/latest)
+
 > [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3840721874) ·
 > [Player guide](https://betsalel-williamson.github.io/CSL-Finance-Overhaul/) ·
-> [Release notes](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/releases/tag/v0.1.0) ·
+> [What's new](https://betsalel-williamson.github.io/CSL-Finance-Overhaul/whats-new/) ·
+> [Release notes](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/releases/latest) ·
 > [Community discussion (Discord)](https://discord.com/channels/1024242828114673724/1571077936797192243)
 >
-> Orders (limit, stop-loss, take-profit, trailing stop), Stock Monitor, live LED ticker, Index
-> stock, city bonds and Chirper notices. Sector ETFs, dividends, commodities and IPOs are planned
-> ([roadmap](docs/features/roadmap.md)).
+> The player guide says what the current release does, feature by feature. What is planned next is
+> on the [roadmap](docs/features/roadmap.md).
 
 ## Why this exists
 
