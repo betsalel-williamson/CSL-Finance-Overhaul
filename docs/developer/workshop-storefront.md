@@ -79,42 +79,71 @@ First release.
 
 ## Long description
 
-```text
-Version 0.2.0
+For the description box on the Steam page, in Steam's markup (the Share dialog's field stays plain:
+[Plain text description](#plain-text-description)). Write the next release's description the same
+way, with only the tags Steam's
+[formatting help](https://steamcommunity.com/comment/Recommendation/formattinghelp) lists:
 
+| For                   | Markup                                                      |
+| --------------------- | ----------------------------------------------------------- |
+| Section heading       | `[h2]New in 0.2.0[/h2]`, a blank line before it, none after |
+| Bullets               | `[list]`, one `[*]` per line, `[/list]`; never `•` or `-`   |
+| Lead term of a bullet | `[b]Orders:[/b]`                                            |
+| Link                  | `[url=https://…]label[/url]`; never "link below"            |
+| Rule between parts    | `[hr][/hr]`                                                 |
+
+A bare Steam or YouTube address on its own turns into a widget, so every address goes inside
+`[url=…]`. Tags are set in the Share dialog and on the page, not in this text ([Tags](#tags)).
+`scripts/release-texts.mjs` writes this block to `Steam/workshop-page-description.txt` and fails
+unless it has the `[h2]New in <version>[/h2]` heading, and when a tag is left open, a plain bullet
+is left in, or the text is over Steam's 8000 bytes.
+
+```text
 Finance Overhaul turns the Financial Districts Stock Exchange into a proper trading desk for your city's treasury.
 
-New in 0.2.0
-• Updated Investments tab: every stock in one list, with its 30-day line, your shares, average cost and gain, and your open orders right under it. Filter by All, Owned, Orders, Local or Locked, group it, sort it.
-• A market overview beside the list: Market (the market index and today's top movers), Portfolio (what your shares are worth, a chart and a donut of your holdings), Heatmap (every stock sized by market value and colored by its change), City (the city figure behind each stock, like crime or oil productivity) and Feed (what's coming up and what happened lately).
-• Local IPOs: a business that does well in your city for a year can go public once your Stock Exchange reaches level 2. Buy in at the offering price during its 7-day window, watch its first trading day, and follow it from its building. Rare by design, and every value is an option, with presets. Going public cards in the Investments tab show, as a checklist, what each kind of business still needs to list.
-• The Invest dialog gets Buy | Sell tabs, a Chirps tab with what Chirper said about the stock, and the stock's stats.
-• Click any % pill to see every change in points (₡); the Stock Monitor and the LED boards follow.
+[h2]New in 0.2.0[/h2]
+[list]
+[*][b]Local IPOs:[/b] a business that does well in your city for a year can go public once your Stock Exchange reaches level 2. Buy in at the offering price during its 7-day window, watch its first trading day, and follow it from its building. Rare by design, and every value is an option, with presets. Going public cards in the Investments tab show, as a checklist, what each kind of business still needs to list.
+[*][b]Updated Investments tab:[/b] every stock in one list, with its 30-day line, your shares, average cost and gain, and your open orders right under it. Filter by All, Owned, Orders, Local or Locked, group it, sort it.
+[*][b]A market overview beside the list:[/b] Market (the market index and today's top movers), Portfolio (what your shares are worth, a chart and a donut of your holdings), Heatmap (every stock sized by market value and colored by its change), City (the city figure behind each stock, like crime or oil productivity) and Feed (what's coming up and what happened lately).
+[*]The [b]Invest dialog[/b] gets Buy | Sell tabs, a Chirps tab with what Chirper said about the stock, and the stock's stats.
+[*]Click any [b]% pill[/b] to see every change in points (₡); the Stock Monitor and the LED boards follow.
+[/list]
 
-Also in the mod
-• Orders: limit buys, stop-loss, take-profit and trailing stop sells. They check once a day and stay open for 90 days (change it in Options).
-• Stock Monitor: a window listing every stock with a 30-day sparkline, price and daily change, and an Orders tab with how close each order is to its trigger.
-• Live LED ticker: the Stock Exchange boards scroll real prices.
-• Index stock: one stock that tracks all of the city's share stocks.
-• City bonds: raise money on Economy → Loans without using a loan slot; weekly coupons, like loans.
-• Chirper notices from City Brokerage and City Treasury.
+[h2]Also in the mod[/h2]
+[list]
+[*][b]Orders:[/b] limit buys, stop-loss, take-profit and trailing stop sells. They check once a day and stay open for 90 days (change it in Options).
+[*][b]Stock Monitor:[/b] a window listing every stock with a 30-day sparkline, price and daily change, and an Orders tab with how close each order is to its trigger.
+[*][b]Live LED ticker:[/b] the Stock Exchange boards scroll real prices.
+[*][b]Index stock:[/b] one stock that tracks all of the city's share stocks.
+[*][b]City bonds:[/b] raise money on Economy → Loans without using a loan slot; weekly coupons, like loans.
+[*][b]Chirper notices[/b] from City Brokerage and City Treasury.
+[/list]
 
-Requires
-• Cities: Skylines with the Financial Districts DLC
-• Harmony (2.2+), required item
+[h2]Requires[/h2]
+[list]
+[*]Cities: Skylines with the [b]Financial Districts[/b] DLC
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]Harmony[/url] (2.2+)
+[/list]
 
-Saves
-• Your city always opens without the mod. Orders, bonds, Index shares and local companies are kept in the save and come back when the mod is enabled again. If bond payments were missed while the mod was off, a Welcome back window asks how to handle them.
+[h2]Saves[/h2]
+[list]
+[*]Your city save file is always safe to open without the mod. Orders, bonds, Index shares and local companies are kept in the save and come back when the mod is enabled again. If bond payments were missed while the mod was off, a Welcome back window asks how to handle them.
+[/list]
 
-Known limits
-• The game's own stock prices follow the game's rules; your trades never move them.
-• Please report problems with your mod list and the log file finance-overhaul.log from your temp folder (turn on Options → Detailed log first).
-
-Player guide (everything, with pictures): https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
-Community discussion (Discord): https://discord.com/channels/1024242828114673724/1571077936797192243
-Source and issues: https://github.com/betsalel-williamson/CSL-Finance-Overhaul
+[hr][/hr]
+[h2]Links[/h2]
+[list]
+[*][url=https://betsalel-williamson.github.io/CSL-Finance-Overhaul/]Player guide[/url] (everything, with pictures)
+[*][url=https://discord.com/channels/1024242828114673724/1571077936797192243]Community discussion[/url] (Discord)
+[*][url=https://github.com/betsalel-williamson/CSL-Finance-Overhaul]Source and issues[/url]
+[/list]
 
 Enjoying Finance Overhaul? Please rate it, add it to your favorites and leave a comment: it helps other players find it, and every comment is read.
+
+[hr][/hr]
+[h2]Support[/h2]
+A lot of work went into testing, but if you find any bugs or issues, please report problems with your mod list and the log file finance-overhaul.log from your temp folder (turn on Options → Detailed log first) [url=https://github.com/betsalel-williamson/CSL-Finance-Overhaul/issues]on GitHub[/url].
 ```
 
 ## Images (0.2.0)

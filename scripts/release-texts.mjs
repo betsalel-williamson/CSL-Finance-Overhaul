@@ -51,8 +51,22 @@ const files = {
       .map((t) => t.slice(1, -1))
       .join("\n") + "\n",
 };
-if (!files["workshop-page-description.txt"].startsWith(`Version ${version}`))
-  throw new Error(`The Workshop page description is not for ${version}`);
+// The Workshop page description is Steam markup (see "Long description" in the storefront doc).
+const description = files["workshop-page-description.txt"];
+if (!description.includes(`[h2]New in ${version}[/h2]`))
+  throw new Error(`The Workshop page description has no "[h2]New in ${version}[/h2]" heading`);
+if (/^\s*[•-] /m.test(description))
+  throw new Error("The Workshop page description has plain bullets: use [list] and [*]");
+for (const tag of ["h2", "b", "url", "list", "hr"]) {
+  const opened = description.split(`[${tag}`).length - 1;
+  const closed = description.split(`[/${tag}]`).length - 1;
+  if (opened !== closed)
+    throw new Error(
+      `The Workshop page description opens [${tag}] ${opened} times, closes ${closed}`,
+    );
+}
+if (Buffer.byteLength(description) > 8000)
+  throw new Error("The Workshop page description is over Steam's 8000 bytes");
 for (const [name, body] of Object.entries(files)) writeFileSync(join(steam, name), body);
 
 const notes = section(changelog, `## ${version}`).trim();

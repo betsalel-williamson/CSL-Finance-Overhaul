@@ -62,7 +62,11 @@ The zip holds everything the Workshop update needs:
 
 `scripts/release-texts.mjs` writes the `.txt` files from
 [Workshop storefront](./workshop-storefront.md) and fails if the version's change note, announcement
-or long description is missing. 0.1.0 shipped the mod folder only:
+or long description is missing. The long description (`Steam/workshop-page-description.txt`) is
+written in Steam's markup (`[h2]`, `[list]` with `[*]`, `[b]`, `[url=…]`, `[hr][/hr]`): the tags to
+use are listed under [Long description](./workshop-storefront.md#long-description), and the script
+fails on a description without the version's `[h2]New in <version>[/h2]` heading. 0.1.0 shipped the
+mod folder only:
 [v0.1.0](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/releases/tag/v0.1.0).
 
 ## 2. Install the release build locally
@@ -112,8 +116,9 @@ mistake as a second item, 3848645191, then deleted.)
    folder (delete files the new version no longer ships, such as `FinanceOverhaul.Market.dll`), with
    `PreviewImage.png` also beside `Content/`, not only inside it.
 5. In the dialog, paste `Steam/change-note.txt` and click **Update**; wait for "Committing changes".
-   On the Steam page (same ID, "Updated" today): paste `Steam/workshop-page-description.txt`, upload
-   `Steam/images/` in order, check Harmony is still a required item. Remove `--refreshWorkshop`.
+   On the Steam page (same ID, "Updated" today): paste `Steam/workshop-page-description.txt` (Steam
+   markup: check the headings, lists and links render after saving), upload `Steam/images/` in
+   order, check Harmony is still a required item. Remove `--refreshWorkshop`.
 
 Patching `steamapps/workshop/content/…` only changes what this Mac loads; it never uploads.
 
