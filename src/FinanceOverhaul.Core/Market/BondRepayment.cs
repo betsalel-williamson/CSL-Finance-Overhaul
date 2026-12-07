@@ -1,5 +1,5 @@
 using System; // Math
-using System.Collections.Generic; // List
+using System.Collections.Generic; // ICollection, List
 
 namespace FinanceOverhaul.Core
 {
@@ -48,6 +48,20 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public static List<ShortRepayment> Short(BondBook book, int today, long cashCents)
         {
+            return Short(book, today, cashCents, null);
+        }
+
+        /// <summary>
+        /// As <see cref="Short(BondBook, int, long)"/>, leaving out the bonds in
+        /// <paramref name="skip"/>: they are not paid today, so they neither take cash nor ask.
+        /// </summary>
+        public static List<ShortRepayment> Short(
+            BondBook book,
+            int today,
+            long cashCents,
+            ICollection<int> skip
+        )
+        {
             var result = new List<ShortRepayment>();
             if (book == null)
             {
@@ -57,7 +71,7 @@ namespace FinanceOverhaul.Core
             var ending = new List<IssuedBond>();
             foreach (IssuedBond b in book.Bonds)
             {
-                if (b.FinalDay <= today)
+                if (b.FinalDay <= today && (skip == null || !skip.Contains(b.Id)))
                 {
                     ending.Add(b);
                 }
@@ -146,21 +160,29 @@ namespace FinanceOverhaul.Core
             IssuedBond old,
             BondTerm term,
             long debtCents,
-            long annualIncomeCents
+            long annualIncomeCents,
+            int exchangeLevel = BondLadder.TopLevel
         )
         {
             long debtWithout = Math.Max(0, debtCents - old.Terms.FaceCents);
-            return BondPricing.Offer(term, debtWithout, old.Terms.FaceCents, annualIncomeCents);
+            return BondPricing.Offer(
+                term,
+                debtWithout,
+                old.Terms.FaceCents,
+                annualIncomeCents,
+                exchangeLevel
+            );
         }
 
-        /// <summary>The term a cover bond gets: the old bond's own length, to the nearest term sold.</summary>
-        public static BondTerm CoverTerm(IssuedBond old)
+        /// <summary>
+        /// The term a cover bond gets: the old bond's own length, to the nearest term the city
+        /// can sell that is no longer (the shortest, sold at every step, if none is).
+        /// </summary>
+        public static BondTerm CoverTerm(IssuedBond old, int exchangeLevel = BondLadder.TopLevel)
         {
             int weeks = old.Terms.TermDays / BondMath.WeekDays;
             BondTerm best = BondTerm.OneYear;
-            foreach (
-                BondTerm t in new[] { BondTerm.OneYear, BondTerm.TwoYears, BondTerm.FiveYears }
-            )
+            foreach (BondTerm t in BondLadder.Terms(exchangeLevel))
             {
                 if (BondPricing.Periods(t) <= weeks)
                 {

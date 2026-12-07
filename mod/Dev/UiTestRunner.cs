@@ -154,6 +154,7 @@ namespace FinanceOverhaul
             // Everything already open is the player's: frozen until the scenario ends, so a
             // scenario that advances days can never fill, expire or move it.
             OrderDesk.Freeze(ctx.OrdersBefore);
+            BondDesk.Freeze(ctx.BondsBefore);
             ChirpNotices.Muted = true; // tests never chirp in the player's city
             IpoDialog.Silenced = true; // nor open the IPO dialog, unless a scenario asks
             IpoIntroDialog.Silenced = true;
@@ -204,6 +205,7 @@ namespace FinanceOverhaul
             }
 
             OrderDesk.UnfreezeAll();
+            BondDesk.UnfreezeAll();
             BondDesk.ClearTestFinances();
             CityBondsSection.ForceShow = false;
             ChirpNotices.Muted = false;

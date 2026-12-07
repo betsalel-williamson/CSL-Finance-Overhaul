@@ -77,17 +77,37 @@ those at the period's ends; no overflow at the bounds; invalid terms are rejecte
 
 ## City bond pricing — rate by debt (shipped: `BondPricing`)
 
-- **Terms:** 52, 104 or 260 weeks (1, 2 or 5 years of 52 weeks), a coupon every 7 days.
-- **Base rate:** 3.00% (1 year), 3.50% (2 years), 4.50% (5 years).
+- **Terms:** 52, 104, 260 or 520 weeks (1, 2, 5 or 10 years of 52 weeks), a coupon every 7 days.
+- **Base rate:** 3.00% (1 year), 3.50% (2 years), 4.50% (5 years), 5.50% (10 years).
 - **Debt premium:** +1.50% per 1× of leverage, where leverage = (debt already owed — vanilla loans
   left + outstanding bond faces — plus this bond) ÷ the city's annual income; capped at +6.00%.
-- **Cap:** an issue that would put leverage above 3× annual income is refused ("the city would owe
-  more than 3× its annual income"); no income or invalid input is refused too.
+- **Cap:** an issue that would put leverage above the ladder step's limit (below; 3× annual income
+  at the top) is refused ("the city would owe more than 3× its annual income"), as is a term the
+  step does not sell; no income or invalid input is refused too.
 
 **Proved properties** (`BondPricingTests`, 5,000 seeded random cities plus exact examples): the rate
 always lies between the base rate and base + 6.00% and under the 20% bond maximum; more existing
 debt, a bigger bond, less income or a longer term never gives a cheaper rate; the 3× cap is exact
 (at 3× offered, above refused); bad inputs never get a rate.
+
+## Ladder: terms and limit by Stock Exchange level (shipped: `BondLadder`)
+
+Bonds open up as the city's Stock Exchange grows. The step is the highest one at or under the
+exchange's level (0: no Stock Exchange); the rate does not depend on it.
+
+| Stock Exchange | Debt limit (× annual income) | Longest term |
+| -------------- | ---------------------------- | ------------ |
+| none           | 0.5×                         | 52 weeks     |
+| level 1        | 1×                           | 104 weeks    |
+| level 3        | 2×                           | 260 weeks    |
+| level 5        | 3×                           | 520 weeks    |
+
+A bond sold at a higher step is kept and paid as agreed if the level drops; only new sales follow
+the step. Covering a bond that falls due is open at every step: the cover is the old bond's term or
+the longest the step sells, and must fit under the step's limit with the old bond gone. In the
+section a term not yet sold is a locked tab (drawn disabled, never chosen, its tooltip naming what
+unlocks it: `FoToggleTabs.SetLocked`), and the amount hint names the limit and the next step. Unit
+tests: `BondLadderTests`. Game UI scenario 94.
 
 ## Bond book and daily engine (shipped: `BondBook`, host `BondDesk`)
 
@@ -159,20 +179,20 @@ offer, paid in full).
 
 A **City bonds** section on Economy → Loans, in the help strip plus the gap above the three vanilla
 loan cards (about 1230 × 312 UI units); the strip's "three loans" sentence becomes its header line.
-Left, **sell a bond**: term tab group (52 / 104 / 260 Weeks, drawn as the game's tab strip: 1, 2 or
-5 years in the unit the game's loan cards use), amount field whose hint shows the most the city can
-raise before 3× income, a live quote (rate as base + premium, weekly cost, total interest, Total =
-amount + interest as on a loan card, repay date) and **Sell bond · receive ₡…**; over the cap the
-hint turns red with the reason and the button is disabled. Right, **bonds you owe** (`FO/BondRow`):
-each bond is a card in the look of the game's loan cards, with a name box on top ("Bond #63" until
-the player types a name such as the project it pays for; saved with the city as its own line, so a
-build from before names still reads the bonds), then Amount, Term, Interest, Total, Weekly Cost,
-Time Left (weeks) and Repaid On, as a loan card lists them; Total is the face plus every coupon
-still to pay; **Pay Now** pays the face plus the interest accrued this period (its tooltip gives the
-amount); footer with total owed and leverage vs the 3× cap; more rows scroll with a vertical
-scrollbar and edge fades (shown only on overflow; scenario 44). Shown when the Options flag is on or
-while the city still owes a bond. Pins and catalog ids:
-[UI Figma map](../developer/ui-figma-map.md).
+Left, **sell a bond**: term tab group (52 / 104 / 260 / 520 Weeks, drawn as the game's tab strip:
+years in the unit the game's loan cards use; locked terms greyed, see Ladder), amount field whose
+hint shows the most the city can raise before the step's limit and what the next step brings, a live
+quote (rate as base + premium, weekly cost, total interest, Total = amount + interest as on a loan
+card, repay date) and **Sell bond · receive ₡…**; over the cap the hint turns red with the reason
+and the button is disabled. Right, **bonds you owe** (`FO/BondRow`): each bond is a card in the look
+of the game's loan cards, with a name box on top ("Bond #63" until the player types a name such as
+the project it pays for; saved with the city as its own line, so a build from before names still
+reads the bonds), then Amount, Term, Interest, Total, Weekly Cost, Time Left (weeks) and Repaid On,
+as a loan card lists them; Total is the face plus every coupon still to pay; **Pay Now** pays the
+face plus the interest accrued this period (its tooltip gives the amount); footer with total owed
+and leverage vs the step's cap; more rows scroll with a vertical scrollbar and edge fades (shown
+only on overflow; scenario 44). Shown when the Options flag is on or while the city still owes a
+bond. Pins and catalog ids: [UI Figma map](../developer/ui-figma-map.md).
 
 In game it replaces the vanilla help strip (`LoanDesc`, hidden while the section shows and restored
 when it hides or the mod reloads) at 1108 × 271 UI units. The amount accepts whole ₡ with commas or

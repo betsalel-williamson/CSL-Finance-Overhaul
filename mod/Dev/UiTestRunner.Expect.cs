@@ -401,6 +401,31 @@ namespace FinanceOverhaul
 
                     break;
                 }
+                case "expect-tooltip":
+                {
+                    // expect-tooltip CONTROL TEXT — the control is enabled (a disabled control
+                    // shows no tooltip) and its tooltip contains TEXT.
+                    UIComponent c = FindControl(a);
+                    string tip = c == null ? null : c.tooltip;
+                    if (
+                        c == null
+                        || !c.isEnabled
+                        || tip == null
+                        || tip.IndexOf(b ?? string.Empty, StringComparison.Ordinal) < 0
+                    )
+                    {
+                        r.Error =
+                            a
+                            + (c != null && !c.isEnabled ? " is disabled; its" : string.Empty)
+                            + " tooltip is '"
+                            + tip
+                            + "', expected to contain '"
+                            + b
+                            + "'";
+                    }
+
+                    break;
+                }
                 case "expect-text-is":
                 {
                     UIComponent c = FindControl(a);

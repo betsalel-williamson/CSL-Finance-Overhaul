@@ -1,5 +1,5 @@
 using System; // Action
-using System.Collections.Generic; // List
+using System.Collections.Generic; // HashSet, List
 using ColossalFramework.UI; // UIButton, UIComponent, UIPanel, UITabstrip
 using UnityEngine; // Mathf, RectOffset, Vector2, Vector3
 
@@ -33,6 +33,10 @@ namespace FinanceOverhaul
         private UIPanel underline;
         private bool secondary;
         private bool choosing;
+
+        // Locked tabs: drawn as disabled but still under the mouse, so their tooltip shows.
+        private readonly HashSet<int> locked = new HashSet<int>();
+        private int chosen;
 
         /// <summary>The group's frame (the strip, and a secondary group's line); place this.</summary>
         public UIPanel Panel { get; private set; }
@@ -112,6 +116,14 @@ namespace FinanceOverhaul
                         t.strip.selectedIndex = index;
                     }
                 };
+                // A locked tab answers a click with its tooltip (the press hid it).
+                b.eventClick += (c, p) =>
+                {
+                    if (t.locked.Contains(index))
+                    {
+                        b.RefreshTooltip();
+                    }
+                };
                 t.tabs.Add(b);
             }
 
@@ -119,6 +131,17 @@ namespace FinanceOverhaul
             // tab strips do; the caller hears every change the player makes.
             t.strip.eventSelectedIndexChanged += (c, index) =>
             {
+                if (!t.choosing && t.locked.Contains(index))
+                {
+                    t.Choose(t.chosen); // a locked tab cannot be chosen: back to the one that was
+                    return;
+                }
+
+                if (!t.choosing)
+                {
+                    t.chosen = index;
+                }
+
                 t.PlaceUnderline();
                 if (
                     !t.choosing
@@ -165,6 +188,7 @@ namespace FinanceOverhaul
         public void Choose(int index)
         {
             choosing = true;
+            chosen = index;
             try
             {
                 if (strip.selectedIndex != index)
@@ -187,6 +211,32 @@ namespace FinanceOverhaul
             tabs[index].tooltip = enabled ? string.Empty : whyNot ?? string.Empty;
         }
 
+        /// <summary>
+        /// A tab the player has not unlocked yet: drawn as a disabled tab and never chosen, but
+        /// still under the mouse, so hovering or clicking it shows <paramref name="howToUnlock"/>
+        /// (a disabled control shows no tooltip).
+        /// </summary>
+        public void SetLocked(int index, bool isLocked, string howToUnlock)
+        {
+            bool was = locked.Contains(index);
+            tabs[index].tooltip = isLocked ? howToUnlock ?? string.Empty : string.Empty;
+            if (was == isLocked)
+            {
+                return;
+            }
+
+            if (isLocked)
+            {
+                locked.Add(index);
+            }
+            else
+            {
+                locked.Remove(index);
+            }
+
+            Style();
+        }
+
         /// <summary>Shows or hides a tab; the strip closes up around it.</summary>
         public void SetShown(int index, bool shown)
         {
@@ -203,8 +253,27 @@ namespace FinanceOverhaul
         /// </summary>
         private void Style()
         {
-            foreach (UIButton b in tabs)
+            for (int i = 0; i < tabs.Count; i++)
             {
+                UIButton b = tabs[i];
+                if (locked.Contains(i))
+                {
+                    // Every state as the disabled one: nothing answers the mouse but the tooltip.
+                    b.normalBgSprite = TabOff;
+                    b.hoveredBgSprite = TabOff;
+                    b.pressedBgSprite = TabOff;
+                    b.focusedBgSprite = TabOff;
+                    b.color = FoTheme.GameText;
+                    b.hoveredColor = FoTheme.GameText;
+                    b.pressedColor = FoTheme.GameText;
+                    b.focusedColor = FoTheme.GameText;
+                    b.textColor = FoTheme.GameTabDisabledText;
+                    b.hoveredTextColor = FoTheme.GameTabDisabledText;
+                    b.pressedTextColor = FoTheme.GameTabDisabledText;
+                    b.focusedTextColor = FoTheme.GameTabDisabledText;
+                    continue;
+                }
+
                 b.normalBgSprite = Tab;
                 b.hoveredBgSprite = TabHover;
                 b.pressedBgSprite = TabPress;

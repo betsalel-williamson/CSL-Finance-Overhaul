@@ -12,7 +12,7 @@ namespace FinanceOverhaul.Core
     {
         public const long MaxFaceCents = 10_000_000_000; // ₡100,000,000
         public const int MaxRateBasisPoints = 2000; // 20%
-        public const int MaxPeriods = 360;
+        public const int MaxPeriods = 520; // ten years of weekly coupons
         public const int MaxPeriodDays = 365;
 
         public BondTerms(long faceCents, int rateBasisPoints, int periods, int periodDays)

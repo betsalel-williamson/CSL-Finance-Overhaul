@@ -8,6 +8,7 @@ namespace FinanceOverhaul.Core
         OneYear = 1,
         TwoYears = 2,
         FiveYears = 5,
+        TenYears = 10,
     }
 
     /// <summary>What the market offers for a city bond: a rate, or why not.</summary>
@@ -31,9 +32,11 @@ namespace FinanceOverhaul.Core
     }
 
     /// <summary>
-    /// City bond pricing, "rate by debt": a base rate by term (1y 3.00%, 2y 3.50%, 5y 4.50%) plus
+    /// City bond pricing, "rate by debt": a base rate by term (1y 3.00%, 2y 3.50%, 5y 4.50%, 10y
+    /// 5.50%) plus
     /// a premium of 1.50% per 1× of leverage — (debt already owed + this bond) ÷ annual income —
-    /// capped at +6.00%; an issue that would put leverage above 3× is refused. Integer basis
+    /// capped at +6.00%; an issue that would put leverage above the city's limit (3× at the top
+    /// of the <see cref="BondLadder"/>) or whose term the city has not unlocked is refused. Integer basis
     /// points and cents only (see BondPricingTests for the proved bounds and monotonicity).
     /// </summary>
     public static class BondPricing
@@ -45,12 +48,17 @@ namespace FinanceOverhaul.Core
         public const int PremiumBasisPointsPerLeverage = 150;
         public const int MaxPremiumBasisPoints = 600;
 
-        /// <summary>Leverage cap: debt + new bond ≤ 3 × annual income.</summary>
+        /// <summary>
+        /// The debt limit at the top of the ladder: debt + new bond ≤ 3 × annual income. Lower
+        /// steps have a lower limit (<see cref="BondLadder"/>).
+        /// </summary>
         public const int MaxLeverage = 3;
 
         public const string ReasonDebtCap = "the city would owe more than 3× its annual income";
         public const string ReasonNoIncome = "the city has no income to borrow against";
         public const string ReasonBadInput = "invalid bond request";
+        public const string ReasonTermLocked =
+            "the city's Stock Exchange is not at the level for this term";
 
         public static int BaseRate(BondTerm term)
         {
@@ -62,6 +70,8 @@ namespace FinanceOverhaul.Core
                     return 350;
                 case BondTerm.FiveYears:
                     return 450;
+                case BondTerm.TenYears:
+                    return 550;
                 default:
                     return -1;
             }
@@ -91,6 +101,27 @@ namespace FinanceOverhaul.Core
             long annualIncomeCents
         )
         {
+            return Offer(
+                term,
+                existingDebtCents,
+                faceCents,
+                annualIncomeCents,
+                BondLadder.TopLevel
+            );
+        }
+
+        /// <param name="exchangeLevel">
+        /// The city's Stock Exchange level (0: none), which sets the terms sold and the debt
+        /// limit (<see cref="BondLadder"/>).
+        /// </param>
+        public static BondOffer Offer(
+            BondTerm term,
+            long existingDebtCents,
+            long faceCents,
+            long annualIncomeCents,
+            int exchangeLevel
+        )
+        {
             int baseRate = BaseRate(term);
             if (
                 baseRate < 0
@@ -102,6 +133,11 @@ namespace FinanceOverhaul.Core
                 return Refuse(term, ReasonBadInput);
             }
 
+            if (!BondLadder.Sells(exchangeLevel, term))
+            {
+                return Refuse(term, ReasonTermLocked);
+            }
+
             if (annualIncomeCents <= 0)
             {
                 return Refuse(term, ReasonNoIncome);
@@ -109,7 +145,7 @@ namespace FinanceOverhaul.Core
 
             // Exact decimal arithmetic: leverage = (debt + face) / income.
             decimal owed = (decimal)existingDebtCents + faceCents;
-            if (owed > MaxLeverage * (decimal)annualIncomeCents)
+            if (owed * 2 > BondLadder.At(exchangeLevel).LimitHalves * (decimal)annualIncomeCents)
             {
                 return Refuse(term, ReasonDebtCap);
             }

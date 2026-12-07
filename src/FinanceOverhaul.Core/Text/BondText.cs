@@ -55,12 +55,20 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public static long MaxRaiseCents(long debtCents, long annualIncomeCents)
         {
+            return MaxRaiseCents(debtCents, annualIncomeCents, BondLadder.TopLevel);
+        }
+
+        /// <param name="exchangeLevel">The city's Stock Exchange level (0: none): sets the limit.</param>
+        public static long MaxRaiseCents(long debtCents, long annualIncomeCents, int exchangeLevel)
+        {
             if (annualIncomeCents <= 0 || debtCents < 0)
             {
                 return 0;
             }
 
-            decimal room = BondPricing.MaxLeverage * (decimal)annualIncomeCents - debtCents;
+            decimal room =
+                BondLadder.At(exchangeLevel).LimitHalves * (decimal)annualIncomeCents / 2
+                - debtCents;
             if (room <= 0)
             {
                 return 0;
@@ -94,12 +102,73 @@ namespace FinanceOverhaul.Core
             );
         }
 
+        /// <summary>
+        /// The amount hint: the most the city can raise before its limit, and what the next step
+        /// of the ladder brings ("Next: Stock Exchange level 3 (2× income, 260 Weeks).").
+        /// </summary>
+        public static string RoomHint(long maxCents, long annualIncomeCents, int exchangeLevel)
+        {
+            string room = Strings.Format(
+                "bond.hint.room",
+                WholeMoney(maxCents),
+                WholeMoney(annualIncomeCents),
+                BondLadder.At(exchangeLevel).LimitText
+            );
+            string next = NextStep(exchangeLevel);
+            return next.Length == 0 ? room : Strings.Format("bond.hint.withNext", room, next);
+        }
+
+        /// <summary>What the next step of the ladder brings; empty at the top.</summary>
+        public static string NextStep(int exchangeLevel)
+        {
+            BondStep? next = BondLadder.Next(exchangeLevel);
+            if (next == null)
+            {
+                return string.Empty;
+            }
+
+            return next.Value.Level <= 1
+                ? Strings.Format(
+                    "bond.next.exchange",
+                    next.Value.LimitText,
+                    WeeksText(next.Value.Longest)
+                )
+                : Strings.Format(
+                    "bond.next.level",
+                    Number(next.Value.Level),
+                    next.Value.LimitText,
+                    WeeksText(next.Value.Longest)
+                );
+        }
+
+        /// <summary>The tooltip on a term the city cannot sell yet.</summary>
+        public static string TermLockedTip(BondTerm term)
+        {
+            int level = BondLadder.UnlockLevel(term);
+            return level <= 1
+                ? Strings.Get("bond.term.locked.exchange")
+                : Strings.Format("bond.term.locked.level", Number(level));
+        }
+
         /// <summary>Why an offer was refused, in the player's language.</summary>
         public static string ReasonText(string reason)
         {
+            return ReasonText(reason, BondLadder.TopLevel);
+        }
+
+        public static string ReasonText(string reason, int exchangeLevel)
+        {
             if (reason == BondPricing.ReasonDebtCap)
             {
-                return Strings.Get("bond.reason.debtCap");
+                return Strings.Format(
+                    "bond.reason.debtCap",
+                    BondLadder.At(exchangeLevel).LimitText
+                );
+            }
+
+            if (reason == BondPricing.ReasonTermLocked)
+            {
+                return Strings.Get("bond.reason.termLocked");
             }
 
             if (reason == BondPricing.ReasonNoIncome)
@@ -246,6 +315,16 @@ namespace FinanceOverhaul.Core
         /// <summary>"Owed: loans ₡218,438 + bonds ₡700,000 = ₡918,438 · 0.07× annual income (cap 3×)"</summary>
         public static string OwedFooter(long loanCents, long bondCents, long annualIncomeCents)
         {
+            return OwedFooter(loanCents, bondCents, annualIncomeCents, BondLadder.TopLevel);
+        }
+
+        public static string OwedFooter(
+            long loanCents,
+            long bondCents,
+            long annualIncomeCents,
+            int exchangeLevel
+        )
+        {
             long total = loanCents + bondCents;
             string leverage =
                 annualIncomeCents > 0
@@ -260,7 +339,7 @@ namespace FinanceOverhaul.Core
                 WholeMoney(bondCents),
                 WholeMoney(total),
                 leverage,
-                Number(BondPricing.MaxLeverage)
+                BondLadder.At(exchangeLevel).LimitText
             );
         }
 

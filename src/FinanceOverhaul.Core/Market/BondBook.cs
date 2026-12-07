@@ -125,10 +125,24 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public List<BondCash> Due(int today, ICollection<int> hold)
         {
+            return Due(today, hold, null);
+        }
+
+        /// <summary>
+        /// As <see cref="Due(int, ICollection{int})"/>, but a bond in <paramref name="skip"/> pays
+        /// nothing at all and stays as it is: what it owes is paid by a later call without it.
+        /// </summary>
+        public List<BondCash> Due(int today, ICollection<int> hold, ICollection<int> skip)
+        {
             var paid = new List<BondCash>();
             for (int i = Bonds.Count - 1; i >= 0; i--)
             {
                 IssuedBond b = Bonds[i];
+                if (skip != null && skip.Contains(b.Id))
+                {
+                    continue;
+                }
+
                 BondPayment[] schedule = null;
                 int upTo =
                     hold != null && hold.Contains(b.Id) ? b.Terms.Periods - 1 : b.Terms.Periods;

@@ -2,7 +2,7 @@ using System; // StringComparison
 // ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UIHorizontalAlignment, UILabel,
 //   UIOrientation, UIPanel, UIScrollablePanel, UIScrollbar, UITextField, UITextureSprite
 using ColossalFramework.UI;
-using FinanceOverhaul.Core; // BondTerm, BondText, IssuedBond, ScrollFade, Strings
+using FinanceOverhaul.Core; // BondLadder, BondTerm, BondText, IssuedBond, ScrollFade, Strings
 // UnityEngine: Color32, Mathf, RectOffset, Texture2D, TextureFormat, TextureWrapMode, Vector2,
 //   Vector3
 using UnityEngine;
@@ -137,17 +137,18 @@ namespace FinanceOverhaul
             y += 24f;
             Label(section, null, Strings.Get("bond.term"), 0.75f, Muted).relativePosition =
                 new Vector3(left, y + 6f);
-            BondTerm[] terms = { BondTerm.OneYear, BondTerm.TwoYears, BondTerm.FiveYears };
+            BondTerm[] terms = BondLadder.AllTerms;
+            var termLabels = new string[terms.Length];
+            for (int i = 0; i < terms.Length; i++)
+            {
+                termLabels[i] = BondText.WeeksText(terms[i]);
+            }
+
             termBar = FoToggleTabs.AddEven(
                 section,
                 TermPrefix + "Bar",
-                new[]
-                {
-                    BondText.WeeksText(terms[0]),
-                    BondText.WeeksText(terms[1]),
-                    BondText.WeeksText(terms[2]),
-                },
-                new Vector2(3f * 88f, 28f),
+                termLabels,
+                new Vector2(terms.Length * 88f, 28f),
                 0.8f,
                 i => SetTerm(terms[i])
             );
@@ -159,8 +160,6 @@ namespace FinanceOverhaul
                 {
                     termBar[i].font = font;
                 }
-
-                termButtons[terms[i]] = termBar[i];
             }
 
             y += 30f;

@@ -1,10 +1,10 @@
-using System; // Exception
-using System.Collections.Generic; // Dictionary, List
+using System; // Array, Exception
+using System.Collections.Generic; // List
 // ColossalFramework.UI: UIButton, UIComponent, UIFont, UILabel, UIPanel, UIScrollablePanel,
 //   UITextField, UITextureSprite
 using ColossalFramework.UI;
-// FinanceOverhaul.Core: BondBook, BondBookCodec, BondMath, BondOffer, BondPricing, BondTerm,
-//   BondTerms, BondText, IssuedBond, Strings
+// FinanceOverhaul.Core: BondBook, BondBookCodec, BondLadder, BondMath, BondOffer, BondPricing,
+//   BondTerm, BondTerms, BondText, IssuedBond, Strings
 using FinanceOverhaul.Core;
 using UnityEngine; // Color32, MonoBehaviour, Texture2D, Time
 
@@ -78,9 +78,7 @@ namespace FinanceOverhaul
             repaid,
             owedTitle,
             footer;
-        private readonly Dictionary<BondTerm, UIButton> termButtons =
-            new Dictionary<BondTerm, UIButton>();
-        private BondTerm term = BondTerm.FiveYears;
+        private BondTerm term = BondTerm.OneYear;
         private FoToggleTabs termBar;
         private UIFont font;
         private string shownRows;
@@ -289,23 +287,34 @@ namespace FinanceOverhaul
                 return;
             }
 
+            // The ladder: a term the city's Stock Exchange has not unlocked is greyed, with what
+            // unlocks it as its tooltip; a chosen term that is no longer sold falls back.
+            int level = BondDesk.ExchangeLevel();
+            if (!BondLadder.Sells(level, term))
+            {
+                term = BondLadder.At(level).Longest;
+            }
+
             if (termBar != null)
             {
-                termBar.Choose(
-                    term == BondTerm.OneYear ? 0
-                    : term == BondTerm.TwoYears ? 1
-                    : 2
-                );
+                for (int i = 0; i < BondLadder.AllTerms.Length; i++)
+                {
+                    BondTerm t = BondLadder.AllTerms[i];
+                    bool sold = BondLadder.Sells(level, t);
+                    termBar.SetLocked(i, !sold, sold ? null : BondText.TermLockedTip(t));
+                }
+
+                termBar.Choose(Array.IndexOf(BondLadder.AllTerms, term));
             }
 
             long debt,
                 income;
             BondDesk.CityFinances(out debt, out income);
-            long max = BondText.MaxRaiseCents(debt, income);
+            long max = BondText.MaxRaiseCents(debt, income, level);
             long face = BondText.ParseAmountCents(amount.text);
             bool enabled = ForceShow || (Mod.Settings != null && Mod.Settings.CityBondsEnabled);
             BondOffer offer =
-                face > 0 ? BondPricing.Offer(term, debt, face, income) : default(BondOffer);
+                face > 0 ? BondPricing.Offer(term, debt, face, income, level) : default(BondOffer);
             if (!enabled)
             {
                 hint.text = Strings.Get("bond.hint.off");
@@ -313,7 +322,11 @@ namespace FinanceOverhaul
             }
             else if (face <= 0)
             {
-                hint.text = Strings.Format("bond.hint.amount", BondText.WholeMoney(max));
+                hint.text = Strings.Format(
+                    "bond.hint.amount",
+                    BondText.WholeMoney(max),
+                    BondLadder.At(level).LimitText
+                );
                 hint.textColor = Muted;
             }
             else if (face > BondTerms.MaxFaceCents)
@@ -328,18 +341,14 @@ namespace FinanceOverhaul
             {
                 hint.text = Strings.Format(
                     "bond.refused",
-                    BondText.ReasonText(offer.Reason),
+                    BondText.ReasonText(offer.Reason, level),
                     BondText.WholeMoney(max)
                 );
                 hint.textColor = Refused;
             }
             else
             {
-                hint.text = Strings.Format(
-                    "bond.hint.room",
-                    BondText.WholeMoney(max),
-                    BondText.WholeMoney(income)
-                );
+                hint.text = BondText.RoomHint(max, income, level);
                 hint.textColor = Muted;
             }
 
@@ -372,7 +381,8 @@ namespace FinanceOverhaul
             footer.text = BondText.OwedFooter(
                 debt - book.OutstandingFaceCents,
                 book.OutstandingFaceCents,
-                income
+                income,
+                level
             );
             string sig = BondBookCodec.Format(book) + "@" + today;
             if (quoteOnly && sig == shownRows)

@@ -1,5 +1,4 @@
 using System; // Math
-using System.Globalization; // CultureInfo
 
 namespace FinanceOverhaul.Core
 {
@@ -27,7 +26,12 @@ namespace FinanceOverhaul.Core
     /// </summary>
     public static class BondDueText
     {
-        public static BondDueView View(IssuedBond bond, ShortRepayment owed, BondOffer cover)
+        public static BondDueView View(
+            IssuedBond bond,
+            ShortRepayment owed,
+            BondOffer cover,
+            int exchangeLevel = BondLadder.TopLevel
+        )
         {
             long lastCoupon = owed.OwedCents - bond.Terms.FaceCents;
             var view = new BondDueView
@@ -77,7 +81,7 @@ namespace FinanceOverhaul.Core
                         : Strings.Format(
                             "bond.due.coverRefused",
                             BondText.WholeMoney(bond.Terms.FaceCents),
-                            BondPricing.MaxLeverage.ToString(CultureInfo.InvariantCulture)
+                            BondLadder.At(exchangeLevel).LimitText
                         );
             }
 

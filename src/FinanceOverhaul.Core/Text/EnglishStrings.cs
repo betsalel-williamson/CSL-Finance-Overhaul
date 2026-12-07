@@ -420,12 +420,18 @@ namespace FinanceOverhaul.Core
             },
             {
                 "bond.hint.amount",
-                "Type a whole amount in ₡. Up to {0} before the city owes 3× its annual income."
+                "Type a whole amount in ₡. Up to {0} before the city owes {1}× its annual income."
             },
-            { "bond.hint.room", "Up to {0} before the city owes 3× its annual income ({1})." },
+            { "bond.hint.room", "Up to {0} before the city owes {2}× its annual income ({1})." },
+            { "bond.hint.withNext", "{0} {1}" },
+            { "bond.next.exchange", "Next: a Stock Exchange ({0}× income, {1})." },
+            { "bond.next.level", "Next: Stock Exchange level {0} ({1}× income, {2})." },
+            { "bond.term.locked.exchange", "Needs a Stock Exchange." },
+            { "bond.term.locked.level", "Needs a Stock Exchange at level {0}." },
+            { "bond.reason.termLocked", "the city cannot sell a bond this long yet" },
             { "bond.refused.max", "Refused: one bond can raise at most {0}." },
             { "bond.refused", "Refused: {0}. Most you can raise: {1}." },
-            { "bond.reason.debtCap", "the city would owe more than 3× its annual income" },
+            { "bond.reason.debtCap", "the city would owe more than {0}× its annual income" },
             { "bond.reason.noIncome", "the city has no income to borrow against" },
             { "bond.reason.badInput", "invalid bond request" },
             { "bond.rateLine", "{0} a year ({1} + {2})" },

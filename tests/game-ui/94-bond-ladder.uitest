@@ -1,0 +1,44 @@
+# The bond ladder: longer bonds and a higher debt limit as the Stock Exchange grows. Against fixed
+# finances (₡1,000,000 a year) and a Stock Exchange level set by the scenario: without one the city
+# sells 52 weeks up to 0.5× its income and the hint names the next step; at level 5 it sells 520
+# weeks up to 3×. Sells nothing.
+name bond ladder: the terms sold and the debt limit follow the Stock Exchange level
+show-economy loans
+bonds-section show
+bond-finances 0 1,000,000
+ipo-exchange-level 0
+bonds-term 5
+bonds-amount 400,000
+wait 0.6
+expect-text FinanceOverhaulBondsHint Up to ₡500,000 before the city owes 0.5× its annual income
+expect-text FinanceOverhaulBondsHint Next: a Stock Exchange (1× income, 104 Weeks).
+# the 260-week term asked for is not sold yet: the quote is the 52-week bond's
+expect-text FinanceOverhaulBondsRate a year (3.00% +
+# a locked term stays under the mouse so its tooltip says what unlocks it; clicking it chooses nothing
+expect-tooltip FinanceOverhaulBondsTerm-2 Needs a Stock Exchange.
+expect-tooltip FinanceOverhaulBondsTerm-10 Needs a Stock Exchange at level 5.
+click FinanceOverhaulBondsTerm-10
+wait 0.4
+expect-text FinanceOverhaulBondsRate a year (3.00% +
+capture bond-ladder-no-exchange
+bonds-amount 600,000
+wait 0.6
+expect-text FinanceOverhaulBondsHint Refused: the city would owe more than 0.5×
+ipo-exchange-level 3
+bonds-term 5
+bonds-amount 1,500,000
+wait 0.6
+expect-text FinanceOverhaulBondsRate a year (4.50% +
+expect-text FinanceOverhaulBondsHint Next: Stock Exchange level 5 (3× income, 520 Weeks).
+ipo-exchange-level 5
+bonds-term 10
+bonds-amount 3,000,000
+wait 0.6
+expect-text FinanceOverhaulBondsRate a year (5.50% +
+expect-text FinanceOverhaulBondsHint Up to ₡3,000,000 before the city owes 3× its annual income
+expect-text-fits FinanceOverhaulBondsHint
+capture bond-ladder-level-5
+cleanup:
+ipo-exchange-level real
+bonds-section auto
+close-economy

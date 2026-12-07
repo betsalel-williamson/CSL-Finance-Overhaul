@@ -7,14 +7,29 @@ them at the top of **Economy → Loans**.
 
 ## Selling a bond
 
-1. Pick a term: **52, 104 or 260 Weeks**.
+1. Pick a term: **52, 104, 260 or 520 Weeks**. A greyed term is not open to the city yet: hover it
+   to see what unlocks it.
 2. Type the amount in ₡ (it groups as you type). The panel shows the rate, the weekly cost, the
    total interest, the total and the repayment date.
 3. Click **Sell bond**. The cash arrives at once.
 
 The rate is the base rate for the term plus a premium that grows with how much the city already
-owes. The market refuses a bond that would leave the city owing more than three times its annual
-income; the panel tells you the most you can raise.
+owes. The market refuses a bond that would leave the city owing more than its limit; the panel tells
+you the most you can raise and what the next step brings.
+
+## What the Stock Exchange unlocks
+
+Longer bonds and a higher limit open up as the city's Stock Exchange grows:
+
+| Stock Exchange | The city may owe up to | Longest bond |
+| -------------- | ---------------------- | ------------ |
+| none           | half its annual income | 52 Weeks     |
+| level 1        | 1× its annual income   | 104 Weeks    |
+| level 3        | 2× its annual income   | 260 Weeks    |
+| level 5        | 3× its annual income   | 520 Weeks    |
+
+What the city owes counts its loans and its bonds together. A bond you already sold is never changed
+by this: it runs to its end as agreed.
 
 ## Bonds you owe
 

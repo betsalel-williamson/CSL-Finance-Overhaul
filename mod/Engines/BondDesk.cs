@@ -1,9 +1,10 @@
 using System; // Convert, Exception, Math
-using System.Collections.Generic; // IEnumerable, List
+using System.Collections.Generic; // HashSet, IEnumerable, List
 using System.Text; // Encoding
 // FinanceOverhaul.Core: BondBook, BondBookCodec, BondCash, BondDay, BondDueText, BondDueView,
-//   BondLog, BondMigration, BondOffer, BondPricing, BondRepayment, BondTerm, BondText, IssuedBond,
-//   MissedPayments, Notice, NoticeText, RepaymentWarning, SeenCodec, ShortRepayment, WelcomeBack
+//   BondLadder, BondLog, BondMigration, BondOffer, BondPricing, BondRepayment, BondTerm, BondText,
+//   IssuedBond, MissedPayments, Notice, NoticeText, RepaymentWarning, SeenCodec, ShortRepayment,
+//   WelcomeBack
 using FinanceOverhaul.Core;
 
 // Game classes used without a using (global namespace, Assembly-CSharp): EconomyManager, ItemClass,
@@ -34,6 +35,40 @@ namespace FinanceOverhaul
         // bond). Worked out again each game day, so nothing about it needs saving.
         private static List<ShortRepayment> held = new List<ShortRepayment>();
 
+        // Game UI tests: bonds a running scenario did not sell (the player's) are frozen: no
+        // payment, no warning, no "A bond is due" question, even while the scenario advances
+        // days. What they owe is paid on the first day after the scenario ends.
+        private static readonly HashSet<int> Frozen = new HashSet<int>();
+
+        /// <summary>Freezes these bond ids until <see cref="UnfreezeAll"/> (game UI tests only).</summary>
+        public static void Freeze(IEnumerable<int> ids)
+        {
+            lock (Sync)
+            {
+                foreach (int id in ids)
+                {
+                    Frozen.Add(id);
+                }
+
+                held.RemoveAll(h => Frozen.Contains(h.BondId));
+                ModLog.Info("bonds: " + Frozen.Count + " bond(s) frozen while a game UI test runs");
+            }
+        }
+
+        public static void UnfreezeAll()
+        {
+            lock (Sync)
+            {
+                if (Frozen.Count > 0)
+                {
+                    ModLog.Info("bonds: " + Frozen.Count + " frozen bond(s) released");
+                    lastPaidDay = -1; // what they owe is looked at again on the next step
+                }
+
+                Frozen.Clear();
+            }
+        }
+
         public static BondBook Snapshot()
         {
             lock (Sync)
@@ -48,7 +83,19 @@ namespace FinanceOverhaul
             long debt,
                 income;
             CityFinances(out debt, out income);
-            return BondPricing.Offer(term, debt, faceCents, income);
+            return BondPricing.Offer(term, debt, faceCents, income, ExchangeLevel());
+        }
+
+        /// <summary>
+        /// The city's Stock Exchange level for the bond ladder (0: none). A game UI test with
+        /// fixed finances is at the top of the ladder unless it sets a level itself
+        /// (<c>ipo-exchange-level</c>), so its bonds do not depend on the loaded city.
+        /// </summary>
+        public static int ExchangeLevel()
+        {
+            return testFinances && CompanyDesk.TestExchangeLevel < 0
+                ? BondLadder.TopLevel
+                : CompanyDesk.ExchangeLevel();
         }
 
         // Game UI tests (dev builds): fixed finances, so a scenario's rates and debt cap do not
@@ -186,7 +233,13 @@ namespace FinanceOverhaul
                 lastPaidDay = today;
                 List<RepaymentWarning> soon =
                     b.Bonds.Count == 0 ? null : BondRepayment.Warnings(b, today, CashCents());
-                List<BondCash> due = b.Bonds.Count == 0 ? null : b.Due(today, Hold(b, today));
+                if (soon != null)
+                {
+                    soon.RemoveAll(w => Frozen.Contains(w.BondId));
+                }
+
+                List<BondCash> due =
+                    b.Bonds.Count == 0 ? null : b.Due(today, Hold(b, today), Frozen);
                 if (held.Count > 0)
                 {
                     // At once, on this thread: at full speed a day would pass before the dialog's
@@ -255,7 +308,7 @@ namespace FinanceOverhaul
         /// <summary>Works out which repayments the city cannot afford today; returns their bonds.</summary>
         private static List<int> Hold(BondBook b, int today)
         {
-            held = BondRepayment.Short(b, today, CashCents());
+            held = BondRepayment.Short(b, today, CashCents(), Frozen);
             var ids = new List<int>();
             foreach (ShortRepayment s in held)
             {
@@ -270,7 +323,14 @@ namespace FinanceOverhaul
             long debt,
                 income;
             CityFinances(out debt, out income);
-            return BondRepayment.CoverOffer(bond, BondRepayment.CoverTerm(bond), debt, income);
+            int level = ExchangeLevel();
+            return BondRepayment.CoverOffer(
+                bond,
+                BondRepayment.CoverTerm(bond, level),
+                debt,
+                income,
+                level
+            );
         }
 
         /// <summary>
@@ -289,7 +349,12 @@ namespace FinanceOverhaul
                         IssuedBond bond = b.Find(held[0].BondId);
                         if (bond != null)
                         {
-                            return BondDueText.View(bond, held[0], CoverQuote(bond));
+                            return BondDueText.View(
+                                bond,
+                                held[0],
+                                CoverQuote(bond),
+                                ExchangeLevel()
+                            );
                         }
 
                         held.RemoveAt(0); // repaid some other way (Pay Now)
@@ -510,6 +575,7 @@ namespace FinanceOverhaul
         {
             lock (Sync)
             {
+                Frozen.Clear();
                 book = null;
                 pending = null;
                 held.Clear();

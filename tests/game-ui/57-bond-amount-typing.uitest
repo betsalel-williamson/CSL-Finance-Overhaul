@@ -1,9 +1,11 @@
 # Real key presses in the City bonds amount box: the number regroups as each digit lands, the
 # caret stays beside the digit it was beside, and Backspace or Delete on a separator takes the
-# digit next to it. Sells nothing.
+# digit next to it. Against fixed finances (₡1,000,000 a year), so the amounts are under the limit
+# in any city. Sells nothing.
 name bond amount box: typing regroups, the caret keeps its digit, deleting skips separators
 show-economy loans
 bonds-section show
+bond-finances 0 1,000,000
 bonds-amount 500,000
 # a 1 in front of 500,000
 keys FinanceOverhaulBondsAmount home 1

@@ -78,13 +78,14 @@ shares, fixes the finances with `bond-finances`, sets a price on TST) or reads i
 
 Scenarios run in a real city. The runner protects what was there before:
 
-| Protection             | What happens                                                                                                                                       |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Your orders are frozen | Every order open when the scenario starts is frozen (no fill, expiry or trailing peak) until it ends, even across `run-days` (`OrderDesk.Freeze`). |
-| Settings come back     | Options a scenario changes (order flags, ticker, list sort, Local IPOs values…) are put back and saved when it ends, passed or failed.             |
-| Nothing is announced   | Chirper notices and the IPO dialogs are muted unless a step asks (`notices on`, `ipo-dialog on`).                                                  |
-| Test values end        | Test-only values (fixed finances, exchange level, profits, cash taken) go back to the city's own when the scenario ends.                           |
-| A throw is a failure   | A step that throws fails its scenario; the cleanup lines still run.                                                                                |
+| Protection             | What happens                                                                                                                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Your orders are frozen | Every order open when the scenario starts is frozen (no fill, expiry or trailing peak) until it ends, even across `run-days` (`OrderDesk.Freeze`).                                                              |
+| Your bonds are frozen  | Every bond owed when the scenario starts is frozen (no coupon, repayment, warning or "A bond is due" question) until it ends, even across `run-days`; what it owes is paid on the next day (`BondDesk.Freeze`). |
+| Settings come back     | Options a scenario changes (order flags, ticker, list sort, Local IPOs values…) are put back and saved when it ends, passed or failed.                                                                          |
+| Nothing is announced   | Chirper notices and the IPO dialogs are muted unless a step asks (`notices on`, `ipo-dialog on`).                                                                                                               |
+| Test values end        | Test-only values (fixed finances, exchange level, profits, cash taken) go back to the city's own when the scenario ends.                                                                                        |
+| A throw is a failure   | A step that throws fails its scenario; the cleanup lines still run.                                                                                                                                             |
 
 Days still pass for the city itself, and the trades a scenario makes are real until its cleanup
 undoes them: use a test save for long runs.
@@ -141,6 +142,7 @@ scenario ends. Steps marked _dev_ are for investigating, not for scenarios that 
 | `expect-hidden CONTROL`            | It is not shown.                                                                                                                                                               |                                                              |
 | `expect-text CONTROL TEXT`         | Its text contains TEXT.                                                                                                                                                        |                                                              |
 | `expect-text-is CONTROL TEXT`      | Its text is exactly TEXT.                                                                                                                                                      |                                                              |
+| `expect-tooltip CONTROL TEXT`      | The control is enabled (a disabled control shows no tooltip) and its tooltip contains TEXT.                                                                                    |                                                              |
 | `expect-text-fits CONTROL`         | A label's text is no wider than the label, measured with the game's font.                                                                                                      |                                                              |
 | `expect-opacity CONTROL on\|off`   | A fade or overlay is fully shown or hidden.                                                                                                                                    |                                                              |
 | `expect-no-overflow [CONTROL]`     | Every visible part is inside the control (default: the Invest dialog) and none of our fixed-width labels cuts its text off. Inside a scrolling list only the width is checked. | [01](../../tests/game-ui/01-limit-ticket-ui.uitest)          |
