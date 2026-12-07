@@ -128,6 +128,8 @@ screen edge):
 - **Solid while the mouse is over it** (City Vitals' "Transparent Unhovered").
 - **Compact rows (hide names):** one line per stock — symbol, sparkline, price, pill.
 - **Show sparklines.**
+- **Reset button position:** puts the round toolbar button back at its default place (the saved
+  position is cleared, so it follows the default again).
 - **Change as ₡ instead of %:** the pill shows the same change as the % pill (the game's change
   rate) in ₡ — `price × r ÷ (1 + r)`, cents under ₡10 — so both modes always agree in sign and
   colour (unit tested over 5,000 random cases). Clicking any row's pill flips this too.

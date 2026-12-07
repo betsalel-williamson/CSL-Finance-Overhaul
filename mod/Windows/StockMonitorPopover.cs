@@ -1,6 +1,7 @@
 using System; // Action, Func
 using System.Collections.Generic; // List
-using ColossalFramework.UI; // UIComponent, UIHorizontalAlignment, UILabel, UIPanel, UIView
+// ColossalFramework.UI: UIButton, UIComponent, UIHorizontalAlignment, UILabel, UIPanel, UIView
+using ColossalFramework.UI;
 using FinanceOverhaul.Core; // MonitorQuote, StockMonitor, StockMonitorSettings, Strings
 using UnityEngine; // Color32, Input, Mathf, Vector2, Vector3
 
@@ -197,6 +198,18 @@ namespace FinanceOverhaul
                 () => Settings.ChangeAsCurrency,
                 v => Settings.ChangeAsCurrency = v
             );
+
+            UIButton reset = FoButton.Add(
+                popover,
+                Prefix + "ResetButton",
+                Strings.Get("monitor.settings.resetButton"),
+                new Vector2(PopW - 28f, 24f),
+                0.75f
+            );
+            reset.tooltip = Strings.Get("monitor.settings.resetButton.tip");
+            reset.relativePosition = new Vector3(14f, y + 4f);
+            reset.eventClick += (c, p) => ResetButtonPosition();
+            y += 34f;
 
             UILabel stocks = FoText.Label(
                 popover,

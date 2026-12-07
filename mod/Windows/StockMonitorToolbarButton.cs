@@ -54,11 +54,30 @@ namespace FinanceOverhaul
             buttonIcon.isInteractive = false;
             buttonIcon.texture = IconTexture();
 
-            // Default: in the top-left mod row, right of the first two buttons.
-            float x = float.IsNaN(Settings.ButtonX) ? 177f : Settings.ButtonX;
-            float y = float.IsNaN(Settings.ButtonY) ? 10f : Settings.ButtonY;
-            button.absolutePosition = Clamp(new Vector3(x, y), button.size);
+            PlaceButton();
             StyleButton(false);
+        }
+
+        // Default: in the top-left mod row, right of the first two buttons.
+        private const float DefaultButtonX = 177f;
+        private const float DefaultButtonY = 10f;
+
+        /// <summary>The button where the player left it, or at its default place.</summary>
+        private void PlaceButton()
+        {
+            float x = float.IsNaN(Settings.ButtonX) ? DefaultButtonX : Settings.ButtonX;
+            float y = float.IsNaN(Settings.ButtonY) ? DefaultButtonY : Settings.ButtonY;
+            button.absolutePosition = Clamp(new Vector3(x, y), button.size);
+        }
+
+        /// <summary>The settings' "Reset button position": back to the default place.</summary>
+        private void ResetButtonPosition()
+        {
+            Settings.ButtonX = float.NaN;
+            Settings.ButtonY = float.NaN;
+            Mod.SaveSettings();
+            PlaceButton();
+            ModLog.Info("monitor: button back at its default position");
         }
 
         // A left press becomes a drag once the mouse is this far (screen pixels) from where it

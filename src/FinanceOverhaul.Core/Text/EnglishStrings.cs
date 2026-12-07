@@ -297,6 +297,11 @@ namespace FinanceOverhaul.Core
             { "monitor.settings.compact", "Compact rows (hide names)" },
             { "monitor.settings.sparklines", "Show sparklines" },
             { "monitor.settings.changeCurrency", "Change as ₡ instead of %" },
+            { "monitor.settings.resetButton", "Reset button position" },
+            {
+                "monitor.settings.resetButton.tip",
+                "Moves the Stock Monitor's round button back to where it started."
+            },
             { "monitor.settings.stocks", "Stocks shown" },
             { "monitor.settings.note", "Kept per player (settings file), not in the city save." },
             // Order ticket (the game's Invest dialog)

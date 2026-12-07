@@ -29,5 +29,6 @@ tab sorts by nearest to its trigger, soonest to end, or symbol.
 ## Settings (gear button)
 
 Background opacity (the whole window fades, and it turns solid under the mouse), compact rows,
-sparklines on or off, change in ₡ instead of %, and which stocks are shown. The game's own **Share
-value** charts in the Invest dialog use the same style.
+sparklines on or off, change in ₡ instead of %, and which stocks are shown. **Reset button
+position** puts the round button back where it started if you dragged it somewhere awkward. The
+game's own **Share value** charts in the Invest dialog use the same style.
