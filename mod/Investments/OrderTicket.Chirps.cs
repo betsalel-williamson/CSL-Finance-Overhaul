@@ -1,6 +1,6 @@
 using System; // Exception
 using System.Collections.Generic; // KeyValuePair, List
-using ColossalFramework.UI; // UIComponent, UILabel, UIOrientation, UIPanel, UIScrollablePanel
+using ColossalFramework.UI; // UIComponent, UILabel, UIPanel, UIScrollablePanel
 using FinanceOverhaul.Core; // StockChirp, StockChirps, Strings
 using UnityEngine; // Mathf, Vector2, Vector3
 
@@ -31,14 +31,18 @@ namespace FinanceOverhaul
             chirps.name = ChirpsName;
             chirps.size = new Vector2(dark.width, 160f);
             chirps.isVisible = false; // its tab says what it is (a tooltip here covered the chirps)
-            chirpList = chirps.AddUIComponent<UIScrollablePanel>();
-            chirpList.name = ChirpsName + "List";
-            chirpList.relativePosition = new Vector3(26f, 6f);
-            chirpList.clipChildren = true;
-            chirpList.autoLayout = false;
-            chirpList.scrollWheelDirection = UIOrientation.Vertical;
-            chirpList.scrollWheelAmount = 26;
-            chirpList.builtinKeyNavigation = true;
+            // Sized when shown (the dialog's width is known then).
+            chirpList = FoScrollList
+                .Add(
+                    chirps,
+                    ChirpsName + "List",
+                    new Vector3(26f, 6f),
+                    new Vector2(100f, 100f),
+                    -1f,
+                    false
+                )
+                .Wheel(26)
+                .Panel;
             chirps.zOrder = sides.zOrder + 1;
         }
 

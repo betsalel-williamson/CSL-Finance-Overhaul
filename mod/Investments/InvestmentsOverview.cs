@@ -1,9 +1,7 @@
 using System; // Action, Array, Func
 using System.Collections.Generic; // Dictionary, KeyValuePair, List
 using System.Text; // StringBuilder
-// ColossalFramework.UI: UIComponent, UILabel, UIOrientation, UIPanel, UIScrollablePanel,
-//   UITextureSprite
-using ColossalFramework.UI;
+using ColossalFramework.UI; // UIComponent, UILabel, UIPanel, UIScrollablePanel, UITextureSprite
 // FinanceOverhaul.Core: MonitorQuote, MonitorSort, OverviewPage, OverviewPages, StockDetail,
 //   Strings, TradeOrder
 using FinanceOverhaul.Core;
@@ -361,30 +359,21 @@ namespace FinanceOverhaul
 
         /// <summary>
         /// A list under a view's header that scrolls with the mouse wheel and its scrollbar
-        /// (Kit <see cref="FoScrollbar"/>, shown only when the list is longer than the view).
+        /// (Kit <see cref="FoScrollList"/>: the bar shows only when the list is longer than the view).
         /// </summary>
         internal static UIScrollablePanel Scroller(UIPanel view, string name, float top)
         {
-            float height = view.height - top - Pad;
-            UIScrollablePanel list = view.AddUIComponent<UIScrollablePanel>();
-            list.name = name;
-            list.relativePosition = new Vector3(Pad, top);
-            list.size = new Vector2(view.width - 2f * Pad - FoScrollbar.Width - 4f, height);
-            list.clipChildren = true;
-            list.autoLayout = false;
-            list.scrollWheelDirection = UIOrientation.Vertical;
-            list.scrollWheelAmount = 26;
-            // The game's scrolling list only takes the mouse wheel with this on; without it the
-            // wheel passed on to the Investments list and scrolled the stocks instead.
-            list.builtinKeyNavigation = true;
-            FoScrollFade.Attach(list);
-            list.verticalScrollbar = FoScrollbar.Add(
-                view,
-                name + "Scrollbar",
-                new Vector3(view.width - Pad - FoScrollbar.Width, top),
-                height
-            );
-            return list;
+            return FoScrollList
+                .Add(
+                    view,
+                    name,
+                    new Vector3(Pad, top),
+                    new Vector2(view.width - 2f * Pad, view.height - top - Pad),
+                    -1f,
+                    true
+                )
+                .Wheel(26)
+                .Panel;
         }
 
         /// <summary>

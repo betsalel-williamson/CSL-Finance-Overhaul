@@ -1,8 +1,7 @@
 using System; // Exception
 using System.Collections.Generic; // Dictionary, List
-// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UIDragHandle,
-//   UIHorizontalAlignment, UILabel, UIOrientation, UIPanel, UIScrollablePanel, UITextureSprite,
-//   UIVerticalAlignment, UIView
+// ColossalFramework.UI: UIButton, UIComponent, UIDragHandle, UIHorizontalAlignment, UILabel,
+//   UIPanel, UIScrollablePanel, UITextureSprite, UIVerticalAlignment, UIView
 using ColossalFramework.UI;
 // FinanceOverhaul.Core: MonitorFilter, MonitorOrders, StockMonitor, StockMonitorSettings, Strings
 using FinanceOverhaul.Core;
@@ -359,18 +358,18 @@ namespace FinanceOverhaul
             sortArrow.relativePosition = new Vector3(6f, 8f);
             sortArrow.isInteractive = false;
 
-            list = window.AddUIComponent<UIScrollablePanel>();
-            list.name = Prefix + "Rows";
-            list.size = new Vector2(Width, RowHeight * VisibleRows);
-            list.relativePosition = new Vector3(0f, TitleHeight + BarHeight);
-            list.clipChildren = true;
-            list.autoLayout = true;
-            list.autoLayoutDirection = LayoutDirection.Vertical;
-            list.scrollWheelDirection = UIOrientation.Vertical;
-            list.builtinKeyNavigation = true;
-            // Rows fade at an edge with more past it (the window is see-through, so the rows
-            // themselves fade rather than a band in the panel's colour).
-            FoScrollFade.Attach(list);
+            // Kit FoScrollList, no scrollbar: rows fade at an edge with more past it (the window
+            // is see-through, so the rows themselves fade rather than a band in a panel's colour).
+            list = FoScrollList
+                .Add(
+                    window,
+                    Prefix + "Rows",
+                    new Vector3(0f, TitleHeight + BarHeight),
+                    new Vector2(Width, RowHeight * VisibleRows),
+                    0f,
+                    false
+                )
+                .Panel;
 
             empty = FoText.Label(window, Prefix + "Empty", "", 0.85f, Muted);
             empty.relativePosition = new Vector3(14f, TitleHeight + BarHeight + 12f);
