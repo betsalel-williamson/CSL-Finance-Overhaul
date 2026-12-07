@@ -18,10 +18,10 @@ namespace FinanceOverhaul
     {
         public const float TitleBarHeight = 40f;
         public const float CloseSize = 32f;
-        public const float GearSize = 24f;
+        public const float GearSize = 16f;
 
         /// <summary>Width the two buttons take from the right edge (the drag handle stops here).</summary>
-        public const float ButtonsWidth = CloseSize + GearSize;
+        public const float ButtonsWidth = CloseSize + GearSize + 4f;
 
         /// <summary>A centred caption across the title bar.</summary>
         public static UILabel AddTitle(UIComponent window, string name, string text, float width)
@@ -58,17 +58,24 @@ namespace FinanceOverhaul
             return close;
         }
 
-        /// <summary>The game's round options (gear) button, left of the close button.</summary>
+        /// <summary>
+        /// The small gear the game puts inside a window (the Chirper's settings), left of the
+        /// close button: the plain gear, no round back. The ringed round one is the game's main
+        /// options button, not a button within a window.
+        /// </summary>
         public static UIButton AddGear(UIComponent window, string name, float width)
         {
             UIButton gear = window.AddUIComponent<UIButton>();
             gear.name = name;
             gear.size = new Vector2(GearSize, GearSize);
-            gear.normalBgSprite = "RoundBackBig";
-            gear.hoveredBgSprite = "RoundBackBigHovered";
-            gear.pressedBgSprite = "RoundBackBigPressed";
-            gear.normalFgSprite = "Options";
-            gear.relativePosition = new Vector3(width - CloseSize - GearSize, 7f);
+            gear.normalBgSprite = "Options";
+            gear.hoveredBgSprite = "OptionsHovered";
+            gear.pressedBgSprite = "OptionsPressed";
+            gear.focusedBgSprite = "Options";
+            gear.relativePosition = new Vector3(
+                width - ButtonsWidth,
+                2f + (CloseSize - GearSize) / 2f // centred on the close button
+            );
             return gear;
         }
 

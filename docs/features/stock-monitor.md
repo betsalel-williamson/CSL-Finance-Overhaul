@@ -9,12 +9,13 @@ like a phone stocks app, styled like the City Vitals window players already know
 
 - **Open it** with the round button in the top-left mod row (right-drag to move it; the place is
   remembered). The button looks pressed while the window is open.
-- **Window:** centred title, the game's own gear and close buttons, a dark background behind the
-  rows (35% by default; the gear cycles 35% → 60% → 90% → 0% until the settings popover ships). Drag
-  the title to move it; the position is remembered. Esc closes the settings popover if it is open,
-  then the window, taking its turn before the game's pause menu; while the game's Buy/Sell dialog is
-  open Esc closes that first, as in the game (a prefix on `GameKeyShortcuts.Escape`; game UI
-  scenario 60).
+- **Window:** centred title, the game's close button and its small in-window gear (the Chirper's
+  settings gear; the ringed round one is the game's main options button), a dark background behind
+  the rows (35% by default; the gear cycles 35% → 60% → 90% → 0% until the settings popover ships).
+  Drag the title to move it; the position is remembered. Esc closes the settings popover if it is
+  open, then the window, taking its turn before the game's pause menu; while the game's Buy/Sell
+  dialog is open Esc closes that first, as in the game (a prefix on `GameKeyShortcuts.Escape`; game
+  UI scenario 60).
 - **Filters:** a tab group (`FoToggleTabs`, drawn as the game's tab strip) All · Portfolio (stocks
   the city holds) · Orders (stocks with open orders). **Sort** (click it) cycles Change (biggest
   gain first) → Symbol → Price → Value held. Change follows what the pills show and names its unit:
