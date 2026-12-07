@@ -13,7 +13,7 @@ namespace FinanceOverhaul
     /// <summary>
     /// City bonds in the running game (docs/features/bonds.md). The book lives in the mod's own
     /// save data (<see cref="BondBookCodec.DataId"/>), which vanilla ignores. Once per in-game day,
-    /// right after the vanilla investment update, every coupon and face that has fallen due is paid
+    /// on the game's economy step, every coupon and face that has fallen due is paid
     /// through the game's loan-payment budget line — even if that takes cash below zero, like a
     /// vanilla loan. Selling a bond adds the face through the loan-taken line. Budget calls are in
     /// cents (measured: game UI scenario 36), the same unit as the book.
@@ -156,8 +156,12 @@ namespace FinanceOverhaul
             }
         }
 
-        /// <summary>Postfix target: EconomyManager.SimulationStepInvestments (simulation thread).</summary>
-        public static void OnInvestmentsStepped()
+        /// <summary>
+        /// Postfix target: EconomyManager.SimulationStepImpl (simulation thread, every step; all
+        /// but the first call of a game day return at once). Not the investments step: the game
+        /// runs that one only once the Stock Exchange is unlocked, and a bond is owed either way.
+        /// </summary>
+        public static void OnEconomyStepped()
         {
             int today = OrderDesk.Today;
             if (today == lastPaidDay)
@@ -244,7 +248,11 @@ namespace FinanceOverhaul
         /// and the bookmark goes back as far; the next look at the book finds them missed. The
         /// player's own bonds are untouched (their past payments were made).
         /// </summary>
-        public static void SimulateAway(int days, IEnumerable<int> bondIds)
+        /// <param name="noBookmark">
+        /// The city has never had its payments taken (no bookmark at all), as where the Stock
+        /// Exchange was not unlocked before 0.2.1.
+        /// </param>
+        public static void SimulateAway(int days, IEnumerable<int> bondIds, bool noBookmark)
         {
             lock (Sync)
             {
@@ -255,7 +263,17 @@ namespace FinanceOverhaul
                 }
 
                 Save(b);
-                WriteSeen(OrderDesk.Today - days);
+                if (noBookmark)
+                {
+                    SimulationManager.instance.m_SerializableDataWrapper.EraseData(
+                        SeenCodec.DataId
+                    );
+                }
+                else
+                {
+                    WriteSeen(OrderDesk.Today - days);
+                }
+
                 book = null;
                 pending = null;
                 lastPaidDay = -1;

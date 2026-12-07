@@ -157,27 +157,40 @@ namespace FinanceOverhaul
 
                     break;
                 }
+                case "investments-step":
+                    // investments-step off|on — off: the mod's hooks on the game's investments
+                    // step do nothing, as in a city without the Stock Exchange unlocked (the game
+                    // does not run that step there).
+                    Patcher.TestInvestmentsLocked = a == "off";
+                    break;
                 case "away":
+                case "away-unseen":
                 {
                     // away DAYS — pretends the mod was off this many days: this scenario's bonds
-                    // missed their payments and the Welcome back dialog should ask.
+                    // missed their payments and the Welcome back dialog should ask. away-unseen:
+                    // the same without a bookmark, a city whose payments were never taken.
                     if (ctx.Bonds.Count == 0)
                     {
                         r.Error = "issue-bond first";
                         break;
                     }
 
-                    BondDesk.SimulateAway((int)ParseFloat(a, 0f), ctx.Bonds);
+                    BondDesk.SimulateAway((int)ParseFloat(a, 0f), ctx.Bonds, cmd == "away-unseen");
                     yield return new WaitForSeconds(1f);
                     break;
                 }
                 case "welcome-back":
                 {
                     // welcome-back pay|skip|close — answers the Welcome back dialog (close clicks
-                    // ×, which starts fresh).
+                    // ×, which starts fresh). dismiss: starts fresh if it is still shown (cleanup:
+                    // a scenario that failed before answering must not leave payments waiting).
                     if (WelcomeBackDialog.Current == null || !WelcomeBackDialog.Current.IsShown)
                     {
-                        r.Error = "Welcome back dialog not shown";
+                        if (a != "dismiss")
+                        {
+                            r.Error = "Welcome back dialog not shown";
+                        }
+
                         break;
                     }
 
@@ -292,7 +305,7 @@ namespace FinanceOverhaul
                 case "bond-pay-due":
                     // Runs the daily bond step now (with the simulation paused), paying what is
                     // due today: after bond-backdate, this scenario's coupon.
-                    BondDesk.OnInvestmentsStepped();
+                    BondDesk.OnEconomyStepped();
                     break;
                 case "redeem-new-bonds":
                     // Repays every bond this scenario sold (by the desk or the UI), never the

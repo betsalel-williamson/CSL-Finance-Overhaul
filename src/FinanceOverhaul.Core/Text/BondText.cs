@@ -216,7 +216,28 @@ namespace FinanceOverhaul.Core
             return WeekCount(Math.Max(0, b.Terms.Periods - b.CouponsPaid));
         }
 
-        /// <summary>What Pay Now costs today (the card's Total): the face plus interest accrued this period.</summary>
+        /// <summary>
+        /// The card's Total, as a loan card counts it: the face plus every coupon still to pay.
+        /// </summary>
+        public static long TotalCents(IssuedBond b)
+        {
+            long total = b.Terms.FaceCents;
+            BondPayment[] schedule = BondMath.Schedule(b.Terms);
+            for (int i = Math.Max(0, b.CouponsPaid); i < schedule.Length; i++)
+            {
+                total += schedule[i].Interest;
+            }
+
+            return total;
+        }
+
+        /// <summary>"Pays ₡500,123.45 today: …": the Pay Now button's tooltip.</summary>
+        public static string RepayTip(IssuedBond b, int today)
+        {
+            return Strings.Format("bond.repay.tip", Money(RepayCents(b, today)));
+        }
+
+        /// <summary>What Pay Now costs today: the face plus interest accrued this period.</summary>
         public static long RepayCents(IssuedBond b, int today)
         {
             return BondMath.RedemptionAmount(b.Terms, b.CouponsPaid, today - b.LastCouponDay);

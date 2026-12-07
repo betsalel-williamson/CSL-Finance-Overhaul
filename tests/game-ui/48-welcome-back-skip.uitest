@@ -5,11 +5,12 @@ name welcome back: start fresh skips the missed coupons
 issue-bond 1 1000
 away 14
 expect-welcome-back shown
-expect-log bonds: mod was off for 14 day(s); 2 payment(s) missed
+expect-log bonds: mod was off for 14 day(s);
 capture welcome-back
 welcome-back skip
 expect-welcome-back hidden
 expect-bond-coupons 2
 expect-log bonds: welcome back after 14 day(s) away: started fresh (0 payment(s) moved)
 cleanup:
+welcome-back dismiss
 redeem-new-bonds

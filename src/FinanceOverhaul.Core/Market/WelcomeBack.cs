@@ -64,6 +64,13 @@ namespace FinanceOverhaul.Core
     {
         public int LastSeenDay;
         public int Today;
+
+        /// <summary>
+        /// True when the city has no bookmark and payments are overdue: they were not being
+        /// taken (a city without the Stock Exchange unlocked, before 0.2.1), the mod was not off.
+        /// </summary>
+        public bool Late;
+
         public readonly List<BondCash> Payments = new List<BondCash>();
 
         public int DaysAway
@@ -118,12 +125,38 @@ namespace FinanceOverhaul.Core
         public static MissedPayments Missed(BondBook book, int lastSeenDay, int today)
         {
             var m = new MissedPayments { LastSeenDay = lastSeenDay, Today = today };
-            if (book == null || lastSeenDay == SeenCodec.None || today - lastSeenDay < MinDaysAway)
+            if (book == null)
             {
                 return m;
             }
 
             BondBook copy = BondBookCodec.Parse(BondBookCodec.Format(book));
+            if (lastSeenDay == SeenCodec.None)
+            {
+                // No bookmark: the daily step has never run in this city. Whatever is overdue by
+                // more than a day was not taken, and the player is asked like after time away.
+                List<BondCash> overdue = copy.Due(today);
+                int earliest = today;
+                foreach (BondCash c in overdue)
+                {
+                    earliest = Math.Min(earliest, c.Day);
+                }
+
+                if (today - earliest >= MinDaysAway)
+                {
+                    m.Late = true;
+                    m.LastSeenDay = earliest;
+                    m.Payments.AddRange(overdue);
+                }
+
+                return m;
+            }
+
+            if (today - lastSeenDay < MinDaysAway)
+            {
+                return m;
+            }
+
             foreach (BondCash c in copy.Due(today))
             {
                 if (c.Day > lastSeenDay)
@@ -167,6 +200,32 @@ namespace FinanceOverhaul.Core
         public static string Title
         {
             get { return Strings.Get("welcome.title"); }
+        }
+
+        /// <summary>The title when payments were not being taken (<see cref="MissedPayments.Late"/>).</summary>
+        public static string LateTitle
+        {
+            get { return Strings.Get("welcome.late.title"); }
+        }
+
+        public static string LateAsk
+        {
+            get { return Strings.Get("welcome.late.ask"); }
+        }
+
+        public static string LateLead(int daysLate)
+        {
+            return Strings.Plural("welcome.late.lead", daysLate, Days(daysLate));
+        }
+
+        public static string LatePayHelp(int daysLate)
+        {
+            return Strings.Plural("welcome.late.payHelp", daysLate, Days(daysLate));
+        }
+
+        public static string LateMatured(long cents)
+        {
+            return Strings.Format("welcome.late.matured", Amount(cents));
         }
 
         public static string Skip

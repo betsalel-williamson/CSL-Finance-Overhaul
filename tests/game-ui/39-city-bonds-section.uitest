@@ -22,7 +22,7 @@ wait 0.6
 expect-text FinanceOverhaulBondsOwedTitle Bonds you owe (
 expect-visible FinanceOverhaulBondsRow-$bond
 expect-text-is FinanceOverhaulBondsRepay-$bond Pay Now
-expect-text FinanceOverhaulBondsValue-Total-$bond ₡1,000
+expect-text-is FinanceOverhaulBondsValue-Total-$bond ₡1,030.00
 capture bonds-sold
 # an amount typed without separators is grouped as it is typed
 bonds-amount 3500000

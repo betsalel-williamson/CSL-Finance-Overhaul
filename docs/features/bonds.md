@@ -99,11 +99,17 @@ debt, a bigger bond, less income or a longer term never gives a cheaper rate; th
   bond). Unknown versions and bad lines are skipped; vanilla ignores mod data, so a city saved with
   bonds still opens without the mod (the bonds, and what they owe, simply disappear; the cash
   already received stays). Reloaded from mod data after a hot reload or level load.
-- **Cash:** once per game day, after the vanilla investment update, each due payment goes out
-  through `FetchResource(LoanPayment, …)` and a sale comes in through `AddResource(LoanAmount, …)`,
-  in cents, split into `int`-sized pieces. Payments are made even if cash goes below zero (game UI
-  scenario 61: a ₡2.50 coupon against ₡1 of cash leaves −₡1.50, and repaying the ₡1,000 face then
-  leaves −₡1,001.50); a short-paid amount is logged as a warning.
+- **Daily step:** a postfix on `EconomyManager.SimulationStepImpl`, which the game runs every
+  simulation step in every city; all but the first call of a game day return at once. Until 0.2.1 it
+  was the investments step, which the game runs only once the Stock Exchange is unlocked
+  (`UnlockManager.Unlocked(Feature.Investments)`), so a city without it sold bonds that never paid a
+  coupon or their repayment (game UI scenario 90; such a city is asked about the late payments, see
+  [Save compatibility](./save-compatibility.md#welcome-back-dialog)).
+- **Cash:** once per game day each due payment goes out through `FetchResource(LoanPayment, …)` and
+  a sale comes in through `AddResource(LoanAmount, …)`, in cents, split into `int`-sized pieces.
+  Payments are made even if cash goes below zero (game UI scenario 61: a ₡2.50 coupon against ₡1 of
+  cash leaves −₡1.50, and repaying the ₡1,000 face then leaves −₡1,001.50); a short-paid amount is
+  logged as a warning.
 - **City finances for pricing:** debt = vanilla loans' `m_amountLeft` + outstanding bond faces;
   annual income = the game's weekly income total (`GetIncomeAndExpenses`, all services) × 52.
   Checked in game: the weekly figure matched the Economy panel's total (residential ₡104,668 =
@@ -134,10 +140,11 @@ hint turns red with the reason and the button is disabled. Right, **bonds you ow
 each bond is a card in the look of the game's loan cards, with a name box on top ("Bond #63" until
 the player types a name such as the project it pays for; saved with the city as its own line, so a
 build from before names still reads the bonds), then Amount, Term, Interest, Total, Weekly Cost,
-Time Left (weeks) and Repaid On, as a loan card lists them; **Pay Now** pays the Total = face +
-interest accrued this period; footer with total owed and leverage vs the 3× cap; more rows scroll
-with a vertical scrollbar and edge fades (shown only on overflow; scenario 44). Shown when the
-Options flag is on or while the city still owes a bond. Pins and catalog ids:
+Time Left (weeks) and Repaid On, as a loan card lists them; Total is the face plus every coupon
+still to pay; **Pay Now** pays the face plus the interest accrued this period (its tooltip gives the
+amount); footer with total owed and leverage vs the 3× cap; more rows scroll with a vertical
+scrollbar and edge fades (shown only on overflow; scenario 44). Shown when the Options flag is on or
+while the city still owes a bond. Pins and catalog ids:
 [UI Figma map](../developer/ui-figma-map.md).
 
 In game it replaces the vanilla help strip (`LoanDesc`, hidden while the section shows and restored

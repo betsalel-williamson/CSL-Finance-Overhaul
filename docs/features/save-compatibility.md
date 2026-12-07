@@ -138,6 +138,20 @@ If the Index copy restored shares, one line says so ("Your Index shares (120) ar
   never become free money. Later payments are unchanged either way (unit tested).
 - Game UI scenarios 48 (start fresh), 49 (pay) and 50 (× starts fresh) use the `away DAYS` step.
 
+**Payments never taken (2026-12-07).** A city with no bookmark whose bonds are two or more days
+behind never had its daily bond step run: in 0.2.0 that step ran only once the Stock Exchange was
+unlocked. The same dialog asks, with the same two choices, in words that fit (the mod was not off):
+
+> **Bond payments are late**
+>
+> Your city bonds are 16 days behind on their payments. The payments were not being taken in this
+> city. How do you want to handle them?
+>
+> **[Pay what was missed (₡1,373)]** Pays the 16 days of bond payments today.
+
+Days are counted from the first payment that was not taken. Game UI scenario 91
+(`away-unseen DAYS`).
+
 ## Index copy
 
 Mod data `FinanceOverhaul.IndexCopy` (text `v1`, `shares=`, `spent=` in cents) holds the city's

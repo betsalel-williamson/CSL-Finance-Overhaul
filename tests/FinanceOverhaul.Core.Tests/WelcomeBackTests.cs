@@ -51,6 +51,37 @@ namespace FinanceOverhaul.Core.Tests
         }
 
         [Fact]
+        public void PaymentsNeverTakenAreAskedAbout()
+        {
+            // ₡500,000 at 4.76% for 52 weeks, sold day 1000 in a city whose daily bond step never
+            // ran (no bookmark): three coupons overdue by day 1023.
+            var book = new BondBook();
+            IssuedBond bond;
+            book.Issue(new BondTerms(50_000_000, 476, 52, 7), 1000, out bond);
+            MissedPayments m = WelcomeBack.Missed(book, SeenCodec.None, 1023);
+            Assert.True(m.Late);
+            Assert.Equal(3, m.Payments.Count);
+            Assert.Equal(16, m.DaysAway); // since the first coupon, due day 1007
+            Assert.Equal(0, bond.CouponsPaid); // the book is untouched
+            Assert.Equal(
+                "Your city bonds are 16 days behind on their payments.",
+                WelcomeText.LateLead(m.DaysAway)
+            );
+            Assert.Equal("Pays the 16 days of bond payments today.", WelcomeText.LatePayHelp(16));
+
+            // A coupon due today or yesterday is paid by the daily step, without asking; so is a
+            // city with nothing due (a save from before the bookmark existed).
+            Assert.False(WelcomeBack.Missed(book, SeenCodec.None, 1008).Any);
+            Assert.False(WelcomeBack.Missed(book, SeenCodec.None, 1003).Any);
+
+            // The whole term unpaid: the face is among what is asked about.
+            MissedPayments all = WelcomeBack.Missed(book, SeenCodec.None, 1400);
+            Assert.True(all.Late);
+            Assert.Equal(50_000_000, all.MaturedCents);
+            Assert.Equal(50_000_000 + 2_380_000, all.TotalCents);
+        }
+
+        [Fact]
         public void Example()
         {
             // ₡1,000,000 at 3% for 1 year, sold day 1000: ₡2,500 a month, face on day 1360.
@@ -78,7 +109,8 @@ namespace FinanceOverhaul.Core.Tests
             var book = new BondBook();
             IssuedBond bond;
             book.Issue(new BondTerms(100_000_000, 300, 12, 30), 1000, out bond);
-            Assert.False(WelcomeBack.Missed(book, SeenCodec.None, 1500).Any);
+            // No bookmark and nothing overdue (PaymentsNeverTakenAreAskedAbout has the other case).
+            Assert.False(WelcomeBack.Missed(book, SeenCodec.None, 1029).Any);
             Assert.False(WelcomeBack.Missed(book, 1500, 1500).Any);
             Assert.False(WelcomeBack.Missed(book, 1500, 1400).Any);
         }

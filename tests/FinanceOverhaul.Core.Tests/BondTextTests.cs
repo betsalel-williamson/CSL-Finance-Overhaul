@@ -91,6 +91,12 @@ namespace FinanceOverhaul.Core.Tests
             Assert.Equal("259 Weeks", BondText.CardTimeLeft(b));
             Assert.Equal(BondMath.RedemptionAmount(t, 1, 3), BondText.RepayCents(b, 1010));
             Assert.Equal(50_000_000 + 44_039 * 3 / 7, BondText.RepayCents(b, 1010));
+            // The card's Total is the face plus every coupon still to pay, not what Pay Now costs.
+            Assert.Equal(50_000_000 + 11_450_000 - 44_039, BondText.TotalCents(b));
+            Assert.Equal(
+                "Pays ₡500,188.73 today: the amount plus the interest since the last weekly payment.",
+                BondText.RepayTip(b, 1010)
+            );
         }
 
         [Fact]

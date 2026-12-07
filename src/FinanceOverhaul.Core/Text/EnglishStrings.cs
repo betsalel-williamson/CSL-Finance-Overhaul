@@ -388,6 +388,10 @@ namespace FinanceOverhaul.Core
             { "bond.none", "None yet. Coupons and repayments show in the budget under loans." },
             { "bond.repay", "Pay Now" },
             {
+                "bond.repay.tip",
+                "Pays {0} today: the amount plus the interest since the last weekly payment."
+            },
+            {
                 "bond.hint.off",
                 "Selling new bonds is off (Options → City bonds). Bonds already sold keep paying."
             },
@@ -888,6 +892,19 @@ namespace FinanceOverhaul.Core
                 "A bond reached its end while the mod was off: its {0} is repaid today either way."
             },
             { "welcome.indexBack", "Your Index shares ({0}) are back." },
+            { "welcome.late.title", "Bond payments are late" },
+            { "welcome.late.lead.one", "Your city bonds are {0} day behind on their payments." },
+            { "welcome.late.lead.other", "Your city bonds are {0} days behind on their payments." },
+            {
+                "welcome.late.ask",
+                "The payments were not being taken in this city. How do you want to handle them?"
+            },
+            { "welcome.late.payHelp.one", "Pays the {0} day of bond payments today." },
+            { "welcome.late.payHelp.other", "Pays the {0} days of bond payments today." },
+            {
+                "welcome.late.matured",
+                "A bond reached its end in that time: its {0} is repaid today either way."
+            },
             // Content Manager and Options page
             {
                 "mod.description",

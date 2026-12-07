@@ -306,7 +306,7 @@ namespace FinanceOverhaul
                     BondText.CardAmount(b),
                     BondText.CardTerm(b),
                     BondText.CardInterest(b),
-                    BondText.Money(BondText.RepayCents(b, today)),
+                    BondText.Money(BondText.TotalCents(b)),
                 },
                 new[] { "Amount", "Term", "Interest", "Total" } // not shown: control names for tests
             );
@@ -335,6 +335,7 @@ namespace FinanceOverhaul
                 card.width - RepayWidth - 8f,
                 CardHeight - repay.height - 6f
             );
+            repay.tooltip = BondText.RepayTip(b, today);
             repay.eventClick += (c, p) => OnRepay(id);
         }
 

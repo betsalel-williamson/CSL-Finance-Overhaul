@@ -1,0 +1,19 @@
+# A bond is paid whether or not the Stock Exchange is unlocked. The game runs its investments step
+# only once it is, so a city without it sold bonds that never paid a coupon or their repayment
+# (0.2.0). With that step switched off for the mod, sells a ₡1,000 1-year bond against fixed
+# finances, makes its first coupon due and lets a day pass: the coupon is paid; then makes the
+# rest of the term due: the bond is repaid. Costs the city ₡30 of interest.
+name city bond: coupons and the repayment are paid without the Stock Exchange unlocked
+investments-step off
+bond-finances 0 1,000,000
+issue-bond 1 1000
+bond-backdate 7
+run-days 1
+expect-log coupon ₡0.58
+expect-bond-coupons 1
+bond-backdate 357
+run-days 1
+expect-log principal ₡1,000.00
+cleanup:
+investments-step on
+redeem-new-bonds

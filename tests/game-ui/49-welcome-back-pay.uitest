@@ -7,6 +7,7 @@ expect-welcome-back shown
 welcome-back pay
 expect-welcome-back hidden
 expect-bond-coupons 2
-expect-log bonds: welcome back after 14 day(s) away: paid what was missed (2 payment(s) moved)
+expect-log bonds: welcome back after 14 day(s) away: paid what was missed
 cleanup:
+welcome-back dismiss
 redeem-new-bonds

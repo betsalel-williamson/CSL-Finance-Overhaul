@@ -1,0 +1,16 @@
+# A city whose bond payments were never taken (no Stock Exchange unlocked, 0.2.0) is asked what to
+# do with them when it loads, like after time away, in words that fit: the payments are late, the
+# mod was not off. Sells a ₡1,000 1-year bond, makes two coupons overdue with no bookmark in the
+# save (the first was due 7 days ago), and pays them.
+name bond payments never taken: the city is asked, and paying takes both coupons today
+issue-bond 1 1000
+away-unseen 14
+expect-welcome-back shown
+expect-log welcome back: shown (7 day(s) late, never taken)
+capture bond-payments-late
+welcome-back pay
+expect-welcome-back hidden
+expect-bond-coupons 2
+cleanup:
+welcome-back dismiss
+redeem-new-bonds

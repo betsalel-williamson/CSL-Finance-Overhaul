@@ -9,4 +9,5 @@ expect-welcome-back hidden
 expect-bond-coupons 2
 expect-log bonds: welcome back after 14 day(s) away: started fresh (0 payment(s) moved)
 cleanup:
+welcome-back dismiss
 redeem-new-bonds

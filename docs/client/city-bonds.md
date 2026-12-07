@@ -19,14 +19,15 @@ income; the panel tells you the most you can raise.
 ## Bonds you owe
 
 Each bond is a card like the game's loans: its amount, term, interest, weekly cost, time left, the
-day it is repaid and the Total that paying now costs. Type a name in its box (it starts as
-`Bond #63`) to remember what the money was for; the name is saved with the city.
+day it is repaid and the Total: the amount plus all the interest still to pay. Type a name in its
+box (it starts as `Bond #63`) to remember what the money was for; the name is saved with the city.
 
 - A coupon (the interest) goes out **every week**, like a loan payment, and shows in Economy under
   loan expenses.
 - The amount you raised is repaid with the last coupon.
 - **Pay Now** pays a bond off early: the amount raised plus the interest built up since the last
-  coupon.
+  coupon. Hover the button to see what that costs today.
+- Bonds are paid whether or not the city has a Stock Exchange.
 
 The list scrolls when you owe several bonds. City Treasury chirps when a bond is repaid (see
 [Notices](./notices.md)).

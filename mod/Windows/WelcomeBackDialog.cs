@@ -132,7 +132,13 @@ namespace FinanceOverhaul
             header.color = Header;
             header.size = new Vector2(Width, 36f);
             header.relativePosition = Vector3.zero;
-            UILabel title = FoText.Wrapped(header, WelcomeText.Title, 1.1f, White, Width - 60f);
+            UILabel title = FoText.Wrapped(
+                header,
+                m.Late ? WelcomeText.LateTitle : WelcomeText.Title,
+                1.1f,
+                White,
+                Width - 60f
+            );
             title.relativePosition = new Vector3(12f, 8f);
 
             // × does the default: start fresh from today.
@@ -149,16 +155,32 @@ namespace FinanceOverhaul
             float y = 48f;
             float inner = Width - 2 * Pad;
             y = Place(
-                FoText.Wrapped(panel, WelcomeText.Lead(m.DaysAway), 0.875f, White, inner),
+                FoText.Wrapped(
+                    panel,
+                    m.Late ? WelcomeText.LateLead(m.DaysAway) : WelcomeText.Lead(m.DaysAway),
+                    0.875f,
+                    White,
+                    inner
+                ),
                 y,
                 8f
             );
-            y = Place(FoText.Wrapped(panel, WelcomeText.Ask, 0.8125f, Body, inner), y, 12f);
+            y = Place(
+                FoText.Wrapped(
+                    panel,
+                    m.Late ? WelcomeText.LateAsk : WelcomeText.Ask,
+                    0.8125f,
+                    Body,
+                    inner
+                ),
+                y,
+                12f
+            );
 
             y = Choice(
                 y,
                 WelcomeText.Pay(m.TotalCents),
-                WelcomeText.PayHelp(m.DaysAway),
+                m.Late ? WelcomeText.LatePayHelp(m.DaysAway) : WelcomeText.PayHelp(m.DaysAway),
                 36f,
                 true
             );
@@ -166,7 +188,15 @@ namespace FinanceOverhaul
             if (m.MaturedCents > 0)
             {
                 y = Place(
-                    FoText.Wrapped(panel, WelcomeText.Matured(m.MaturedCents), 0.75f, Body, inner),
+                    FoText.Wrapped(
+                        panel,
+                        m.Late
+                            ? WelcomeText.LateMatured(m.MaturedCents)
+                            : WelcomeText.Matured(m.MaturedCents),
+                        0.75f,
+                        Body,
+                        inner
+                    ),
                     y,
                     8f
                 );
@@ -191,7 +221,11 @@ namespace FinanceOverhaul
             panel.height = y + 16f;
             FoWindow.CenterOnScreen(panel);
             panel.BringToFront();
-            ModLog.Info("welcome back: shown (" + m.DaysAway + " day(s) away)");
+            ModLog.Info(
+                "welcome back: shown ("
+                    + m.DaysAway
+                    + (m.Late ? " day(s) late, never taken)" : " day(s) away)")
+            );
         }
 
         private float Choice(float y, string button, string help, float buttonHeight, bool main)
