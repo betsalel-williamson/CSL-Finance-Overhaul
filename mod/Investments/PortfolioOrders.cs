@@ -200,19 +200,7 @@ namespace FinanceOverhaul
         /// </summary>
         private void Rebuild(UIComponent list, TradeOrder[] orders, int today)
         {
-            var scroller = list as UIScrollablePanel;
-            Vector2 scrollBefore = scroller != null ? scroller.scrollPosition : Vector2.zero;
-            try
-            {
-                RebuildCards(list, orders, today);
-            }
-            finally
-            {
-                if (scroller != null && scroller.scrollPosition != scrollBefore)
-                {
-                    scroller.scrollPosition = scrollBefore;
-                }
-            }
+            FoScrollList.Keep(list as UIScrollablePanel, () => RebuildCards(list, orders, today));
         }
 
         private void RebuildCards(UIComponent list, TradeOrder[] orders, int today)

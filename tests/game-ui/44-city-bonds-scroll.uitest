@@ -17,17 +17,17 @@ click FinanceOverhaulBondsSell
 wait 0.4
 click FinanceOverhaulBondsSell
 wait 0.8
-expect-visible FinanceOverhaulBondsOwedScrollbar
+expect-visible FinanceOverhaulBondsOwedListScrollbar
 # Edge fades: at the top only the bottom fades (more rows below)
 wait 0.6
-expect-opacity FinanceOverhaulBondsFadeTop off
-expect-opacity FinanceOverhaulBondsFadeBottom on
+expect-opacity FinanceOverhaulBondsOwedListFadeTop off
+expect-opacity FinanceOverhaulBondsOwedListFadeBottom on
 expect-no-overlap FinanceOverhaulBondsOwedList FinanceOverhaulBondsFooter
 scroll-bottom FinanceOverhaulBondsOwedList
 expect-in-view FinanceOverhaulBondsRow-$bond FinanceOverhaulBondsOwedList
 # ...and at the bottom only the top fades
-expect-opacity FinanceOverhaulBondsFadeTop on
-expect-opacity FinanceOverhaulBondsFadeBottom off
+expect-opacity FinanceOverhaulBondsOwedListFadeTop on
+expect-opacity FinanceOverhaulBondsOwedListFadeBottom off
 capture bonds-scrolled
 cleanup:
 redeem-new-bonds

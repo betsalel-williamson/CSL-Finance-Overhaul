@@ -190,9 +190,11 @@ the project it pays for; saved with the city as its own line, so a build from be
 reads the bonds), then Amount, Term, Interest, Total, Weekly Cost, Time Left (weeks) and Repaid On,
 as a loan card lists them; Total is the face plus every coupon still to pay; **Pay Now** pays the
 face plus the interest accrued this period (its tooltip gives the amount); footer with total owed
-and leverage vs the step's cap; more rows scroll with a vertical scrollbar and edge fades (shown
-only on overflow; scenario 44). Shown when the Options flag is on or while the city still owes a
-bond. Pins and catalog ids: [UI Figma map](../developer/ui-figma-map.md).
+and leverage vs the step's cap; more rows scroll in a Kit `FoScrollList` (a vertical scrollbar, a
+band of the panel's colour over an edge with more cards past it, and its place kept when the cards
+are drawn again, as on every new day: scenario 95) (shown only on overflow; scenario 44). Shown when
+the Options flag is on or while the city still owes a bond. Pins and catalog ids:
+[UI Figma map](../developer/ui-figma-map.md).
 
 In game it replaces the vanilla help strip (`LoanDesc`, hidden while the section shows and restored
 when it hides or the mod reloads) at 1108 × 271 UI units. The amount accepts whole ₡ with commas or

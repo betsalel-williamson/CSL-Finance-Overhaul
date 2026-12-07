@@ -1,12 +1,12 @@
 using System; // Array, Exception
 using System.Collections.Generic; // List
 // ColossalFramework.UI: UIButton, UIComponent, UIFont, UILabel, UIPanel, UIScrollablePanel,
-//   UITextField, UITextureSprite
+//   UITextField
 using ColossalFramework.UI;
 // FinanceOverhaul.Core: BondBook, BondBookCodec, BondLadder, BondMath, BondOffer, BondPricing,
 //   BondTerm, BondTerms, BondText, IssuedBond, Strings
 using FinanceOverhaul.Core;
-using UnityEngine; // Color32, MonoBehaviour, Texture2D, Time
+using UnityEngine; // Color32, MonoBehaviour, Time
 
 // Game classes used without a using (global namespace, Assembly-CSharp): EconomyPanel,
 //   SimulationManager
@@ -39,14 +39,7 @@ namespace FinanceOverhaul
         public const string CardValuePrefix = Prefix + "Value-";
         public const string TermPrefix = Prefix + "Term-";
         public const string OwedListName = Prefix + "OwedList";
-        public const string OwedScrollbarName = Prefix + "OwedScrollbar";
-        private const float ScrollbarW = 12f;
-        public const string FadeTopName = Prefix + "FadeTop";
-        public const string FadeBottomName = Prefix + "FadeBottom";
-        private UITextureSprite fadeTop,
-            fadeBottom;
-        private Texture2D fadeTopTexture,
-            fadeBottomTexture;
+        private FoScrollList owed;
 
         private static readonly Color32 Heading = FoTheme.GameHeading;
         private static readonly Color32 Text = FoTheme.GameText;
@@ -252,14 +245,9 @@ namespace FinanceOverhaul
                     Destroy(section.gameObject);
                 }
 
-                if (fadeTopTexture != null)
+                if (owed != null)
                 {
-                    Destroy(fadeTopTexture);
-                }
-
-                if (fadeBottomTexture != null)
-                {
-                    Destroy(fadeBottomTexture);
+                    owed.Dispose();
                 }
 
                 if (strip != null)
@@ -392,11 +380,11 @@ namespace FinanceOverhaul
 
             if (sig != shownRows && !NameBeingTyped())
             {
-                RebuildRows(book, today);
+                owed.Rebuild(() => RebuildRows(book, today));
                 shownRows = sig;
             }
 
-            UpdateFades(); // rows lay out after they are added; catch up on the next refresh
+            owed.Fade(); // rows lay out after they are added; catch up on the next refresh
         }
 
         private void RebuildRows(BondBook book, int today)
@@ -406,7 +394,6 @@ namespace FinanceOverhaul
             if (book.Bonds.Count == 0)
             {
                 Label(owedList, null, Strings.Get("bond.none"), 0.7f, Muted);
-                UpdateFades();
                 return;
             }
 
@@ -416,8 +403,6 @@ namespace FinanceOverhaul
             {
                 BuildCard(b, today);
             }
-
-            UpdateFades();
         }
 
         /// <summary>A name box on a card has the keyboard: the cards wait until it lets go.</summary>

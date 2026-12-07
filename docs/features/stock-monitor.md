@@ -42,6 +42,13 @@ see-through, so the rows fade themselves (Kit `FoScrollFade`, each row's opacity
 list has. The Investments overview's City and Feed lists fade the same way. Scenario 45
 `expect-fade` checks the top and bottom rows at the top and after a scroll.
 
+The Kit's `FoScrollList` puts the rule in one place for a list the mod builds: the wheel, the
+scrollbar shown only while there is more than fits (`FoScrollbar`), the edge fade (rows fading
+themselves, or `Bands(colour)` for cards too tall to fade whole on a plain panel), and `Rebuild`,
+which draws the rows again without losing the player's place. `FoScrollList.Keep` does the last part
+for a list the game owns (Your Portfolio's orders). The bonds list uses it; the Stock Monitor,
+overview and chirp lists still set the same parts up themselves.
+
 ## Orders tab (shipped)
 
 The Orders tab lists the orders themselves, grouped by stock (Figma band 10, pins 13 to 20). The tab

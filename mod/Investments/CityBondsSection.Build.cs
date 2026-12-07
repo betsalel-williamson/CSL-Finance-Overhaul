@@ -1,11 +1,9 @@
 using System; // StringComparison
-// ColossalFramework.UI: LayoutDirection, UIButton, UIComponent, UIHorizontalAlignment, UILabel,
-//   UIOrientation, UIPanel, UIScrollablePanel, UIScrollbar, UITextField, UITextureSprite
+// ColossalFramework.UI: UIButton, UIComponent, UIHorizontalAlignment, UILabel, UIPanel,
+//   UITextField
 using ColossalFramework.UI;
-using FinanceOverhaul.Core; // BondLadder, BondTerm, BondText, IssuedBond, ScrollFade, Strings
-// UnityEngine: Color32, Mathf, RectOffset, Texture2D, TextureFormat, TextureWrapMode, Vector2,
-//   Vector3
-using UnityEngine;
+using FinanceOverhaul.Core; // BondLadder, BondTerm, BondText, IssuedBond, Strings
+using UnityEngine; // Color32, Mathf, RectOffset, Vector2, Vector3
 
 namespace FinanceOverhaul
 {
@@ -212,33 +210,20 @@ namespace FinanceOverhaul
             // The footer may wrap to two lines; the list ends above both.
             footer = Wrapped(section, FooterName, rightW, 0.7f, Muted);
             footer.relativePosition = new Vector3(right, section.height - 36f);
-            owedList = section.AddUIComponent<UIScrollablePanel>();
-            owedList.name = OwedListName;
-            owedList.relativePosition = new Vector3(right, 68f);
-            owedList.size = new Vector2(rightW - ScrollbarW - 4f, footer.relativePosition.y - 74f);
-            owedList.autoLayout = true;
-            owedList.autoLayoutDirection = LayoutDirection.Vertical;
-            owedList.autoLayoutPadding = new RectOffset(0, 0, 0, 6);
-            owedList.clipChildren = true;
-            owedList.scrollWheelDirection = UIOrientation.Vertical;
-            owedList.builtinKeyNavigation = true;
-            owedList.verticalScrollbar = Scrollbar(
-                section,
-                new Vector3(right + rightW - ScrollbarW, 68f),
-                owedList.height
-            );
-
-            // Edge fades (scrolling-list rule, option A): rows dissolve into the panel at an
-            // edge with more rows past it.
-            fadeTopTexture = FadeTexture(Panel, true);
-            fadeBottomTexture = FadeTexture(Panel, false);
-            fadeTop = Fade(FadeTopName, fadeTopTexture, owedList.relativePosition.y);
-            fadeBottom = Fade(
-                FadeBottomName,
-                fadeBottomTexture,
-                owedList.relativePosition.y + owedList.height - ScrollFade.DefaultLength
-            );
-            owedList.eventScrollPositionChanged += (c, p) => UpdateFades();
+            // Kit FoScrollList: wheel, scrollbar, a band of the panel's colour over an edge with more
+            // cards past it (a card is too tall to fade whole), and
+            // the place kept when the cards are drawn again.
+            owed = FoScrollList
+                .Add(
+                    section,
+                    OwedListName,
+                    new Vector3(right, 68f),
+                    new Vector2(rightW, footer.relativePosition.y - 74f),
+                    6f,
+                    true
+                )
+                .Bands(Panel);
+            owedList = owed.Panel;
         }
 
         private const float CardHeight = 116f;
@@ -376,67 +361,6 @@ namespace FinanceOverhaul
             }
 
             return right;
-        }
-
-        private UITextureSprite Fade(string name, Texture2D texture, float y)
-        {
-            UITextureSprite s = section.AddUIComponent<UITextureSprite>();
-            s.name = name;
-            s.texture = texture;
-            s.size = new Vector2(owedList.width, ScrollFade.DefaultLength);
-            s.relativePosition = new Vector3(owedList.relativePosition.x, y);
-            s.isInteractive = false;
-            s.opacity = 0f;
-            return s;
-        }
-
-        /// <summary>Panel colour fading to clear; <paramref name="solidAtTop"/> for the top edge.</summary>
-        private static Texture2D FadeTexture(Color32 colour, bool solidAtTop)
-        {
-            const int h = 32;
-            var t = new Texture2D(1, h, TextureFormat.RGBA32, false);
-            t.name = "FinanceOverhaulBondsFade";
-            t.wrapMode = TextureWrapMode.Clamp;
-            for (int y = 0; y < h; y++)
-            {
-                float f = y / (float)(h - 1); // 0 = bottom row of the texture
-                float a = solidAtTop ? f : 1f - f;
-                a = a * a * (3f - 2f * a); // smoothstep: a soft feather
-                t.SetPixel(0, y, new Color32(colour.r, colour.g, colour.b, (byte)(255 * a)));
-            }
-
-            t.Apply();
-            return t;
-        }
-
-        /// <summary>Shows each fade only while there are more rows past its edge.</summary>
-        private void UpdateFades()
-        {
-            if (fadeTop == null || owedList == null)
-            {
-                return;
-            }
-
-            float top,
-                bottom;
-            ScrollFade.Alphas(
-                owedList.scrollPosition.y,
-                owedList.height,
-                owedList.CalculateViewSize().y,
-                ScrollFade.DefaultLength,
-                out top,
-                out bottom
-            );
-            fadeTop.opacity = top;
-            fadeBottom.opacity = bottom;
-            fadeTop.BringToFront();
-            fadeBottom.BringToFront();
-        }
-
-        /// <summary>The owed list's scrollbar (Kit <see cref="FoScrollbar"/>).</summary>
-        private static UIScrollbar Scrollbar(UIComponent parent, Vector3 at, float height)
-        {
-            return FoScrollbar.Add(parent, OwedScrollbarName, at, height);
         }
 
         private UILabel Row(float left, ref float y, string label, string name)
