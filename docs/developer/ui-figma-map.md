@@ -170,7 +170,7 @@ geometry (40 px bar, 24 px gear beside a 32 px close button flush right).
 | 8   | `monitor.detail`         | Detail                 | Retired 2026-11-26: moved into the Invest dialog (`OrderTicket.Info`)            |
 | 9   | `monitor.stats`          | Stats                  | In the Invest dialog (`FO/StatGrid`, `StockDetail`)                              |
 | 10  | `monitor.trade`          | Buy / Sell             | The row click opens the game's Invest dialog                                     |
-| 11  | `monitor.open`           | Toolbar button         | Shipped (top-left mod row, right-drag to move)                                   |
+| 11  | `monitor.open`           | Toolbar button         | Shipped (top-left mod row, drag to move)                                         |
 | 12  | `monitor.flag`           | Options flag           | Shipped: Stock Monitor window (testing)                                          |
 | 13  | `monitor.tabs`           | Tabs + order count     | Shipped (`MonitorOrders.TabLabel`)                                               |
 | 14  | `monitor.orders-badge`   | Orders badge           | Shipped (`StockMonitor.OrdersBadge`); All and Portfolio rows                     |

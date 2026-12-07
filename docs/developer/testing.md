@@ -234,15 +234,16 @@ All log what they find; none fails unless the control is missing.
 
 #### Stock Monitor
 
-| Step                                            | What it does                                                          | Scenario                                                   |
-| ----------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `monitor open\|close`                           | Sets the window open or closed outright (never toggles the player's). | [27](../../tests/game-ui/27-stock-monitor-list.uitest)     |
-| `monitor remember\|restore`                     | Snapshots the player's monitor settings and puts them back exactly.   | [27](../../tests/game-ui/27-stock-monitor-list.uitest)     |
-| `monitor-sort Change\|Symbol\|Price\|ValueHeld` | The sort, in its natural direction.                                   | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
-| `monitor-change percent\|currency`              | What the pills show.                                                  | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
-| `monitor-compact on\|off`                       | The Compact rows setting.                                             | [54](../../tests/game-ui/54-monitor-orders-tab.uitest)     |
-| `expect-monitor-order az\|za`                   | The shown rows' symbols run that way, top to bottom.                  | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
-| `expect-monitor-pills-desc`                     | The shown ₡ pills never increase, top to bottom.                      | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| Step                                            | What it does                                                                                                                          | Scenario                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `monitor open\|close`                           | Sets the window open or closed outright (never toggles the player's).                                                                 | [27](../../tests/game-ui/27-stock-monitor-list.uitest)     |
+| `monitor remember\|restore`                     | Snapshots the player's monitor settings and puts them back exactly.                                                                   | [27](../../tests/game-ui/27-stock-monitor-list.uitest)     |
+| `monitor-sort Change\|Symbol\|Price\|ValueHeld` | The sort, in its natural direction.                                                                                                   | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| `monitor-change percent\|currency`              | What the pills show.                                                                                                                  | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| `monitor-compact on\|off`                       | The Compact rows setting.                                                                                                             | [54](../../tests/game-ui/54-monitor-orders-tab.uitest)     |
+| `monitor-button-drag DX DY`                     | A left press on the Stock Monitor button dragged DX, DY screen pixels and let go: the button must move and the window stay as it was. | [96](../../tests/game-ui/96-monitor-button-drag.uitest)    |
+| `expect-monitor-order az\|za`                   | The shown rows' symbols run that way, top to bottom.                                                                                  | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
+| `expect-monitor-pills-desc`                     | The shown ₡ pills never increase, top to bottom.                                                                                      | [45](../../tests/game-ui/45-monitor-sort-direction.uitest) |
 
 #### LED ticker
 

@@ -23,17 +23,27 @@ namespace FinanceOverhaul
             button.playAudioEvents = true;
             button.eventClick += (c, p) =>
             {
-                if (p.buttons == UIMouseButton.Left)
+                // A press that moved the button was a drag, not a click.
+                if (p.buttons == UIMouseButton.Left && !movedThisPress)
                 {
                     Toggle();
                 }
             };
             button.eventMouseDown += (c, p) =>
             {
+                // Either mouse button drags it: the left one once the mouse has moved a little
+                // (a still press is a click), the right one at once.
+                movedThisPress = false;
                 if (p.buttons == UIMouseButton.Right)
                 {
                     dragging = true;
+                    dragMouseButton = 1;
                     lastMouse = Input.mousePosition;
+                }
+                else if (p.buttons == UIMouseButton.Left)
+                {
+                    pressed = true;
+                    pressedAt = Input.mousePosition;
                 }
             };
 
@@ -51,6 +61,14 @@ namespace FinanceOverhaul
             StyleButton(false);
         }
 
+        // A left press becomes a drag once the mouse is this far (screen pixels) from where it
+        // went down; under it, letting go is a click.
+        private const float DragStartPixels = 6f;
+        private bool pressed;
+        private bool movedThisPress;
+        private int dragMouseButton = 1;
+        private Vector3 pressedAt;
+
         private void StyleButton(bool open)
         {
             if (button == null)
@@ -64,12 +82,52 @@ namespace FinanceOverhaul
 
         private void DragButton()
         {
+            DragButton(Input.mousePosition, Input.GetMouseButton(0), Input.GetMouseButton(1));
+        }
+
+        /// <summary>
+        /// Game UI tests: a left press on the button, the mouse moved by that many screen
+        /// pixels (y down) and let go, then the click the game sends on release. True when the
+        /// button followed the mouse.
+        /// </summary>
+        internal bool TestDrag(float dx, float dy)
+        {
+            Vector3 from = button.absolutePosition;
+            Vector3 down = Input.mousePosition;
+            movedThisPress = false;
+            pressed = true;
+            pressedAt = down;
+            DragButton(down + new Vector3(dx, -dy), true, false);
+            DragButton(down + new Vector3(dx, -dy), false, false);
+            button.SimulateClick();
+            movedThisPress = false; // the next real press starts clean, as a mouse down does
+            return button.absolutePosition != from;
+        }
+
+        private void DragButton(Vector3 mouse, bool leftHeld, bool rightHeld)
+        {
+            if (pressed && !dragging)
+            {
+                if (!leftHeld)
+                {
+                    pressed = false;
+                }
+                else if ((mouse - pressedAt).magnitude >= DragStartPixels)
+                {
+                    pressed = false;
+                    dragging = true;
+                    movedThisPress = true;
+                    dragMouseButton = 0;
+                    lastMouse = pressedAt;
+                }
+            }
+
             if (!dragging)
             {
                 return;
             }
 
-            if (!Input.GetMouseButton(1))
+            if (!(dragMouseButton == 0 ? leftHeld : rightHeld))
             {
                 dragging = false;
                 Settings.ButtonX = button.absolutePosition.x;
@@ -79,8 +137,8 @@ namespace FinanceOverhaul
             }
 
             // Screen pixels → UI units (UI y grows downward).
-            Vector3 delta = Input.mousePosition - lastMouse;
-            lastMouse = Input.mousePosition;
+            Vector3 delta = mouse - lastMouse;
+            lastMouse = mouse;
             float scale = UIView.GetAView().GetScreenResolution().y / Mathf.Max(1f, Screen.height);
             button.absolutePosition = Clamp(
                 button.absolutePosition + new Vector3(delta.x * scale, -delta.y * scale),

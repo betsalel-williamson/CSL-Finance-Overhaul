@@ -18,10 +18,10 @@ namespace FinanceOverhaul
     {
         public const float TitleBarHeight = 40f;
         public const float CloseSize = 32f;
-        public const float GearSize = 16f;
+        public const float GearSize = 26f; // the close button's circle, inside its 32 box
 
         /// <summary>Width the two buttons take from the right edge (the drag handle stops here).</summary>
-        public const float ButtonsWidth = CloseSize + GearSize + 4f;
+        public const float ButtonsWidth = CloseSize + GearSize + 2f;
 
         /// <summary>A centred caption across the title bar.</summary>
         public static UILabel AddTitle(UIComponent window, string name, string text, float width)

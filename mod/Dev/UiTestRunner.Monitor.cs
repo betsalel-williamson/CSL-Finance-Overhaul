@@ -22,6 +22,39 @@ namespace FinanceOverhaul
         {
             switch (cmd)
             {
+                case "monitor-button-drag":
+                {
+                    // monitor-button-drag DX DY — a left press on the Stock Monitor's round
+                    // button, dragged that many screen pixels and let go: the button must move
+                    // and the window must stay as it was (a drag is not a click).
+                    if (StockMonitorHost.Current == null)
+                    {
+                        r.Error = "no Stock Monitor";
+                        break;
+                    }
+
+                    UIComponent window = FindControl(StockMonitorHost.WindowName);
+                    bool openBefore = window != null && window.isVisible;
+                    string[] f = line.Split(' ');
+                    bool moved = StockMonitorHost.Current.TestDrag(
+                        ParseFloat(f.Length > 1 ? f[1] : null, 0f),
+                        ParseFloat(f.Length > 2 ? f[2] : null, 0f)
+                    );
+                    yield return null;
+                    window = FindControl(StockMonitorHost.WindowName);
+                    bool openAfter = window != null && window.isVisible;
+                    if (!moved)
+                    {
+                        r.Error = "the button did not move";
+                    }
+                    else if (openBefore != openAfter)
+                    {
+                        r.Error =
+                            "the drag also " + (openAfter ? "opened" : "closed") + " the window";
+                    }
+
+                    break;
+                }
                 case "monitor-sort":
                 {
                     // monitor-sort Change|Symbol|Price|ValueHeld — natural direction (restore with

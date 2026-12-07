@@ -7,8 +7,8 @@ like a phone stocks app, styled like the City Vitals window players already know
 
 ## List window (shipped)
 
-- **Open it** with the round button in the top-left mod row (right-drag to move it; the place is
-  remembered). The button looks pressed while the window is open.
+- **Open it** with the round button in the top-left mod row (drag it with either mouse button to
+  move it; the place is remembered). The button looks pressed while the window is open.
 - **Window:** centred title, the game's close button and its small in-window gear (the Chirper's
   settings gear; the ringed round one is the game's main options button), a dark background behind
   the rows (35% by default; the gear cycles 35% → 60% → 90% → 0% until the settings popover ships).

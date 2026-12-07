@@ -1,8 +1,8 @@
 # Stock Monitor
 
 A window that lists every stock at once. Open it with the round **Stock Monitor** button in the
-top-left row of mod buttons; drag the button with the right mouse button to move it. **Esc** closes
-it, as the game's windows close.
+top-left row of mod buttons; drag the button to move it. **Esc** closes it, as the game's windows
+close.
 
 ![Stock Monitor](./img/stock-monitor.jpg)
 

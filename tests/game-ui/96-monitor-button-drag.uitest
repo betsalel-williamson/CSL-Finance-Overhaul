@@ -1,0 +1,15 @@
+# The Stock Monitor's round button moves when dragged with the left mouse button, and the drag is
+# not a click: the window stays as it was. A press that does not move still toggles the window.
+# Drags the button and drags it back.
+name Stock Monitor button: a left drag moves it without opening the window; a still click toggles
+monitor close
+monitor-button-drag 60 40
+expect-hidden FinanceOverhaulStockMonitor
+monitor-button-drag -60 -40
+expect-hidden FinanceOverhaulStockMonitor
+click FinanceOverhaulStockMonitorButton
+wait 0.4
+expect-visible FinanceOverhaulStockMonitor
+capture monitor-gear
+cleanup:
+monitor close

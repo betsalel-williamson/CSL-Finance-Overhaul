@@ -32,7 +32,7 @@ namespace FinanceOverhaul.Core
             { "chart.today", "today" },
             // Stock Monitor: window
             { "monitor.title", "Stock Monitor" },
-            { "monitor.button.tip", "Stock Monitor (right-drag to move)" },
+            { "monitor.button.tip", "Stock Monitor (drag to move)" },
             { "monitor.settings.tip", "Stock Monitor settings" },
             { "monitor.pill.tip", "Click: show the change in ₡ or %" },
             { "monitor.footer", "Daily close · {0}" },
