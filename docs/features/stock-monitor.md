@@ -46,8 +46,8 @@ The Kit's `FoScrollList` puts the rule in one place for a list the mod builds: t
 scrollbar shown only while there is more than fits (`FoScrollbar`), the edge fade (rows fading
 themselves, or `Bands(colour)` for cards too tall to fade whole on a plain panel), and `Rebuild`,
 which draws the rows again without losing the player's place. `FoScrollList.Keep` does the last part
-for a list the game owns (Your Portfolio's orders). The bonds list uses it; the Stock Monitor,
-overview and chirp lists still set the same parts up themselves.
+for a list the game owns (Your Portfolio's orders). Every list the mod builds uses it: the bonds
+list, the Stock Monitor, the overview's City and Feed lists and the Invest dialog's chirps.
 
 ## Orders tab (shipped)
 
