@@ -116,7 +116,7 @@ Finance Overhaul turns the Financial Districts Stock Exchange into a proper trad
 [*][b]Stock Monitor:[/b] a window listing every stock with a 30-day sparkline, price and daily change, and an Orders tab with how close each order is to its trigger.
 [*][b]Live LED ticker:[/b] the Stock Exchange boards scroll real prices.
 [*][b]Index stock:[/b] one stock that tracks all of the city's share stocks.
-[*][b]City bonds:[/b] raise money on Economy → Loans without using a loan slot; weekly coupons, like loans.
+[*][b]City bonds:[/b] raise money on Economy → Loans without using a loan slot; weekly coupons, like loans. Longer bonds and a higher debt limit unlock as your Stock Exchange grows: 52 weeks and half your annual income without one, up to 520 weeks and 3× income at level 5. If the city cannot afford a repayment, the game pauses and offers a new bond to cover it.
 [*][b]Chirper notices[/b] from City Brokerage and City Treasury.
 [/list]
 
