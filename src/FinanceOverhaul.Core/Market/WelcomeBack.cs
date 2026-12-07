@@ -1,5 +1,5 @@
 using System; // Math, StringComparison
-using System.Collections.Generic; // List
+using System.Collections.Generic; // ICollection, List
 using System.Globalization; // CultureInfo, NumberStyles
 
 namespace FinanceOverhaul.Core
@@ -124,6 +124,20 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public static MissedPayments Missed(BondBook book, int lastSeenDay, int today)
         {
+            return Missed(book, lastSeenDay, today, null);
+        }
+
+        /// <param name="hold">
+        /// Bonds whose repayment the city cannot afford (<see cref="BondRepayment.Short"/>): their
+        /// last payment is not counted here, the player is asked about it on its own.
+        /// </param>
+        public static MissedPayments Missed(
+            BondBook book,
+            int lastSeenDay,
+            int today,
+            ICollection<int> hold
+        )
+        {
             var m = new MissedPayments { LastSeenDay = lastSeenDay, Today = today };
             if (book == null)
             {
@@ -135,7 +149,7 @@ namespace FinanceOverhaul.Core
             {
                 // No bookmark: the daily step has never run in this city. Whatever is overdue by
                 // more than a day was not taken, and the player is asked like after time away.
-                List<BondCash> overdue = copy.Due(today);
+                List<BondCash> overdue = copy.Due(today, hold);
                 int earliest = today;
                 foreach (BondCash c in overdue)
                 {
@@ -157,7 +171,7 @@ namespace FinanceOverhaul.Core
                 return m;
             }
 
-            foreach (BondCash c in copy.Due(today))
+            foreach (BondCash c in copy.Due(today, hold))
             {
                 if (c.Day > lastSeenDay)
                 {
@@ -175,7 +189,18 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public static List<BondCash> Settle(BondBook book, int today, bool pay)
         {
-            List<BondCash> due = book.Due(today);
+            return Settle(book, today, pay, null);
+        }
+
+        /// <param name="hold">As for <see cref="Missed(BondBook, int, int, ICollection{int})"/>.</param>
+        public static List<BondCash> Settle(
+            BondBook book,
+            int today,
+            bool pay,
+            ICollection<int> hold
+        )
+        {
+            List<BondCash> due = book.Due(today, hold);
             if (pay)
             {
                 return due;

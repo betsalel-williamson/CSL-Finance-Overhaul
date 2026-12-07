@@ -383,6 +383,29 @@ namespace FinanceOverhaul.Core
             { "bond.repaidOn.value", "{0} · {1}" },
             { "bond.sell", "Sell bond" },
             { "bond.sell.receive", "Sell bond · receive {0}" },
+            { "bond.due.title", "A bond is due" },
+            { "bond.due.lead", "{0} is repaid today: {1}." },
+            { "bond.due.cash", "The city has {0}. Paying it in full leaves the city {1} in debt." },
+            {
+                "bond.due.cashDebt",
+                "The city is already {0} in debt. Paying this in full takes that to {1}."
+            },
+            { "bond.due.cover", "Sell a new bond to cover it" },
+            {
+                "bond.due.coverHelp",
+                "A new bond for {1} over {0} at {2} repays this one. The city pays the last {3} of interest today, then {4} a week."
+            },
+            {
+                "bond.due.coverRefused",
+                "The market will not lend the city another {0}: it would owe more than {1}× its annual income."
+            },
+            { "bond.due.coverNoIncome", "The market will not lend to a city with no income." },
+            { "bond.due.pay", "Pay it in full ({0})" },
+            {
+                "bond.due.payHelp",
+                "Leaves the city {0} in debt. The game may then offer a bailout."
+            },
+            { "bond.due.close.tip", "Close: pay it in full" },
             { "bond.owedTitle", "Bonds you owe" },
             { "bond.owedTitle.count", "Bonds you owe ({0})" },
             { "bond.none", "None yet. Coupons and repayments show in the budget under loans." },
@@ -855,6 +878,15 @@ namespace FinanceOverhaul.Core
                 "Bond #{0} repaid at maturity: {1} plus the last {2} coupon."
             },
             { "notice.bond.coupon", "Bond #{0} coupon paid: {1} ({2} of {3} left)." },
+            {
+                "notice.bond.dueSoon.one",
+                "Bond #{0} is repaid in {1} week: {2}. The city has {3}."
+            },
+            {
+                "notice.bond.dueSoon.other",
+                "Bond #{0} is repaid in {1} weeks: {2}. The city has {3}."
+            },
+            { "notice.bond.covered", "Bond #{0} was repaid with a new bond, #{1}: {2} at {3}." },
             {
                 "notice.index.restored",
                 "Your Index shares ({0}) are back. They were kept safe while Finance Overhaul was off."

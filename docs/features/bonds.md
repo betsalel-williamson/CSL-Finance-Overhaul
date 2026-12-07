@@ -128,6 +128,33 @@ round-trips and skips what it cannot read.
 100,000 cents; backdated 30 days, its first coupon (₡2.52) was paid on the next day; redeemed for
 ₡1,000.08 (face + one day's accrual).
 
+## Repayment the city cannot afford (2026-12-07)
+
+A bond's last day costs its face plus the last coupon. If the city's cash covers it, it is paid as
+any other payment. If not (`BondRepayment.Short`; bonds ending the same day are taken in order and
+share the cash), that last payment is held, the game pauses and **A bond is due** (`BondDueDialog`)
+asks:
+
+- **Sell a new bond to cover it:** a new bond of the same amount and the same length (to the nearest
+  term sold), at today's rate, priced as if the old bond were already repaid, so a city within its
+  debt limit can always cover what it owes. Its money comes in first, then the old bond's last
+  coupon and face go out: the city pays only the last coupon. The new bond keeps the old one's name.
+  Switched off, with the reason, when the market refuses (over the debt limit, or no income).
+- **Pay it in full:** as before, even though cash goes below zero (the game may then offer its
+  bailout). × does this.
+
+Nothing about a held bond is saved: the daily step works it out again, so a city saved with the
+question open is asked again when it loads, and a city that found the money meanwhile simply pays.
+Earlier coupons of a held bond are paid as usual. Payments missed while the mod was off (Welcome
+back) leave a held repayment out of their total; it gets this question afterwards.
+
+Ahead of the day, City Treasury chirps four weeks and one week before a repayment that is more than
+the city's cash that day (`BondRepayment.Warnings`): "Bond #2 is repaid in 4 weeks: ₡500,000. The
+city has ₡120,000."
+
+Unit tests: `BondRepaymentTests`. Game UI scenarios 92 (warned, asked, covered) and 93 (no cover on
+offer, paid in full).
+
 ## UI (shipped: `CityBondsSection`; Figma UI Map band 11)
 
 A **City bonds** section on Economy → Loans, in the help strip plus the gap above the three vanilla

@@ -14,6 +14,12 @@ namespace FinanceOverhaul.Core
         BondMatured,
         BondCoupon,
 
+        /// <summary>A bond the city could not repay today is repaid in four weeks or one.</summary>
+        BondDueSoon,
+
+        /// <summary>A bond at its end was repaid by selling a new one.</summary>
+        BondCovered,
+
         /// <summary>Index shares lost while the mod was off, restored from the mod's copy.</summary>
         IndexRestored,
 
@@ -186,6 +192,43 @@ namespace FinanceOverhaul.Core
                     "notice.tag.orders"
                 ),
                 Symbol = "IDX",
+            };
+        }
+
+        public static Notice BondDueSoon(RepaymentWarning w)
+        {
+            string text = Strings.Plural(
+                "notice.bond.dueSoon",
+                w.Weeks,
+                w.BondId.ToString(CultureInfo.InvariantCulture),
+                w.Weeks.ToString(CultureInfo.InvariantCulture),
+                BondText.WholeMoney(w.FaceCents),
+                w.CashCents < 0
+                    ? "−" + BondText.WholeMoney(-w.CashCents) // not shown: a minus sign
+                    : BondText.WholeMoney(w.CashCents)
+            );
+            return new Notice
+            {
+                Kind = NoticeKind.BondDueSoon,
+                Sender = Treasury,
+                Text = Tagged(text, "notice.tag.bonds"),
+            };
+        }
+
+        public static Notice BondCovered(int oldId, IssuedBond cover)
+        {
+            string text = Strings.Format(
+                "notice.bond.covered",
+                oldId.ToString(CultureInfo.InvariantCulture),
+                cover.Id.ToString(CultureInfo.InvariantCulture),
+                BondText.WholeMoney(cover.Terms.FaceCents),
+                BondPricing.RateText(cover.Terms.RateBasisPoints)
+            );
+            return new Notice
+            {
+                Kind = NoticeKind.BondCovered,
+                Sender = Treasury,
+                Text = Tagged(text, "notice.tag.bonds"),
             };
         }
 

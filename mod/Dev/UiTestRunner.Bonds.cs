@@ -206,6 +206,34 @@ namespace FinanceOverhaul
                     yield return new WaitForSeconds(0.5f);
                     break;
                 }
+                case "bond-due":
+                {
+                    // bond-due cover|pay — answers the "A bond is due" dialog.
+                    if (BondDueDialog.Current == null || !BondDueDialog.Current.IsShown)
+                    {
+                        if (a != "dismiss")
+                        {
+                            r.Error = "A bond is due dialog not shown";
+                        }
+
+                        break;
+                    }
+
+                    BondDueDialog.Current.Choose(a == "cover");
+                    yield return new WaitForSeconds(0.5f);
+                    break;
+                }
+                case "expect-bond-due":
+                {
+                    // expect-bond-due shown|hidden
+                    bool due = BondDueDialog.Current != null && BondDueDialog.Current.IsShown;
+                    if (due != (a == "shown"))
+                    {
+                        r.Error = "A bond is due dialog " + (due ? "shown" : "hidden");
+                    }
+
+                    break;
+                }
                 case "expect-welcome-back":
                 {
                     // expect-welcome-back shown|hidden

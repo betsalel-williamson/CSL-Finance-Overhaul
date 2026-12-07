@@ -37,6 +37,7 @@ namespace FinanceOverhaul
                 root.AddComponent<InvestmentsList>();
                 root.AddComponent<InvestmentsWheel>();
                 root.AddComponent<WelcomeBackDialog>();
+                root.AddComponent<BondDueDialog>();
                 root.AddComponent<IpoDialog>();
                 root.AddComponent<IpoIntroDialog>();
                 root.AddComponent<HeadquartersDialog>();

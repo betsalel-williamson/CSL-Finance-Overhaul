@@ -31,3 +31,16 @@ box (it starts as `Bond #63`) to remember what the money was for; the name is sa
 
 The list scrolls when you owe several bonds. City Treasury chirps when a bond is repaid (see
 [Notices](./notices.md)).
+
+## When a bond is repaid
+
+On its last day a bond repays the amount you raised, with its last coupon. If the city has the cash,
+that just happens. If it does not, the game pauses and **A bond is due** gives you two choices:
+
+- **Sell a new bond to cover it:** a new bond for the same amount, at today's rate, repays the old
+  one. The city pays only the last coupon that day, then the new bond's weekly cost. Not on offer
+  when the city already owes more than the market will lend against its income.
+- **Pay it in full:** the city pays and goes into debt. The game may then offer its bailout.
+
+City Treasury warns you four weeks and one week ahead when a bond's repayment is more than the city
+has in cash.

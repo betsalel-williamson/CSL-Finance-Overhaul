@@ -1,0 +1,33 @@
+# A bond the city cannot afford to repay. Four weeks ahead City Treasury warns; on the day, the game
+# pauses and "A bond is due" asks: sell a new bond of the same amount to cover it, or pay in full.
+# Covering repays the old bond with the new one's money, so only the last coupon leaves the city.
+# Sells a ₡1,000 1-year bond against fixed finances with the city's cash set to ₡100 (put back at the
+# end); costs about ₡30 of interest.
+name bond due: a repayment the city cannot afford is warned about, asked about and covered
+bond-finances 0 1,000,000
+issue-bond 1 1000
+notices on
+pause on
+cash-set 100.00
+bond-backdate 336
+bond-pay-due
+expect-log is repaid in 4 weeks: ₡1,000. The city has ₡
+expect-bond-due hidden
+bond-backdate 28
+bond-pay-due
+expect-log is due and the city is
+wait 1
+expect-bond-due shown
+expect-text FinanceOverhaulBondDueCash Paying it in full leaves the city
+expect-text FinanceOverhaulBondDueCoverHelp A new bond for ₡1,000 over 52 Weeks
+capture bond-due
+bond-due cover
+expect-bond-due hidden
+expect-log covered by #
+expect-log was repaid with a new bond
+cleanup:
+bond-due dismiss
+notices off
+cash-restore
+pause off
+redeem-new-bonds

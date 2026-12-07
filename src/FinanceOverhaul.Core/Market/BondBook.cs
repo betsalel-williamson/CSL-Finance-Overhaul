@@ -1,5 +1,5 @@
 using System; // ArgumentNullException, ArgumentOutOfRangeException, Math, StringComparison
-using System.Collections.Generic; // Dictionary, KeyValuePair, List
+using System.Collections.Generic; // Dictionary, ICollection, KeyValuePair, List
 using System.Globalization; // CultureInfo, NumberStyles
 using System.Text; // StringBuilder
 
@@ -50,6 +50,12 @@ namespace FinanceOverhaul.Core
         public int LastCouponDay
         {
             get { return DueDay(CouponsPaid); }
+        }
+
+        /// <summary>The day the face is repaid, with the last coupon.</summary>
+        public int FinalDay
+        {
+            get { return DueDay(Terms.Periods); }
         }
     }
 
@@ -109,12 +115,24 @@ namespace FinanceOverhaul.Core
         /// </summary>
         public List<BondCash> Due(int today)
         {
+            return Due(today, null);
+        }
+
+        /// <summary>
+        /// As <see cref="Due(int)"/>, but a bond in <paramref name="hold"/> stops before its last
+        /// payment (the face and the last coupon), which stays owed: the city cannot afford it
+        /// and the player is asked first (see <see cref="BondRepayment"/>).
+        /// </summary>
+        public List<BondCash> Due(int today, ICollection<int> hold)
+        {
             var paid = new List<BondCash>();
             for (int i = Bonds.Count - 1; i >= 0; i--)
             {
                 IssuedBond b = Bonds[i];
                 BondPayment[] schedule = null;
-                while (b.CouponsPaid < b.Terms.Periods && b.DueDay(b.CouponsPaid + 1) <= today)
+                int upTo =
+                    hold != null && hold.Contains(b.Id) ? b.Terms.Periods - 1 : b.Terms.Periods;
+                while (b.CouponsPaid < upTo && b.DueDay(b.CouponsPaid + 1) <= today)
                 {
                     if (schedule == null)
                     {
@@ -176,6 +194,34 @@ namespace FinanceOverhaul.Core
             Bonds.Remove(b);
             redemption = Cash(b, BondCashKind.Redemption, amount, today);
             return true;
+        }
+
+        /// <summary>
+        /// Repays a bond that has reached its end with a new bond of the same amount: everything
+        /// the old one still owes is paid (its last coupon and its face), and the new bond's
+        /// proceeds come in the same day, so the city pays only the interest. The cash is returned
+        /// in the order to move it: proceeds first. Null if there is no such bond or it has not
+        /// reached its end.
+        /// </summary>
+        public List<BondCash> Cover(int id, BondTerms terms, int today, out IssuedBond cover)
+        {
+            cover = null;
+            IssuedBond old = Find(id);
+            if (old == null || terms == null || old.FinalDay > today)
+            {
+                return null;
+            }
+
+            if (terms.FaceCents != old.Terms.FaceCents)
+            {
+                throw new ArgumentOutOfRangeException("terms");
+            }
+
+            string name = old.Name;
+            var cash = new List<BondCash> { Issue(terms, today, out cover) };
+            cover.Name = name; // the project the money was for is still being paid off
+            cash.AddRange(DueFor(old, today));
+            return cash;
         }
 
         /// <summary>

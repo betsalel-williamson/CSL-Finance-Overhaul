@@ -1,8 +1,9 @@
-using System; // Exception, Math
+using System; // Convert, Exception, Math
 using System.Collections.Generic; // IEnumerable, List
 using System.Text; // Encoding
-// FinanceOverhaul.Core: BondBook, BondBookCodec, BondCash, BondDay, BondLog, BondMigration,
-//   BondOffer, BondPricing, BondTerm, IssuedBond, MissedPayments, SeenCodec, WelcomeBack
+// FinanceOverhaul.Core: BondBook, BondBookCodec, BondCash, BondDay, BondDueText, BondDueView,
+//   BondLog, BondMigration, BondOffer, BondPricing, BondRepayment, BondTerm, BondText, IssuedBond,
+//   MissedPayments, Notice, NoticeText, RepaymentWarning, SeenCodec, ShortRepayment, WelcomeBack
 using FinanceOverhaul.Core;
 
 // Game classes used without a using (global namespace, Assembly-CSharp): EconomyManager, ItemClass,
@@ -27,6 +28,11 @@ namespace FinanceOverhaul
         // Welcome back: payments that fell due while the mod was off. While set, the daily step
         // pays nothing and leaves the "last seen" bookmark alone until the player chooses.
         private static MissedPayments pending;
+
+        // Bonds at their end that the city cannot afford to repay: their last payment waits for
+        // the player's choice in the "A bond is due" dialog (pay in full, or cover with a new
+        // bond). Worked out again each game day, so nothing about it needs saving.
+        private static List<ShortRepayment> held = new List<ShortRepayment>();
 
         public static BondBook Snapshot()
         {
@@ -178,7 +184,34 @@ namespace FinanceOverhaul
                 }
 
                 lastPaidDay = today;
-                List<BondCash> due = b.Bonds.Count == 0 ? null : b.Due(today);
+                List<RepaymentWarning> soon =
+                    b.Bonds.Count == 0 ? null : BondRepayment.Warnings(b, today, CashCents());
+                List<BondCash> due = b.Bonds.Count == 0 ? null : b.Due(today, Hold(b, today));
+                if (held.Count > 0)
+                {
+                    // At once, on this thread: at full speed a day would pass before the dialog's
+                    // next check opens it.
+                    SimulationManager.instance.SimulationPaused = true;
+                    ModLog.Info(
+                        "bonds: #"
+                            + held[0].BondId
+                            + " is due and the city is "
+                            + BondText.Money(held[0].ShortCents)
+                            + " short: asking the player"
+                    );
+                }
+
+                if (soon != null && soon.Count > 0)
+                {
+                    var warnings = new List<Notice>();
+                    foreach (RepaymentWarning w in soon)
+                    {
+                        warnings.Add(NoticeText.BondDueSoon(w));
+                    }
+
+                    ChirpNotices.PostDay(warnings);
+                }
+
                 if (due != null && due.Count > 0)
                 {
                     foreach (BondCash c in due)
@@ -197,6 +230,149 @@ namespace FinanceOverhaul
                 }
 
                 WriteSeen(today);
+            }
+        }
+
+        /// <summary>The city's cash now, in cents.</summary>
+        private static long CashCents()
+        {
+            try
+            {
+                System.Reflection.FieldInfo f = GameInternals.Manager.CashAmount;
+                if (f != null)
+                {
+                    return Convert.ToInt64(f.GetValue(EconomyManager.instance));
+                }
+            }
+            catch
+            {
+                // fall through to the figure the game publishes once a step
+            }
+
+            return EconomyManager.instance.LastCashAmount;
+        }
+
+        /// <summary>Works out which repayments the city cannot afford today; returns their bonds.</summary>
+        private static List<int> Hold(BondBook b, int today)
+        {
+            held = BondRepayment.Short(b, today, CashCents());
+            var ids = new List<int>();
+            foreach (ShortRepayment s in held)
+            {
+                ids.Add(s.BondId);
+            }
+
+            return ids;
+        }
+
+        private static BondOffer CoverQuote(IssuedBond bond)
+        {
+            long debt,
+                income;
+            CityFinances(out debt, out income);
+            return BondRepayment.CoverOffer(bond, BondRepayment.CoverTerm(bond), debt, income);
+        }
+
+        /// <summary>
+        /// The bond at its end that the city cannot afford to repay, for the "A bond is due"
+        /// dialog; null if there is none (or the Welcome back question comes first).
+        /// </summary>
+        public static BondDueView DueNow
+        {
+            get
+            {
+                lock (Sync)
+                {
+                    BondBook b = Book();
+                    while (pending == null && held.Count > 0)
+                    {
+                        IssuedBond bond = b.Find(held[0].BondId);
+                        if (bond != null)
+                        {
+                            return BondDueText.View(bond, held[0], CoverQuote(bond));
+                        }
+
+                        held.RemoveAt(0); // repaid some other way (Pay Now)
+                    }
+
+                    return null;
+                }
+            }
+        }
+
+        /// <summary>
+        /// The player's answer for a bond that is due: cover it with a new bond of the same
+        /// amount, or pay it in full even though that takes the city into debt. False if the
+        /// bond is not waiting, or the market refuses the cover.
+        /// </summary>
+        public static bool SettleDue(int id, bool cover)
+        {
+            lock (Sync)
+            {
+                BondBook b = Book();
+                IssuedBond bond = b.Find(id);
+                int at = held.FindIndex(s => s.BondId == id);
+                if (bond == null || at < 0)
+                {
+                    return false;
+                }
+
+                int today = OrderDesk.Today;
+                var notices = new List<Notice>();
+                if (cover)
+                {
+                    BondOffer offer = CoverQuote(bond);
+                    if (!offer.Allowed)
+                    {
+                        ModLog.Info("bonds: cover for #" + id + " refused: " + offer.Reason);
+                        return false;
+                    }
+
+                    IssuedBond fresh;
+                    List<BondCash> cash = b.Cover(
+                        id,
+                        offer.Terms(bond.Terms.FaceCents),
+                        today,
+                        out fresh
+                    );
+                    if (cash == null)
+                    {
+                        return false;
+                    }
+
+                    foreach (BondCash c in cash)
+                    {
+                        Move(c);
+                    }
+
+                    notices.Add(NoticeText.BondCovered(id, fresh));
+                    ModLog.Info(
+                        "bonds: #"
+                            + id
+                            + " covered by #"
+                            + fresh.Id
+                            + " at "
+                            + BondPricing.RateText(fresh.Terms.RateBasisPoints)
+                    );
+                }
+                else
+                {
+                    BondCash none;
+                    List<BondCash> due;
+                    b.Redeem(id, today, out none, out due);
+                    foreach (BondCash c in due)
+                    {
+                        Move(c);
+                    }
+
+                    notices.AddRange(BondDay.Notices(b, due, false));
+                    ModLog.Info("bonds: #" + id + " paid in full by the player's choice");
+                }
+
+                held.RemoveAt(at);
+                Save(b);
+                ChirpNotices.PostDay(notices);
+                return true;
             }
         }
 
@@ -228,7 +404,8 @@ namespace FinanceOverhaul
                 }
 
                 int today = OrderDesk.Today;
-                List<BondCash> cash = WelcomeBack.Settle(b, today, pay);
+                // A repayment among them that the city cannot afford is asked about on its own.
+                List<BondCash> cash = WelcomeBack.Settle(b, today, pay, Hold(b, today));
                 foreach (BondCash c in cash)
                 {
                     Move(c);
@@ -335,6 +512,7 @@ namespace FinanceOverhaul
             {
                 book = null;
                 pending = null;
+                held.Clear();
                 lastPaidDay = -1;
             }
         }
@@ -415,7 +593,17 @@ namespace FinanceOverhaul
                 );
                 int lastSeen =
                     seen == null ? SeenCodec.None : SeenCodec.Parse(Encoding.UTF8.GetString(seen));
-                MissedPayments m = WelcomeBack.Missed(book, lastSeen, OrderDesk.Today);
+                MissedPayments m = WelcomeBack.Missed(
+                    book,
+                    lastSeen,
+                    OrderDesk.Today,
+                    Hold(book, OrderDesk.Today)
+                );
+                if (!m.Any)
+                {
+                    held.Clear(); // the daily step works it out
+                }
+
                 if (m.Any)
                 {
                     pending = m;

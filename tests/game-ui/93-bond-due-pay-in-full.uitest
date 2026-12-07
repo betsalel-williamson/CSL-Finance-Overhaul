@@ -1,0 +1,26 @@
+# "A bond is due" when the market will not lend: the cover choice is switched off with the reason,
+# and paying in full repays the bond and takes the city into debt, as before. Sells a ₡1,000 1-year
+# bond, then fixes the city's income at ₡100 a year (so another ₡1,000 is over its debt limit) and
+# its cash at ₡5 (put back at the end); costs about ₡30 of interest.
+name bond due: with no cover on offer, paying in full repays the bond
+bond-finances 0 1,000,000
+issue-bond 1 1000
+bond-finances 0 100
+pause on
+cash-set 5.00
+bond-backdate 364
+bond-pay-due
+wait 1
+expect-bond-due shown
+expect-log (no cover offered)
+expect-text FinanceOverhaulBondDueCoverHelp The market will not lend the city another ₡1,000
+capture bond-due-no-cover
+bond-due pay
+expect-bond-due hidden
+expect-log paid in full by the player's choice
+expect-log principal ₡1,000.00
+cleanup:
+bond-due dismiss
+cash-restore
+pause off
+redeem-new-bonds
