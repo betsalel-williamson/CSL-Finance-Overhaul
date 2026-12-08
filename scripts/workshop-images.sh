@@ -79,14 +79,14 @@ pair 1-city-bonds \
 pair 2-bond-due \
   "Can't repay a bond? Cover it with a new one" \
   "City Treasury warns you weeks ahead; on the day the game pauses and asks" \
-  "$(cap bond-due)" 400x170+664+30 \
-  "$(cap bond-due)" 500x318+614+400
+  "$(cap bond-due)" 430x195+638+5 \
+  "$(cap bond-due)" 500x322+614+390
 
 pair 3-stock-monitor \
   "Put the Stock Monitor button where you want it" \
   "Drag the round button anywhere; Reset button position in its settings puts it back" \
-  "$(cap monitor-gear)" 383x437+200+49 \
-  "$(cap monitor-settings-reset)" 274x421+581+162
+  "$(cap monitor-gear)" 416x620+168+4 \
+  "$(cap monitor-settings-reset)" 274x425+576+166
 
 shot 4-investments-tab \
   "Updated Investments tab" \
