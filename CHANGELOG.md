@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.3.0
+
+City bonds grow with the city's Stock Exchange, a repayment the city cannot afford asks first, and
+the Stock Monitor's button goes where you want it. Your saves carry over. Player guide, with a
+What's new page: https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
+
+### City bonds
+
+- Bonds open up as the city's Stock Exchange grows. Without one the city can sell 52-week bonds and
+  owe up to half its annual income; a Stock Exchange raises that to 1× and adds 104 weeks, level 3
+  to 2× and 260 weeks, level 5 to 3× and a new 520-week bond. A term that is not open yet is grayed
+  out and its tooltip says what unlocks it; the amount hint names the next step. Bonds already sold
+  are not changed. Before this, every city could sell any term up to 3× its income.
+- When a bond reaches its end and the city cannot afford to repay it, the game pauses and asks
+  instead of taking the city straight into debt: sell a new bond of the same amount to cover it (the
+  city then pays only the last coupon), or pay it in full. City Treasury also warns four weeks and
+  one week ahead when a repayment is more than the city has in cash.
+- Bonds are now paid in every city. In a city where the Stock Exchange was not unlocked yet, a bond
+  could be sold but its weekly coupons and its repayment were never taken. Such a city is asked
+  once, when it loads, whether to pay what is late or start fresh from today; a bond that reached
+  its end is repaid either way.
+- A bond card's Total is the amount plus all the interest still to pay, as on a loan card; the Pay
+  Now button's tooltip says what paying today costs.
+- The "Bonds you owe" list stays where you scrolled it. It jumped back to its first bond whenever
+  its cards were redrawn (every new day, and after a sale).
+
+### Stock Monitor
+
+- The round button moves when you drag it with the left mouse button (the right button still works).
+  A plain click opens and closes the window as before.
+- The settings have a "Reset button position" button that puts the round button back where it
+  started.
+- The settings button is the small gear the game uses inside its own windows (as on the Chirper),
+  the size of the close button beside it, not the ringed button of the game's main options.
+
+### Local IPOs
+
+- Without the Industries DLC, Economy → Investments no longer shows a "Unique factories" card under
+  Local companies: no unique factory can be built without the DLC.
+
 ## 0.2.0
 
 Two big features and a polish of almost everything from 0.1.0. Player guide, with a What's new page:

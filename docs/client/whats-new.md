@@ -1,9 +1,50 @@
-# What's new in 0.2.0
+# What's new in 0.3.0
 
-The second release adds two big features and polishes almost everything from 0.1.0. Your saves carry
-over: nothing to do but update.
+The third release is about [city bonds](./city-bonds.md): they grow with your Stock Exchange, and a
+repayment the city cannot afford no longer takes it straight into debt. The Stock Monitor's button
+goes where you want it. Your saves carry over: nothing to do but update.
 
 ## New
+
+- **Bonds grow with the Stock Exchange:** how much the city may owe and how long a bond can run now
+  depend on the city's Stock Exchange. Without one: 52-week bonds, up to half the city's annual
+  income. With one: 1× and 104 weeks; at level 3, 2× and 260 weeks; at level 5, 3× and a new
+  **520-week bond**. A term that is not open yet is grayed out; hover it to see what unlocks it. See
+  [What the Stock Exchange unlocks](./city-bonds.md#what-the-stock-exchange-unlocks).
+- **A bond is due:** when a bond reaches its end and the city cannot afford to repay it, the game
+  pauses and asks. Sell a new bond of the same amount to cover it, and the city pays only the last
+  coupon that day; or pay it in full. City Treasury warns you four weeks and one week ahead. See
+  [When a bond is repaid](./city-bonds.md#when-a-bond-is-repaid).
+- **Move the Stock Monitor's button:** drag the round button with the left mouse button to put it
+  anywhere on screen. **Reset button position** in the monitor's settings puts it back.
+
+## Changed
+
+- **Bonds you already sold are not changed** by the new limits: each runs to its end as agreed. A
+  city that owes more than its new limit just cannot sell more until it owes less.
+- **A bond card's Total** is the amount plus all the interest still to pay, as on the game's loan
+  cards. Hover **Pay Now** to see what paying the bond off today costs.
+- **The Stock Monitor's settings button** is the small gear the game uses inside its own windows,
+  the size of the close button beside it.
+
+## Fixed
+
+- **Bonds are paid in every city.** In a city where the Stock Exchange was not unlocked yet, a bond
+  could be sold but its coupons and its repayment were never taken. Such a city is asked once, when
+  it loads, whether to pay what is late or start fresh from today.
+- The **Bonds you owe** list stays where you scrolled it; it jumped back to the first bond every new
+  day and after a sale.
+- Without the Industries DLC, the Investments tab no longer shows a **Unique factories** card: no
+  unique factory can be built without it.
+
+The full list is in the
+[changelog](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/blob/main/CHANGELOG.md).
+
+## Earlier: 0.2.0
+
+The second release added two big features and polished almost everything from 0.1.0.
+
+### New
 
 - **[Updated Investments tab](./investments-tab.md):** Economy → Investments now shows every stock
   in one list, with your holdings, average cost, gain and open orders on each line, and an overview
@@ -19,7 +60,7 @@ over: nothing to do but update.
 - **Stock Monitor Orders tab:** every open order, how far its stock is from the trigger, and when it
   ends.
 
-## Changed
+### Changed
 
 - **% or points, everywhere at once:** a click on any change pill switches every pill between % and
   ₡ (points), and the Stock Exchange's LED boards follow. The Investments tab and the Stock Monitor
@@ -34,15 +75,12 @@ over: nothing to do but update.
 - **The game's look:** the mod's windows, tabs, pills, charts and numbers use the game's own colors,
   fonts and controls.
 
-## Fixed
+### Fixed
 
 - The Buy dialog no longer ignores clicks when there is nothing left to buy.
 - "1 share", not "1 shares".
 - The LED ticker follows a Stock Exchange that was turned or moved.
 - Two copies of the mod switched on: the mod asks which to keep.
-
-The full list is in the
-[changelog](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/blob/main/CHANGELOG.md).
 
 ## Enjoying Finance Overhaul?
 

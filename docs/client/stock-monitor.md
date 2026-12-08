@@ -28,6 +28,8 @@ tab sorts by nearest to its trigger, soonest to end, or symbol.
 
 ## Settings (gear button)
 
+![Stock Monitor settings](./img/stock-monitor-settings.jpg)
+
 Background opacity (the whole window fades, and it turns solid under the mouse), compact rows,
 sparklines on or off, change in ₡ instead of %, and which stocks are shown. **Reset button
 position** puts the round button back where it started if you dragged it somewhere awkward. The

@@ -8,7 +8,7 @@ Camera Control release process (same author, same Mac setup). Paste-ready store 
 
 | Surface                              | Value                                        |
 | ------------------------------------ | -------------------------------------------- |
-| Options and Content Manager title    | `package.json` semver (`0.1.0`)              |
+| Options and Content Manager title    | `package.json` semver (`0.3.0`)              |
 | `AssemblyVersion`                    | `Major.Minor.*` (Cities reloads on change)   |
 | Dev identity (`--dev` installs only) | assembly build/revision and the Built footer |
 
@@ -34,7 +34,7 @@ leaves it alone.
    dev build opens the real Options window as a release build shows it, and a release install loaded
    live logs `mod enabled product=<version>` with no warnings.
 4. `mod/PreviewImage.png` is 512×512 (at most 644×644) and shows the current build, or the owner
-   chose to keep it (0.2.0 keeps 0.1.0's).
+   chose to keep it (0.2.0 and 0.3.0 keep 0.1.0's).
 5. The player guide (`docs/client`) matches the release; it publishes to
    [GitHub Pages](https://betsalel-williamson.github.io/CSL-Finance-Overhaul/) on push (Astro
    Starlight in `site/`; preview locally with `npm --prefix site run dev`).
@@ -56,7 +56,7 @@ The zip holds everything the Workshop update needs:
 | Path               | Contents                                                                                                                                        |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `FinanceOverhaul/` | The mod: `FinanceOverhaul.dll`, `FinanceOverhaul.Core.dll`, `CitiesHarmony.API.dll`, `PreviewImage.png` (what goes into the staging `Content/`) |
-| `Steam/`           | `PreviewImage.png`, the six [Workshop images](./workshop-storefront.md#images-020) in upload order, and the storefront text as `.txt` files     |
+| `Steam/`           | `PreviewImage.png`, the [Workshop images](./workshop-storefront.md#images-030) in upload order , and the storefront text as `.txt` files        |
 | `Guide/`           | The player guide (`docs/client`) as Markdown with its pictures                                                                                  |
 | `RELEASE-NOTES.md` | This version's `CHANGELOG.md` section, also the GitHub release notes                                                                            |
 

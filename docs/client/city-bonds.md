@@ -7,8 +7,8 @@ them at the top of **Economy → Loans**.
 
 ## Selling a bond
 
-1. Pick a term: **52, 104, 260 or 520 Weeks**. A greyed term is not open to the city yet: hover it
-   to see what unlocks it.
+1. Pick a term: **52, 104, 260 or 520 Weeks**. A grayed-out term is not open to the city yet: hover
+   it to see what unlocks it.
 2. Type the amount in ₡ (it groups as you type). The panel shows the rate, the weekly cost, the
    total interest, the total and the repayment date.
 3. Click **Sell bond**. The cash arrives at once.
@@ -51,6 +51,8 @@ The list scrolls when you owe several bonds. City Treasury chirps when a bond is
 
 On its last day a bond repays the amount you raised, with its last coupon. If the city has the cash,
 that just happens. If it does not, the game pauses and **A bond is due** gives you two choices:
+
+![A bond is due](./img/bond-due.jpg)
 
 - **Sell a new bond to cover it:** a new bond for the same amount, at today's rate, repays the old
   one. The city pays only the last coupon that day, then the new bond's weekly cost. Not on offer

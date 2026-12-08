@@ -16,5 +16,9 @@ Your city always opens without Finance Overhaul. Turning the mod off never break
 - **Start fresh from today** skips them; payments carry on as normal. Closing the window does the
   same. A bond that reached its end while the mod was off is still repaid.
 
+**Bonds sold before 0.3.0 in a city without a Stock Exchange** were never paid: their coupons and
+repayment were not taken. The first time such a city loads, the same kind of window asks whether to
+pay what is late or start fresh from today; a bond that reached its end is repaid either way.
+
 If you stop using the mod for good, sell your Index and local company shares and repay your bonds
 first, or they are lost with the mod (the cash you raised stays).

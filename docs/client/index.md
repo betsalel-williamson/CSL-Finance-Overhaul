@@ -3,9 +3,9 @@
 ![Finance Overhaul](./img/finance-overhaul.png)
 
 Finance Overhaul turns the Financial Districts Stock Exchange into a trading desk for your city's
-treasury. Version 0.2.
+treasury. Version 0.3.
 
-- [What's new in 0.2.0](./whats-new.md)
+- [What's new in 0.3.0](./whats-new.md)
 - [About this guide](./about-this-guide.md)
 - [Install and first run](./install-and-first-run.md)
 - [The Investments tab](./investments-tab.md)

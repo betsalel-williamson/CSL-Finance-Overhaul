@@ -49,6 +49,20 @@ Source and issues: https://github.com/betsalel-williamson/CSL-Finance-Overhaul
 
 For the Workshop change note on each Share or Update (plain text).
 
+### 0.3.0
+
+```text
+City bonds grow with your city. Full list and pictures in the player guide's What's new page.
+- Bonds open up with the Stock Exchange: 52 weeks and half your annual income without one, up to a new 520-week bond and 3× income at level 5. A grayed-out term says what unlocks it. Bonds you already sold are not changed.
+- A bond is due: if the city cannot afford a repayment, the game pauses and offers a new bond to cover it. City Treasury warns four weeks and one week ahead.
+- Bonds are now paid in every city (they were skipped where the Stock Exchange was not unlocked yet); such a city is asked once how to settle what is late.
+- A bond card's Total counts all the interest still to pay; the bond list stays where you scrolled it.
+- Stock Monitor: drag its round button anywhere, Reset button position in its settings, and the game's small gear for the settings.
+- No Unique factories card without the Industries DLC.
+Your saves carry over.
+Enjoying it? Please rate it, add it to your favorites and leave a comment.
+```
+
 ### 0.2.0
 
 ```text
@@ -86,7 +100,7 @@ way, with only the tags Steam's
 
 | For                   | Markup                                                      |
 | --------------------- | ----------------------------------------------------------- |
-| Section heading       | `[h2]New in 0.2.0[/h2]`, a blank line before it, none after |
+| Section heading       | `[h2]New in 0.3.0[/h2]`, a blank line before it, none after |
 | Bullets               | `[list]`, one `[*]` per line, `[/list]`; never `•` or `-`   |
 | Lead term of a bullet | `[b]Orders:[/b]`                                            |
 | Link                  | `[url=https://…]label[/url]`; never "link below"            |
@@ -101,22 +115,25 @@ is left in, or the text is over Steam's 8000 bytes.
 ```text
 Finance Overhaul turns the Financial Districts Stock Exchange into a proper trading desk for your city's treasury.
 
-[h2]New in 0.2.0[/h2]
+[h2]New in 0.3.0[/h2]
 [list]
-[*][b]Local IPOs:[/b] a business that does well in your city for a year can go public once your Stock Exchange reaches level 2. Buy in at the offering price during its 7-day window, watch its first trading day, and follow it from its building. Rare by design, and every value is an option, with presets. Going public cards in the Investments tab show, as a checklist, what each kind of business still needs to list.
-[*][b]Updated Investments tab:[/b] every stock in one list, with its 30-day line, your shares, average cost and gain, and your open orders right under it. Filter by All, Owned, Orders, Local or Locked, group it, sort it.
-[*][b]A market overview beside the list:[/b] Market (the market index and today's top movers), Portfolio (what your shares are worth, a chart and a donut of your holdings), Heatmap (every stock sized by market value and colored by its change), City (the city figure behind each stock, like crime or oil productivity) and Feed (what's coming up and what happened lately).
-[*]The [b]Invest dialog[/b] gets Buy | Sell tabs, a Chirps tab with what Chirper said about the stock, and the stock's stats.
-[*]Click any [b]% pill[/b] to see every change in points (₡); the Stock Monitor and the LED boards follow.
+[*][b]City bonds grow with your Stock Exchange:[/b] how much the city may owe and how long a bond can run now depend on the Stock Exchange. 52 weeks and half your annual income without one; 104 weeks and 1× with one; 260 weeks and 2× at level 3; a new 520-week bond and 3× at level 5. A grayed-out term tells you what unlocks it. Bonds you already sold are not changed.
+[*][b]A bond is due:[/b] when the city cannot afford to repay a bond, the game pauses and asks. Sell a new bond of the same amount to cover it and pay only the last coupon that day, or pay it in full. City Treasury warns you four weeks and one week ahead.
+[*][b]Stock Monitor:[/b] drag its round button anywhere on screen; Reset button position in its settings puts it back.
+[*][b]Fixed:[/b] bonds are paid in every city, also where the Stock Exchange is not unlocked yet; the list of bonds you owe stays where you scrolled it.
 [/list]
 
 [h2]Also in the mod[/h2]
 [list]
+[*][b]Updated Investments tab:[/b] every stock in one list, with its 30-day line, your shares, average cost and gain, and your open orders right under it. Filter by All, Owned, Orders, Local or Locked, group it, sort it.
+[*][b]A market overview beside the list:[/b] Market, Portfolio, Heatmap, City and Feed views.
+[*][b]Local IPOs:[/b] a business that does well in your city for a year can go public once your Stock Exchange reaches level 2. Buy in at the offering price, watch its first trading day, and follow it from its building. Every value is an option, with presets.
+[*][b]Invest dialog:[/b] Buy | Sell tabs, a Chirps tab with what Chirper said about the stock, and the stock's stats. Click any % pill to see every change in points (₡).
 [*][b]Orders:[/b] limit buys, stop-loss, take-profit and trailing stop sells. They check once a day and stay open for 90 days (change it in Options).
 [*][b]Stock Monitor:[/b] a window listing every stock with a 30-day sparkline, price and daily change, and an Orders tab with how close each order is to its trigger.
 [*][b]Live LED ticker:[/b] the Stock Exchange boards scroll real prices.
 [*][b]Index stock:[/b] one stock that tracks all of the city's share stocks.
-[*][b]City bonds:[/b] raise money on Economy → Loans without using a loan slot; weekly coupons, like loans. Longer bonds and a higher debt limit unlock as your Stock Exchange grows: 52 weeks and half your annual income without one, up to 520 weeks and 3× income at level 5. If the city cannot afford a repayment, the game pauses and offers a new bond to cover it.
+[*][b]City bonds:[/b] raise money on Economy → Loans without using a loan slot; weekly coupons, like loans, on cards that look like the game's.
 [*][b]Chirper notices[/b] from City Brokerage and City Treasury.
 [/list]
 
@@ -146,36 +163,40 @@ Enjoying Finance Overhaul? Please rate it, add it to your favorites and leave a 
 A lot of work went into testing, but if you find any bugs or issues, please report problems with your mod list and the log file finance-overhaul.log from your temp folder (turn on Options → Detailed log first) [url=https://github.com/betsalel-williamson/CSL-Finance-Overhaul/issues]on GitHub[/url].
 ```
 
-## Images (0.2.0)
+## Images (0.3.0)
 
-Five feature images and a sixth that sends players to the guide, 1920 × 1080, built by
-`scripts/workshop-images.sh` from in-game captures (the store-\* ones from
-`tests/game-ui/store/captures.uitest`; the LED one from the `FinanceOverhaul.focus` trigger). Upload
-in this order after the preview; Figma file `ZJ0oXFLXCOFOXQsLxE86Vh`, page "Release 0.2.0", lays
-them out with these captions for review.
+Eight feature images and a ninth that sends players to the guide, 1920 × 1080, built by
+`scripts/workshop-images.sh` from in-game captures. The first three are new in 0.3.0 and come from
+the scenarios named in the script (94, 92 and 96); the others are 0.2.0's, renumbered, and are kept
+as they are when their captures are no longer in the game's folder (to rebuild them: the store-\*
+ones from `tests/game-ui/store/captures.uitest`, the LED one from the `FinanceOverhaul.focus`
+trigger). Upload in this order after the preview; Figma file `ZJ0oXFLXCOFOXQsLxE86Vh`, page "Release
+0.3.0", lays them out with these captions for review ("Release 0.2.0" keeps the last set).
 
 | #   | File                                   | Title                                             |
 | --- | -------------------------------------- | ------------------------------------------------- |
-| 1   | `img/workshop/1-investments-tab.jpg`   | Updated Investments tab                           |
-| 2   | `img/workshop/2-overview.jpg`          | See the whole market at a glance                  |
-| 3   | `img/workshop/3-local-ipos.jpg`        | Your city's businesses can now go public!         |
-| 4   | `img/workshop/4-orders-and-chirps.jpg` | Submit stock orders to make money while you build |
-| 5   | `img/workshop/5-led-ticker.jpg`        | Live prices on the Stock Exchange                 |
-| 6   | `img/workshop/6-player-guide.jpg`      | There's more in the player guide                  |
+| 1   | `img/workshop/1-city-bonds.jpg`        | City bonds grow with your Stock Exchange          |
+| 2   | `img/workshop/2-bond-due.jpg`          | Can't repay a bond? Cover it with a new one       |
+| 3   | `img/workshop/3-stock-monitor.jpg`     | Put the Stock Monitor button where you want it    |
+| 4   | `img/workshop/4-investments-tab.jpg`   | Updated Investments tab                           |
+| 5   | `img/workshop/5-overview.jpg`          | See the whole market at a glance                  |
+| 6   | `img/workshop/6-local-ipos.jpg`        | Your city's businesses can now go public!         |
+| 7   | `img/workshop/7-orders-and-chirps.jpg` | Submit stock orders to make money while you build |
+| 8   | `img/workshop/8-led-ticker.jpg`        | Live prices on the Stock Exchange                 |
+| 9   | `img/workshop/9-player-guide.jpg`      | There's more in the player guide                  |
 
-## Announcement (0.2.0)
+## Announcement (0.3.0)
 
 For the Workshop announcement and Discord:
 
 ```text
-Finance Overhaul 0.2.0 is out!
+Finance Overhaul 0.3.0 is out!
 
-Your city's treasury gets a proper market view:
-• Updated Investments tab: every stock in one list, with your shares, cost and orders on each line, and an overview beside it with Market, Portfolio, Heatmap, City and Feed views.
-• Local IPOs: businesses that thrive in your city for a year can go public. Buy in at the offering price and follow them from their building, and see what each kind of business still needs on its Going public card.
-• A Chirps tab in the Invest dialog, Buy | Sell tabs, and the stock's stats right there.
-• One click on any % pill switches everything to points, LED boards included.
-• City bonds now pay weekly, like loans, and look like the game's loan cards.
+This one is about city bonds:
+• Bonds grow with your Stock Exchange: 52 weeks and half your annual income without one, up to a new 520-week bond and 3× income at level 5. Bonds you already sold are not changed.
+• A bond is due: if the city cannot afford a repayment, the game pauses and offers a new bond to cover it. City Treasury warns you weeks ahead.
+• Bonds are now paid in every city, also where the Stock Exchange is not unlocked yet.
+• Stock Monitor: drag its round button anywhere; Reset button position puts it back.
 
 Your saves carry over: just update. What's new, with pictures: https://betsalel-williamson.github.io/CSL-Finance-Overhaul/whats-new/
 
@@ -189,8 +210,8 @@ If you enjoy it, please rate it, add it to your favorites and leave a comment on
 
 ## Share dialog and Steam page
 
-| Field          | Value                                                                                                                |
-| -------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Required items | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402) only                                    |
-| Preview        | `mod/PreviewImage.png` (512×512): in-game evening shot of the LED boards and Stock Monitor (0.1.0's, kept for 0.2.0) |
-| Visibility     | Hidden or friends only for the soft launch, then public                                                              |
+| Field          | Value                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Required items | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402) only                                |
+| Preview        | `mod/PreviewImage.png` (512×512): in-game evening shot of the LED boards and Stock Monitor (0.1.0's, kept since) |
+| Visibility     | Hidden or friends only for the soft launch, then public                                                          |
