@@ -36,6 +36,8 @@ goes where you want it. Your saves carry over: nothing to do but update.
   day and after a sale.
 - Without the Industries DLC, the Investments tab no longer shows a **Unique factories** card: no
   unique factory can be built without it.
+- In the Stock Monitor's settings, a four-letter symbol under **Stocks shown** no longer runs into
+  the checkbox beside it.
 
 The full list is in the
 [changelog](https://github.com/betsalel-williamson/CSL-Finance-Overhaul/blob/main/CHANGELOG.md).

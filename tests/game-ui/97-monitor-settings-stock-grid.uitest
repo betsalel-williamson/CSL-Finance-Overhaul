@@ -1,0 +1,15 @@
+# The Stock Monitor settings list every stock with a checkbox under "Stocks shown". A long symbol
+# (a local company's four letters) must not run into the next checkbox. UI only: opens the settings
+# and closes them; whatever stocks the city lists, no two checkboxes may overlap.
+name Stock Monitor settings: no stock's checkbox runs into the next one
+monitor close
+monitor open
+click FinanceOverhaulStockMonitorSettings
+wait 0.6
+expect-visible FinanceOverhaulStockMonitorStockGrid
+expect-children-apart FinanceOverhaulStockMonitorStockGrid
+expect-no-overflow FinanceOverhaulStockMonitorSettingsPanel
+capture monitor-settings-grid
+cleanup:
+click FinanceOverhaulStockMonitorSettings
+monitor close

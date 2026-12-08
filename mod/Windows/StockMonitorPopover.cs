@@ -2,7 +2,7 @@ using System; // Action, Func
 using System.Collections.Generic; // List
 // ColossalFramework.UI: UIButton, UIComponent, UIHorizontalAlignment, UILabel, UIPanel, UIView
 using ColossalFramework.UI;
-using FinanceOverhaul.Core; // MonitorQuote, StockMonitor, StockMonitorSettings, Strings
+using FinanceOverhaul.Core; // GridFit, MonitorQuote, StockMonitor, StockMonitorSettings, Strings
 using UnityEngine; // Color32, Input, Mathf, Vector2, Vector3
 
 namespace FinanceOverhaul
@@ -258,20 +258,20 @@ namespace FinanceOverhaul
             }
             List<MonitorQuote> quotes = Quotes();
             quotes.Sort((a, b) => string.CompareOrdinal(a.Symbol, b.Symbol));
-            const float cellW = 58f,
-                cellH = 20f;
+            const float cellH = 20f;
+            const int mostColumns = 4;
+            var cells = new List<UIPanel>(quotes.Count);
+            float widest = 0f;
             for (int i = 0; i < quotes.Count; i++)
             {
                 MonitorQuote q = quotes[i];
                 var check = new StockCheck { Prefab = q.Prefab };
-                float x = (i % 4) * cellW,
-                    y = (i / 4) * cellH;
-                CheckRow(
+                UIPanel cell = CheckRow(
                     stockGrid,
                     Prefix + "Show-" + q.Symbol,
                     q.Symbol,
-                    x,
-                    y,
+                    0f,
+                    0f,
                     0.7f,
                     check.Get,
                     v =>
@@ -281,10 +281,23 @@ namespace FinanceOverhaul
                         Refresh(true);
                     }
                 );
+                cells.Add(cell);
+                widest = Mathf.Max(widest, cell.width);
             }
 
-            int rowsCount = (quotes.Count + 3) / 4;
-            stockGrid.height = rowsCount * cellH;
+            // As many columns as the widest symbol allows: a local company's four letters are
+            // wider than a quarter of the grid.
+            int columns = GridFit.Columns(stockGrid.width, widest, mostColumns);
+            float cellW = stockGrid.width / columns;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                cells[i].relativePosition = new Vector3(
+                    (i % columns) * cellW,
+                    (i / columns) * cellH
+                );
+            }
+
+            stockGrid.height = GridFit.Rows(cells.Count, columns) * cellH;
             UILabel note = stockGrid.parent.Find<UILabel>(Prefix + "SettingsNote");
             if (note == null)
             {

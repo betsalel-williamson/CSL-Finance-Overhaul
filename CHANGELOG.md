@@ -34,6 +34,9 @@ What's new page: https://betsalel-williamson.github.io/CSL-Finance-Overhaul/
   started.
 - The settings button is the small gear the game uses inside its own windows (as on the Chirper),
   the size of the close button beside it, not the ringed button of the game's main options.
+- Under "Stocks shown" in the settings, a stock with a four-letter symbol (a local company such as
+  BOTB) ran into the checkbox beside it. The list now uses as many columns as the longest symbol
+  allows.
 
 ### Local IPOs
 

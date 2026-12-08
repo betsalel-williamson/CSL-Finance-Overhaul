@@ -319,6 +319,58 @@ namespace FinanceOverhaul
 
                     break;
                 }
+                case "expect-children-apart":
+                {
+                    // expect-children-apart CONTROL: no two visible children of the control
+                    // overlap (a grid whose cells must not run into each other).
+                    UIComponent parent = FindControl(a);
+                    if (parent == null)
+                    {
+                        r.Error = "no visible " + a;
+                        break;
+                    }
+
+                    const float Edge = 0.5f;
+                    var kids = parent.components;
+                    for (int i = 0; i < kids.Count && r.Error == null; i++)
+                    {
+                        for (int j = i + 1; j < kids.Count; j++)
+                        {
+                            UIComponent k1 = kids[i],
+                                k2 = kids[j];
+                            if (!k1.isVisible || !k2.isVisible)
+                            {
+                                continue;
+                            }
+
+                            Vector3 q1 = k1.absolutePosition,
+                                q2 = k2.absolutePosition;
+                            if (
+                                q1.x + Edge < q2.x + k2.width
+                                && q2.x + Edge < q1.x + k1.width
+                                && q1.y + Edge < q2.y + k2.height
+                                && q2.y + Edge < q1.y + k1.height
+                            )
+                            {
+                                r.Error =
+                                    k1.name
+                                    + " at "
+                                    + q1
+                                    + " "
+                                    + k1.size
+                                    + " overlaps "
+                                    + k2.name
+                                    + " at "
+                                    + q2
+                                    + " "
+                                    + k2.size;
+                                break;
+                            }
+                        }
+                    }
+
+                    break;
+                }
                 case "expect-slider":
                 {
                     // expect-slider CONTROL [max]: the thumb is drawn where the value is
